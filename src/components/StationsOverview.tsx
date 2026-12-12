@@ -86,19 +86,40 @@ function HueCornerOrnament({ className }: { className: string }) {
   );
 }
 
-function CardCornerFret({ color, className }: { color: string; className: string }) {
+const SCALLOP_STROKE = '%235D769D';
+
+const SCALLOP_TOP_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath d='M0 1.5 L26 1.5' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M0.8 1.5 Q13 13.5 25.2 1.5' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
+const SCALLOP_BOTTOM_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath d='M0 12.5 L26 12.5' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M0.8 12.5 Q13 0.5 25.2 12.5' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
+const SCALLOP_LEFT_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M1.5 0 L1.5 26' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M1.5 0.8 Q13.5 13 1.5 25.2' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
+const SCALLOP_RIGHT_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M12.5 0 L12.5 26' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M12.5 0.8 Q0.5 13 12.5 25.2' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
+
+function ScallopedStationInnerBorder() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 26 26"
-      className={`pointer-events-none h-5 w-5 opacity-60 ${className}`}
-      style={{ color }}
-      fill="none"
-    >
-      <path d="M2 24V2H24" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M7 19V7H19" stroke="currentColor" strokeWidth="1" />
-      <path d="M7 12H12V7" stroke="currentColor" strokeWidth="1" />
-    </svg>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* 4 tiled hand-drawn scalloped edges */}
+      <div
+        className="absolute top-0 right-[12px] left-[12px] h-[14px]"
+        style={{ backgroundImage: SCALLOP_TOP_BG, backgroundRepeat: 'repeat-x' }}
+      />
+      <div
+        className="absolute right-[12px] bottom-0 left-[12px] h-[14px]"
+        style={{ backgroundImage: SCALLOP_BOTTOM_BG, backgroundRepeat: 'repeat-x' }}
+      />
+      <div
+        className="absolute top-[12px] bottom-[12px] left-0 w-[14px]"
+        style={{ backgroundImage: SCALLOP_LEFT_BG, backgroundRepeat: 'repeat-y' }}
+      />
+      <div
+        className="absolute top-[12px] right-0 bottom-[12px] w-[14px]"
+        style={{ backgroundImage: SCALLOP_RIGHT_BG, backgroundRepeat: 'repeat-y' }}
+      />
+
+      {/* 4 clean square corners joining outer slate-blue outline */}
+      <div className="absolute top-0 left-0 h-[13px] w-[13px] border-t-[2.1px] border-l-[2.1px] border-[#5D769D] bg-white" />
+      <div className="absolute top-0 right-0 h-[13px] w-[13px] border-t-[2.1px] border-r-[2.1px] border-[#5D769D] bg-white" />
+      <div className="absolute bottom-0 left-0 h-[13px] w-[13px] border-b-[2.1px] border-l-[2.1px] border-[#5D769D] bg-white" />
+      <div className="absolute right-0 bottom-0 h-[13px] w-[13px] border-r-[2.1px] border-b-[2.1px] border-[#5D769D] bg-white" />
+    </div>
   );
 }
 
@@ -213,29 +234,22 @@ export function StationsOverview() {
                   onBlur={() => setHoveredIndex(null)}
                   onClick={() => smoothScrollTo(station.target)}
                   style={{
-                    background: `linear-gradient(180deg, #FFFBF0 0%, ${station.tintBg} 100%)`,
+                    backgroundColor: '#FFFFFF',
+                    backgroundImage:
+                      'repeating-linear-gradient(90deg, #9BB0D1 0px, #9BB0D1 3.5px, #FFFFFF 3.5px, #FFFFFF 8.5px)',
                     boxShadow: isHovered
-                      ? '0 26px 52px rgba(124, 58, 18, 0.24)'
-                      : '0 10px 26px rgba(114, 62, 22, 0.09)',
+                      ? '0 24px 52px rgba(61, 86, 122, 0.25)'
+                      : '0 10px 26px rgba(61, 86, 122, 0.11)',
                   }}
-                  className="group relative flex w-full flex-col justify-between rounded-[6px] border border-[#BA833E]/75 p-2 text-left"
+                  className="group relative flex w-full flex-col justify-between border border-[#9BB0D1]/55 p-[13px] text-left sm:p-[16px]"
                 >
-                {/* Classical Inner Engraved Frame */}
-                <div
-                  className="relative flex flex-1 flex-col justify-between border border-[#BA833E]/45 px-5 pt-6 pb-5 sm:px-6"
-                  style={{
-                    boxShadow: isHovered
-                      ? `inset 0 0 0 1px ${station.accent}30`
-                      : 'none',
-                  }}
-                >
-                  {/* 4 Classical Huế Fretwork Corners */}
-                  <CardCornerFret color={station.accent} className="absolute top-1.5 left-1.5" />
-                  <CardCornerFret color={station.accent} className="absolute top-1.5 right-1.5 rotate-90" />
-                  <CardCornerFret color={station.accent} className="absolute bottom-1.5 left-1.5 -rotate-90" />
-                  <CardCornerFret color={station.accent} className="absolute right-1.5 bottom-1.5 rotate-180" />
+                {/* White breathing border between vertical stripes and scalloped frame */}
+                <div className="flex flex-1 flex-col bg-white p-[5px] sm:p-[6px]">
+                  {/* Clean White Stationery Card with Scalloped Hand-Drawn Slate-Blue Inner Frame */}
+                  <div className="relative flex flex-1 flex-col justify-between bg-white px-6 pt-7 pb-6 sm:px-7">
+                    <ScallopedStationInnerBorder />
 
-                  <div>
+                    <div className="relative z-10">
                     {/* Top Classical Plaque Header + Traditional Seal Stamp */}
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -314,8 +328,8 @@ export function StationsOverview() {
                     </div>
                   </div>
 
-                  {/* Classical Footer Link */}
-                  <div className="mt-6 flex items-center justify-between border-t border-[#BA833E]/35 pt-3.5">
+                  {/* Footer Link */}
+                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#5D769D]/25 pt-3.5">
                     <span
                       className="font-serif text-xs font-bold italic tracking-wide"
                       style={{ color: station.accent }}
@@ -323,15 +337,15 @@ export function StationsOverview() {
                       Mở không gian {station.name}
                     </span>
                     <span
-                      className="grid h-8 w-8 place-items-center rounded-full border text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="grid h-8 w-8 place-items-center rounded-full border border-[#5D769D]/40 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       style={{
                         backgroundColor: station.accent,
-                        borderColor: '#D4A146',
                       }}
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
+                </div>
                 </div>
                 </motion.button>
               </motion.div>
