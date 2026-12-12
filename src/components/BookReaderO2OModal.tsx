@@ -231,8 +231,56 @@ export function BookReaderO2OModal({
                   className="p-6 sm:p-8"
                 >
                   <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-                    <div className="max-w-prose whitespace-pre-line text-sm leading-[1.85] text-[#293a37]">
-                      {item.chapter1Excerpt}
+                    <div className="space-y-6">
+                      <div className="max-w-prose whitespace-pre-line text-sm leading-[1.85] text-[#293a37]">
+                        {item.chapter1Excerpt}
+                      </div>
+
+                      {item.sliceSections && item.sliceSections.length > 0 && (
+                        <div className="space-y-4 border-t border-[#172d35]/12 pt-5">
+                          <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#6B2D5C]">
+                            Những lát cắt về {item.shortName.toLowerCase()}
+                          </div>
+                          {item.sliceSections.map((slice) => (
+                            <div
+                              key={slice.number}
+                              className="rounded-2xl border border-[#172d35]/10 bg-white/80 p-4"
+                            >
+                              <h4 className="font-serif text-base font-semibold text-[#142b36]">
+                                <span className="mr-2 font-mono text-xs text-[#6B2D5C]">
+                                  {slice.number}.
+                                </span>
+                                {slice.title}
+                              </h4>
+                              <p className="mt-1.5 text-xs leading-[1.75] text-[#384845]">
+                                {slice.body}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {item.reflectionQuestions && item.reflectionQuestions.length > 0 && (
+                        <div className="rounded-2xl border border-[#b78c50]/30 bg-[#faf4e4] p-4">
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#8d5228]">
+                            Gợi mở từ trang sách
+                          </div>
+                          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#384845]">
+                            {item.reflectionQuestions.map((q) => (
+                              <li key={q} className="flex items-start gap-2">
+                                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8d5228]" />
+                                <span>{q}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          {item.practicalJourneyNote && (
+                            <p className="mt-3 border-t border-[#b78c50]/25 pt-3 text-xs leading-relaxed text-[#293a37]">
+                              <strong>Từ trang sách đến hành trình thực: </strong>
+                              {item.practicalJourneyNote}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {/* Interdisciplinary Prompt Bridge & Navigation Actions */}

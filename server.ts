@@ -65,9 +65,23 @@ interface WorksheetRecord {
 
 interface MindmapNode {
   id: string;
-  category: 'essence' | 'econ-law' | 'history' | 'solution';
+  category: 'essence' | 'econ-law' | 'history' | 'solution' | 'custom';
   label: string;
   detail: string;
+  parentId?: string;
+  colorId?: string;
+  stickerId?: string;
+  shape?: 'rounded' | 'card' | 'pill' | 'dashed';
+  x?: number;
+  y?: number;
+}
+
+interface CanvasSticker {
+  id: string;
+  stickerId: string;
+  x: number;
+  y: number;
+  scale?: number;
 }
 
 interface CreationRecord {
@@ -83,6 +97,12 @@ interface CreationRecord {
   audioDataUrl?: string;
   podcastScript?: string;
   mindmapNodes?: MindmapNode[];
+  centerColorId?: string;
+  centerStickerId?: string;
+  centerX?: number;
+  centerY?: number;
+  canvasBg?: string;
+  canvasStickers?: CanvasSticker[];
   rubricScores: {
     logic: number;
     multiPerspective: number;
@@ -428,6 +448,12 @@ async function startServer() {
       audioDataUrl,
       podcastScript,
       mindmapNodes,
+      centerColorId,
+      centerStickerId,
+      centerX,
+      centerY,
+      canvasBg,
+      canvasStickers,
     } = req.body as Partial<CreationRecord>;
 
     if (!type || !title?.trim() || !authorName?.trim() || !className?.trim() || !summary?.trim()) {
@@ -440,13 +466,19 @@ async function startServer() {
       title: title.trim(),
       authorName: authorName.trim(),
       className: className.trim(),
-      bookId: bookId || 'dangvanhoa',
-      bookTitle: bookTitle || 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
+      bookId: bookId || 'loicachaungoc',
+      bookTitle: bookTitle || 'Lời ca châu ngọc – 102 bài bản lời ca Huế',
       summary: summary.trim(),
       durationLabel,
       audioDataUrl,
       podcastScript,
       mindmapNodes,
+      centerColorId,
+      centerStickerId,
+      centerX,
+      centerY,
+      canvasBg,
+      canvasStickers,
       rubricScores: {
         logic: 4,
         multiPerspective: mindmapNodes && mindmapNodes.length >= 3 ? 5 : 4,

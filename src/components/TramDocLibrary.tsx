@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, BookOpen, MessageSquareQuote, Ticket, Box } from 'lucide-react';
+import { Search, BookOpen, MessageSquareQuote, Ticket, Box, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { HERITAGE_ITEMS, type HeritageItem, type ResourceCategory } from '../data/heritageData';
 import { Book3DViewer } from './Book3DViewer';
@@ -13,7 +13,7 @@ const FILTERS: Array<{ id: 'all' | ResourceCategory; label: string }> = [
   { id: 'all', label: 'Tất cả tài liệu' },
   { id: 'di-tich', label: 'Di tích' },
   { id: 'danh-nhan', label: 'Danh nhân' },
-  { id: 'van-hoa', label: 'Văn hóa & Làng nghề' },
+  { id: 'van-hoa', label: 'Văn hóa & Ca Huế' },
 ];
 
 export function TramDocLibrary({
@@ -22,10 +22,12 @@ export function TramDocLibrary({
 }: TramDocLibraryProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | ResourceCategory>('all');
+  const [spotlightBookId, setSpotlightBookId] = useState<string>(HERITAGE_ITEMS[0]?.id ?? '');
+  const [activeSliceIdx, setActiveSliceIdx] = useState<number>(0);
 
-  const featured3dBook = useMemo(
-    () => HERITAGE_ITEMS.find((item) => Boolean(item.book3d)),
-    []
+  const spotlightBook = useMemo(
+    () => HERITAGE_ITEMS.find((item) => item.id === spotlightBookId) ?? HERITAGE_ITEMS[0],
+    [spotlightBookId]
   );
 
   const filteredItems = useMemo(() => {
@@ -60,22 +62,21 @@ export function TramDocLibrary({
         className="flex flex-col justify-between gap-4 border-b border-[#172d35]/12 pb-6 md:flex-row md:items-end"
       >
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#EBF2F5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#143B4D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#143B4D]" />
-            Trạm 01 · Trạm Đọc — Sắc Lam Pháp Lam
-          </span>
-          <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
+          <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#143B4D]">
+            Trạm 01 · Trạm Đọc — Mở lối khám phá
+          </div>
+          <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
             Những câu chuyện làm nên Huế.
           </h2>
         </div>
         <p className="max-w-md text-sm text-[#4f5d59]">
-          Mỗi đầu sách cung cấp phiên bản xem 3D, trích đoạn chương đầu đọc thử, vị trí kệ tại thư
+          Mỗi đầu sách cung cấp phiên bản xem 3D, các lát cắt nội dung chọn lọc, vị trí kệ tại thư
           viện trường và mã QR định vị trên bản đồ để thúc đẩy hành vi đọc sách giấy.
         </p>
       </motion.div>
 
-      {/* Featured Interactive 3D Book Showcase (no flat 3-photo collage) */}
-      {featured3dBook && (
+      {/* Spotlight Book Switcher + Interactive 3D & Editorial Discovery */}
+      {spotlightBook && (
         <motion.div
           initial={{ opacity: 0.92, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,34 +84,86 @@ export function TramDocLibrary({
           transition={{ type: 'spring', stiffness: 220, damping: 26 }}
           className="mt-7 overflow-hidden rounded-3xl border border-[#b78c50]/45 bg-[#faf5e8] p-5 shadow-xs sm:p-7"
         >
-          <div className="grid items-center gap-6 lg:grid-cols-[1.08fr_0.92fr]">
-            <Book3DViewer item={featured3dBook} compact />
+          {HERITAGE_ITEMS.length > 1 && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#172d35]/10 pb-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8d5228]">
+                Tiêu điểm Trạm Đọc
+              </span>
+              <div
+                className="flex flex-wrap gap-1 rounded-full bg-[#efe7d3] p-1"
+                role="tablist"
+                aria-label="Chọn sách tiêu điểm"
+              >
+                {HERITAGE_ITEMS.map((book) => {
+                  const active = book.id === spotlightBook.id;
+                  return (
+                    <button
+                      key={book.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setSpotlightBookId(book.id);
+                        setActiveSliceIdx(0);
+                      }}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                        active
+                          ? 'bg-[#142b36] text-white'
+                          : 'text-[#4a5a56] hover:text-[#142b36]'
+                      }`}
+                    >
+                      {book.shortName}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <div className="grid items-center gap-6 lg:grid-cols-[1.04fr_0.96fr]">
+            <Book3DViewer item={spotlightBook} compact />
 
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8d5228]">
-                Ấn bản sách 3D thực tế · {featured3dBook.libCode}
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#8d5228]">
+                <span>{spotlightBook.categoryLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono">{spotlightBook.libCode}</span>
               </div>
-              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#142b36] sm:text-3xl">
-                {featured3dBook.bookTitle}
+              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#142b36] sm:text-3xl text-balance">
+                {spotlightBook.bookTitle}
               </h3>
-              <p className="mt-1 text-xs font-medium text-[#5c4b3b]">
-                {featured3dBook.author} · {featured3dBook.publisher}
+              {spotlightBook.subtitle && (
+                <p className="mt-1 font-serif text-base italic text-[#6B2D5C]">
+                  {spotlightBook.subtitle}
+                </p>
+              )}
+              <p className="mt-1.5 text-xs font-medium text-[#5c4b3b]">
+                {spotlightBook.author} <span aria-hidden="true">·</span> {spotlightBook.publisher}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#384845]">
-                {featured3dBook.shortDesc}
+                {spotlightBook.shortDesc}
               </p>
-              <div className="mt-3 rounded-xl border border-[#172d35]/10 bg-white/80 px-3.5 py-2.5 text-xs text-[#4f5d59]">
-                Vị trí kệ: <strong className="text-[#142b36]">{featured3dBook.shelfLocation}</strong>
+              <div className="mt-3.5 rounded-xl border border-[#172d35]/10 bg-white/80 px-3.5 py-2.5 text-xs text-[#4f5d59]">
+                Vị trí kệ: <strong className="text-[#142b36]">{spotlightBook.shelfLocation}</strong>
                 <span className="mx-1.5" aria-hidden="true">·</span>
-                Còn <strong className="text-[#142b36] tabular-nums">{featured3dBook.availableCopies}/{featured3dBook.totalCopies}</strong> cuốn
+                Còn <strong className="text-[#142b36] tabular-nums">{spotlightBook.availableCopies}/{spotlightBook.totalCopies}</strong> cuốn
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
-                  onClick={() => onOpenBook(featured3dBook, '3d')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#73411e]"
+                  onClick={() => onOpenBook(spotlightBook, 'read')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#142b36] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#234554] whitespace-nowrap"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Đọc nội dung sách
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => onOpenBook(spotlightBook, '3d')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#73411e] whitespace-nowrap"
                 >
                   <Box className="h-3.5 w-3.5" />
                   Mở rộng sách 3D
@@ -118,17 +171,8 @@ export function TramDocLibrary({
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
-                  onClick={() => onOpenBook(featured3dBook, 'read')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#142b36] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#234554]"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Đọc thử Chương 1
-                </motion.button>
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => onOpenBook(featured3dBook, 'borrow')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#700000] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#520000]"
+                  onClick={() => onOpenBook(spotlightBook, 'borrow')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#700000] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
                 >
                   <Ticket className="h-3.5 w-3.5" />
                   Mượn sách giấy
@@ -136,8 +180,8 @@ export function TramDocLibrary({
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
-                  onClick={() => onOpenCritical(featured3dBook)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#172d35]/20 bg-white px-4 py-2.5 text-xs font-medium text-[#172d35] hover:bg-[#f1ede4]"
+                  onClick={() => onOpenCritical(spotlightBook)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#172d35]/20 bg-white px-4 py-2.5 text-xs font-medium text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
                 >
                   <MessageSquareQuote className="h-3.5 w-3.5" />
                   Phản biện
@@ -145,6 +189,103 @@ export function TramDocLibrary({
               </div>
             </div>
           </div>
+
+          {/* Interactive 5 Slices & Prompts Showcase when book has sliceSections */}
+          {spotlightBook.sliceSections && spotlightBook.sliceSections.length > 0 && (
+            <div className="mt-7 border-t border-[#172d35]/12 pt-6">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#6B2D5C]">
+                    Những lát cắt về {spotlightBook.shortName.toLowerCase()}
+                  </div>
+                  <h4 className="mt-1 font-serif text-xl font-semibold text-[#142b36]">
+                    Khám phá 5 mạch giá trị từ trang sách
+                  </h4>
+                </div>
+                <span className="text-xs text-[#5c7068]">
+                  Chọn từng lát cắt để đọc chi tiết và câu hỏi gợi mở
+                </span>
+              </div>
+
+              <div className="mt-4 grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+                <div className="space-y-1.5" role="tablist" aria-label="Các lát cắt nội dung sách">
+                  {spotlightBook.sliceSections.map((slice, idx) => {
+                    const active = idx === activeSliceIdx;
+                    return (
+                      <button
+                        key={slice.number}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveSliceIdx(idx)}
+                        className={`flex w-full items-baseline gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                          active
+                            ? 'border-[#6B2D5C]/35 bg-white text-[#142b36] shadow-xs'
+                            : 'border-transparent bg-white/45 text-[#4f5d59] hover:bg-white/80'
+                        }`}
+                      >
+                        <span
+                          className={`font-serif text-base font-bold tabular-nums ${
+                            active ? 'text-[#6B2D5C]' : 'text-[#8d5228]'
+                          }`}
+                        >
+                          {slice.number}.
+                        </span>
+                        <span className="text-xs font-semibold sm:text-sm">{slice.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-col justify-between rounded-2xl border border-[#172d35]/10 bg-white p-5 sm:p-6">
+                  <div>
+                    <div className="text-xs font-semibold text-[#6B2D5C] tabular-nums">
+                      Lát cắt {spotlightBook.sliceSections[activeSliceIdx]?.number}
+                    </div>
+                    <h5 className="mt-1 font-serif text-xl font-semibold text-[#142b36]">
+                      {spotlightBook.sliceSections[activeSliceIdx]?.title}
+                    </h5>
+                    <p className="mt-3 text-sm leading-[1.75] text-[#32423f]">
+                      {spotlightBook.sliceSections[activeSliceIdx]?.body}
+                    </p>
+                  </div>
+
+                  {spotlightBook.reflectionQuestions && spotlightBook.reflectionQuestions.length > 0 && (
+                    <div className="mt-5 border-t border-[#172d35]/10 pt-4">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8d5228]">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Gợi mở từ trang sách
+                      </div>
+                      <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#4f5d59]">
+                        {spotlightBook.reflectionQuestions.map((q) => (
+                          <li key={q} className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#6B2D5C]" />
+                            <span>{q}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {spotlightBook.practicalJourneyNote && (
+                <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[#172d35]/10 bg-[#f4efe3] px-5 py-4 sm:flex-row sm:items-center">
+                  <div className="max-w-2xl text-xs leading-relaxed text-[#384845]">
+                    <strong className="text-[#142b36]">Từ trang sách đến hành trình thực: </strong>
+                    {spotlightBook.practicalJourneyNote}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCritical(spotlightBook)}
+                    className="shrink-0 rounded-full bg-[#6B2D5C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#532047] whitespace-nowrap"
+                  >
+                    Sang Trạm 2 · Đọc phản biện
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </motion.div>
       )}
 
@@ -209,7 +350,6 @@ export function TramDocLibrary({
               className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#172d35]/12 bg-white shadow-xs"
             >
               <div>
-                {/* Clean Archival Typographic Cover (no pasted extra book photos) */}
                 <div
                   className="relative flex h-40 flex-col justify-between p-5 text-[#f6f0e4]"
                   style={{ backgroundColor: item.coverTone }}
@@ -224,6 +364,11 @@ export function TramDocLibrary({
                     <div className="font-serif text-2xl font-semibold leading-tight">
                       {item.shortName}
                     </div>
+                    {item.subtitle && (
+                      <div className="mt-1 text-[11px] text-[#f4e7d0]/90">
+                        {item.subtitle}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -276,7 +421,7 @@ export function TramDocLibrary({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenCritical(item)}
-                  className="inline-flex items-center justify-center gap-1 rounded-full border border-[#172d35]/20 bg-white px-3 py-2 text-xs font-medium text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1 rounded-full border border-[#172d35]/15 bg-white px-3 py-2 text-xs font-medium text-[#172d35] hover:bg-[#ebe6df] whitespace-nowrap"
                 >
                   <MessageSquareQuote className="h-3.5 w-3.5" />
                   Phản biện

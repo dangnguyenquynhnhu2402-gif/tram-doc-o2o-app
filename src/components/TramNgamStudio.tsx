@@ -201,7 +201,15 @@ export function TramNgamStudio({
           {/* Left: 3-Step Pedagogical Scaffold & Interdisciplinary Context */}
           <div className="space-y-6">
             <div>
-              {CRITICAL_STEPS.map((step, idx) => (
+              {(activeItem.criticalStepOverrides ?? CRITICAL_STEPS.map((s) => ({
+                number: s.number,
+                title: s.title,
+                subtitle: s.theoryTag,
+                bullets: [s.description],
+                productLabel: s.guidingPrompt,
+                worksheetTitle: s.title,
+                prompts: ['', '', ''] as [string, string, string],
+              }))).map((step, idx) => (
                 <motion.div
                   key={step.number}
                   initial={{ opacity: 0, x: -16 }}
@@ -215,16 +223,21 @@ export function TramNgamStudio({
                   </div>
                   <div>
                     <div className="text-[11px] font-medium text-[#5c7068]">
-                      {step.theoryTag}
+                      {step.subtitle}
                     </div>
                     <h3 className="mt-0.5 font-serif text-xl font-semibold text-[#142b36]">
-                      {step.title}
+                      Bước {Number(step.number)} · {step.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4f5d59]">
-                      {step.description}
-                    </p>
+                    <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#4f5d59]">
+                      {step.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#8C1D14]" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
                     <p className="mt-2.5 bg-[#efeae0] px-3.5 py-2.5 text-xs italic text-[#384845]">
-                      {step.guidingPrompt}
+                      {step.productLabel}
                     </p>
                   </div>
                 </motion.div>
@@ -336,8 +349,8 @@ export function TramNgamStudio({
 
                 {/* Editorial Subtitle with Crimson Highlight */}
                 <p className="relative z-10 mt-3 text-[13px] font-medium italic text-[#273E63] sm:text-sm">
-                  Khám phá vẻ đẹp văn hóa, hoa văn di sản và tư duy phản biện{' '}
-                  <span className="font-bold not-italic text-[#BC2C29]">Huế · NTT</span>
+                  Đọc bằng sự tò mò – Suy nghĩ bằng góc nhìn riêng – Kết nối bằng hiểu biết{' '}
+                  <span className="font-bold not-italic text-[#BC2C29]">· {activeItem.shortName}</span>
                 </p>
 
                 {/* Thin Navy Rule + Schedule / Book Metadata Strip */}
@@ -413,42 +426,69 @@ export function TramNgamStudio({
 
                   <div>
                     <label htmlFor="ws-step1" className="block text-xs font-bold text-[#273E63]">
-                      <span className="text-[#BC2C29]">01 ·</span> Chắt lọc tinh hoa (Giá trị cốt lõi &amp; bối cảnh tác phẩm)
+                      <span className="text-[#BC2C29]">01 ·</span>{' '}
+                      {activeItem.criticalStepOverrides?.[0]?.worksheetTitle ??
+                        'Chắt lọc tinh hoa – Những điều tôi khám phá'}
                     </label>
+                    {activeItem.criticalStepOverrides?.[0]?.prompts && (
+                      <ul className="mt-1 mb-1.5 space-y-0.5 text-[11px] text-[#4f5d59]">
+                        {activeItem.criticalStepOverrides[0].prompts.map((p) => (
+                          <li key={p}>• {p}</li>
+                        ))}
+                      </ul>
+                    )}
                     <textarea
                       id="ws-step1"
-                      rows={2}
+                      rows={3}
                       value={step1Essence}
                       onChange={(e) => setStep1Essence(e.target.value)}
-                      placeholder="Tác phẩm đặt ra vấn đề cốt lõi nào? Bối cảnh lịch sử và góc nhìn tác giả ra sao?"
+                      placeholder="Ghi lại bài ca/tác phẩm ấn tượng nhất, điều học được từ trang sách và dữ kiện muốn lưu giữ..."
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="ws-step2" className="block text-xs font-bold text-[#273E63]">
-                      <span className="text-[#BC2C29]">02 ·</span> Lăng kính đa chiều (Đối chiếu Kinh tế, Pháp luật &amp; Xã hội hiện đại)
+                      <span className="text-[#BC2C29]">02 ·</span>{' '}
+                      {activeItem.criticalStepOverrides?.[1]?.worksheetTitle ??
+                        'Lăng kính đa chiều – Những điều tôi suy ngẫm'}
                     </label>
+                    {activeItem.criticalStepOverrides?.[1]?.prompts && (
+                      <ul className="mt-1 mb-1.5 space-y-0.5 text-[11px] text-[#4f5d59]">
+                        {activeItem.criticalStepOverrides[1].prompts.map((p) => (
+                          <li key={p}>• {p}</li>
+                        ))}
+                      </ul>
+                    )}
                     <textarea
                       id="ws-step2"
                       rows={3}
                       value={step2Multidimensional}
                       onChange={(e) => setStep2Multidimensional(e.target.value)}
-                      placeholder="Đặt vấn đề dưới góc độ pháp luật, kinh tế hoặc đời sống đương đại: điểm nào còn giá trị, điểm nào hạn chế?"
+                      placeholder="Đặt câu hỏi gợi mở, phân tích giá trị văn hóa Huế và nhìn nhận tác phẩm từ nhiều góc độ khác nhau..."
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="ws-step3" className="block text-xs font-bold text-[#273E63]">
-                      <span className="text-[#BC2C29]">03 ·</span> Kết nối thực tiễn (Quan điểm cá nhân &amp; đề xuất giải pháp)
+                      <span className="text-[#BC2C29]">03 ·</span>{' '}
+                      {activeItem.criticalStepOverrides?.[2]?.worksheetTitle ??
+                        'Kết nối thực tiễn – Những điều tôi nhận ra'}
                     </label>
+                    {activeItem.criticalStepOverrides?.[2]?.prompts && (
+                      <ul className="mt-1 mb-1.5 space-y-0.5 text-[11px] text-[#4f5d59]">
+                        {activeItem.criticalStepOverrides[2].prompts.map((p) => (
+                          <li key={p}>• {p}</li>
+                        ))}
+                      </ul>
+                    )}
                     <textarea
                       id="ws-step3"
-                      rows={2}
+                      rows={3}
                       value={step3Practice}
                       onChange={(e) => setStep3Practice(e.target.value)}
-                      placeholder="Từ điều đã đọc, em rút ra nhận định hoặc giải pháp gì cho học sinh và cộng đồng Huế hôm nay?"
+                      placeholder="Từ điều đã đọc, em nhận ra giá trị nào cần gìn giữ và đề xuất cách lan tỏa tới bạn bè?"
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>
