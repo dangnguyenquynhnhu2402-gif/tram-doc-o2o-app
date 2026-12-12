@@ -58,8 +58,92 @@ const LOGICAL_W = 1000;
 const LOGICAL_H = 620;
 
 function buildTemplate(
-  templateKey: 'hueconlaivoidisan' | 'thienmu' | 'loicachaungoc' | 'dangvanhoa' | 'blank'
+  templateKey:
+    | 'huedepnhutranh'
+    | 'hueconlaivoidisan'
+    | 'thienmu'
+    | 'loicachaungoc'
+    | 'dangvanhoa'
+    | 'blank'
 ): MindmapDocument {
+  if (templateKey === 'huedepnhutranh') {
+    return {
+      title: 'Huế Đẹp Như Tranh – Ký ức B.A.V.H',
+      bookId: 'huedepnhutranh',
+      centerColorId: 'gold',
+      centerStickerId: 'book',
+      centerX: 500,
+      centerY: 310,
+      canvasBg: 'parchment',
+      nodes: [
+        {
+          id: 'n1',
+          parentId: 'center',
+          category: 'essence',
+          label: '01. Sông Hương & Cầu Trường Tiền',
+          detail: 'Dòng sông, cây cầu, bến nước mở ra góc nhìn cảnh quan và đời sống đô thị bên Hương Giang.',
+          colorId: 'lapis',
+          stickerId: 'river',
+          shape: 'rounded',
+          x: 205,
+          y: 125,
+        },
+        {
+          id: 'n2',
+          parentId: 'center',
+          category: 'history',
+          label: '02. Kinh thành & Hoàng cung Huế',
+          detail: 'Thành lũy, cửa thành và không gian cung đình tái hiện quy hoạch kinh đô triều Nguyễn.',
+          colorId: 'crimson',
+          stickerId: 'pavilion',
+          shape: 'card',
+          x: 205,
+          y: 325,
+        },
+        {
+          id: 'n3',
+          parentId: 'center',
+          category: 'custom',
+          label: '03. Phố phường & Chợ Đông Ba',
+          detail: 'Nhịp sống thường nhật, giao thương và sinh hoạt dân gian ngoài vòng tường thành.',
+          colorId: 'amber',
+          stickerId: 'non-la',
+          shape: 'pill',
+          x: 235,
+          y: 505,
+        },
+        {
+          id: 'n4',
+          parentId: 'center',
+          category: 'econ-law',
+          label: '04. Lăng tẩm & Chùa chiền',
+          detail: 'Kiến trúc, tín ngưỡng, mỹ thuật gắn với đời sống tinh thần của người dân xứ Huế.',
+          colorId: 'plum',
+          stickerId: 'lantern',
+          shape: 'rounded',
+          x: 790,
+          y: 170,
+        },
+        {
+          id: 'n5',
+          parentId: 'center',
+          category: 'solution',
+          label: '05. Vùng phụ cận & Đối chiếu nay',
+          detail: 'Ngự Bình, Cồn Hến, Thuận An hòa quyện thiên nhiên – nối thành Bản đồ Dấu ấn Huế xưa.',
+          colorId: 'jade',
+          stickerId: 'compass',
+          shape: 'dashed',
+          x: 790,
+          y: 445,
+        },
+      ],
+      canvasStickers: [
+        { id: 'cs1', stickerId: 'lotus', x: 500, y: 100, scale: 1 },
+        { id: 'cs2', stickerId: 'lens', x: 590, y: 515, scale: 1 },
+      ],
+    };
+  }
+
   if (templateKey === 'hueconlaivoidisan') {
     return {
       title: 'Huế còn lại với di sản – 5 Mạch khảo cứu',
@@ -308,7 +392,7 @@ function buildTemplate(
 
   if (templateKey === 'dangvanhoa') {
     return {
-      title: 'Lễ Trai Đặng Văn Hòa – Thanh liêm & Trị quốc',
+      title: 'Lễ Trai Đặng Văn Hòa – Chân dung & Di sản',
       bookId: 'dangvanhoa',
       centerColorId: 'amber',
       centerStickerId: 'pavilion',
@@ -320,52 +404,67 @@ function buildTemplate(
           id: 'n1',
           parentId: 'center',
           category: 'essence',
-          label: 'Hành trạng bốn triều Nguyễn',
-          detail: 'Đỗ Hương tiến 1813 tại làng Thanh Lương, trải bốn triều Gia Long đến Tự Đức.',
+          label: '01. Chân dung Nhà Nho quân tử',
+          detail: 'Húy Đặng Văn Thiêm, hiệu Lễ Trai; tài đức, bản lĩnh và phẩm chất thanh liêm vùng Cố đô.',
           colorId: 'gold',
           stickerId: 'book',
           shape: 'rounded',
-          x: 220,
-          y: 170,
+          x: 205,
+          y: 125,
         },
         {
           id: 'n2',
           parentId: 'center',
-          category: 'econ-law',
-          label: 'Thủy lợi & Cứu tế dân',
-          detail: 'Coi trọng đắp đê trị thủy, giảm tô thuế và giữ nghiêm kỷ cương phép nước.',
-          colorId: 'jade',
-          stickerId: 'river',
+          category: 'history',
+          label: '02. Hành trình bốn triều Nguyễn',
+          detail: 'Gia Long, Minh Mạng, Thiệu Trị, Tự Đức; đối chiếu Châu bản 2 nhiệm kỳ Tổng đốc Hà–Ninh (1835–1839, 1846–1847).',
+          colorId: 'crimson',
+          stickerId: 'pavilion',
           shape: 'card',
-          x: 220,
-          y: 440,
+          x: 205,
+          y: 325,
         },
         {
           id: 'n3',
           parentId: 'center',
-          category: 'history',
-          label: 'Tư liệu Hán-Nôm & Đặng tộc',
-          detail: 'Bìa sau lưu giữ châu phê và ấn triện công trạng của vị đại thần thanh liêm.',
-          colorId: 'crimson',
-          stickerId: 'brush',
-          shape: 'rounded',
-          x: 785,
-          y: 175,
+          category: 'econ-law',
+          label: '03. Gắn bó việc dân (1837–1838)',
+          detail: 'Tấu xin giảm thuế dân Hà Nội (1837, phạt 6 tháng lương); điều chỉnh thu thuế theo mùa vụ (1838) & trị thủy.',
+          colorId: 'jade',
+          stickerId: 'river',
+          shape: 'pill',
+          x: 235,
+          y: 505,
         },
         {
           id: 'n4',
           parentId: 'center',
+          category: 'custom',
+          label: '04. Đóng góp liên vùng & văn hóa',
+          detail: 'Cải cách, sử học, giáo dục, văn học, bảo vệ công trình văn hóa Thăng Long – Hà Nội và Nam Định.',
+          colorId: 'plum',
+          stickerId: 'brush',
+          shape: 'rounded',
+          x: 790,
+          y: 170,
+        },
+        {
+          id: 'n5',
+          parentId: 'center',
           category: 'solution',
-          label: 'Bài học trách nhiệm công dân',
-          detail: 'Lan tỏa tinh thần hiếu học và đức liêm chính trong thế hệ học sinh NTT.',
+          label: '05. Di sản Thanh Lương & Hiền Sĩ',
+          detail: 'Tư liệu Hán Nôm, văn bia, gia phả, lăng mộ họ Đặng; lan tỏa đức trung thực & trách nhiệm hôm nay.',
           colorId: 'lapis',
           stickerId: 'compass',
           shape: 'dashed',
-          x: 785,
-          y: 440,
+          x: 790,
+          y: 445,
         },
       ],
-      canvasStickers: [{ id: 'cs1', stickerId: 'lantern', x: 500, y: 95, scale: 1 }],
+      canvasStickers: [
+        { id: 'cs1', stickerId: 'lantern', x: 500, y: 100, scale: 1 },
+        { id: 'cs2', stickerId: 'lens', x: 590, y: 515, scale: 1 },
+      ],
     };
   }
 
@@ -787,7 +886,7 @@ export function MindmapStudio({
   onNotify,
 }: MindmapStudioProps) {
   const [doc, setDoc] = useState<MindmapDocument>(
-    () => initialDoc ?? buildTemplate('hueconlaivoidisan')
+    () => initialDoc ?? buildTemplate('huedepnhutranh')
   );
   const [selected, setSelected] = useState<
     { kind: 'center' } | { kind: 'node'; id: string } | { kind: 'sticker'; id: string }
@@ -1015,6 +1114,17 @@ export function MindmapStudio({
 
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] font-semibold text-[#5c7068]">Mẫu nhanh:</span>
+          <button
+            type="button"
+            onClick={() => {
+              const t = buildTemplate('huedepnhutranh');
+              setDoc(t);
+              setSelected({ kind: 'node', id: t.nodes[0].id });
+            }}
+            className="rounded-full border border-[#8C6E3B]/35 bg-[#FAF3E1] px-3 py-1.5 text-[11px] font-semibold text-[#6F5323] hover:bg-[#f2e6c8]"
+          >
+            Huế đẹp như tranh
+          </button>
           <button
             type="button"
             onClick={() => {

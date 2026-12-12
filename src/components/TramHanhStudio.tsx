@@ -273,14 +273,14 @@ export function TramHanhStudio({
       >
         <div>
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#532548]">
-            Trạm 03 · Trạm Hành — Từ trang sách đến sáng tạo
+            Trạm 3 – Trạm Hành | Từ trang sách đến sáng tạo
           </div>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
-            Biến hiểu biết thành sản phẩm. Lan tỏa giá trị Huế.
+            Biến hiểu biết thành sản phẩm – Biến sản phẩm thành sự lan tỏa.
           </h2>
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#4f5d59]">
-            Di sản được kể lại bằng những góc nhìn mới, những hình thức sáng tạo và tiếng nói của người trẻ: từ{' '}
-            <strong className="text-[#142b36]">01. Mạch Huế Map</strong> nối điểm di sản, Sơ đồ tư duy đa sắc đến Podcast Cố đô.
+            Mỗi trang sách là một điểm khởi đầu. Mỗi góc nhìn là một cách kể. Mỗi sản phẩm là một dấu ấn của người đọc: từ{' '}
+            <strong className="text-[#142b36]">01. Mạch Huế Map (Bản đồ Dấu ấn Huế xưa)</strong>, Sơ đồ tư duy đa sắc đến Podcast Chuyện Cố đô.
           </p>
         </div>
 
@@ -872,6 +872,12 @@ export function TramHanhStudio({
                           <strong className="text-[#142b36]">Giá trị nổi bật: </strong>
                           {pt.highlightValue}
                         </p>
+                        {pt.pastVsPresent && (
+                          <p className="leading-relaxed text-[#384845]">
+                            <strong className="text-[#142b36]">Đối chiếu Huế xưa – Huế nay: </strong>
+                            {pt.pastVsPresent}
+                          </p>
+                        )}
                         <p className="rounded-xl bg-[#f4efe4] p-2.5 leading-relaxed text-[#142b36]">
                           <strong>Góc nhìn người đọc: </strong>
                           {pt.readerPerspective}

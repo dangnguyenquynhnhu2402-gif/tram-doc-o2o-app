@@ -239,7 +239,7 @@ export function BookReaderO2OModal({
                       {item.sliceSections && item.sliceSections.length > 0 && (
                         <div className="space-y-4 border-t border-[#172d35]/12 pt-5">
                           <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#6B2D5C]">
-                            Những lát cắt về {item.shortName.toLowerCase()}
+                            {item.sliceHeading ?? `Những lát cắt về ${item.shortName}`}
                           </div>
                           {item.sliceSections.map((slice) => (
                             <div

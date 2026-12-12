@@ -28,6 +28,7 @@ export interface MachHuePoint {
   stickerId: string;
   researchContent: string;
   highlightValue: string;
+  pastVsPresent?: string;
   readerPerspective: string;
   citation: string;
   qrUrl: string;
@@ -76,10 +77,12 @@ export const INITIAL_MACH_HUE_POINTS: MachHuePoint[] = [
       'Quần thể kiến trúc phòng thủ và hành chính trung tâm của triều Nguyễn (khởi xây 1805), tổ chức theo quy hoạch 3 vòng thành kết hợp triết lý phong thủy sông Hương – núi Ngự.',
     highlightValue:
       'Biểu tượng đỉnh cao của nghệ thuật quy hoạch đô thị cung đình Việt Nam, nơi kết tinh kỹ thuật xây dựng thành quách Vauban hòa quyện cảnh quan tự nhiên.',
+    pastVsPresent:
+      'Xưa là Hoàng cung và cơ quan triều Nguyễn đầu thế kỷ XX; nay là Quần thể Di tích Cố đô Huế được UNESCO vinh danh và phục dựng Điện Thái Hòa, Điện Kiến Trung.',
     readerPerspective:
       'Không gian Đại Nội không chỉ là di tích quá khứ mà cần được đọc như một “bài học sống” về quy hoạch thích ứng khí hậu và bảo tồn vùng lõi đô thị.',
-    citation: 'TS. Phan Thanh Hải, “Huế còn lại với di sản”, NXB Hà Nội (Chuyên đề Kiến trúc cung đình).',
-    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/kinh-thanh-hue?code=NTT-HUE-DT04',
+    citation: 'Tập san B.A.V.H & TS. Phan Thanh Hải · “Huế Đẹp Như Tranh” / “Huế còn lại với di sản”.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/kinh-thanh-hue?code=NTT-HUE-VH05',
   },
   {
     id: 'mh-tulieu-han-nom',
@@ -108,9 +111,11 @@ export const INITIAL_MACH_HUE_POINTS: MachHuePoint[] = [
       'Ngôi quốc tự khởi lập năm 1601 thời chúa Nguyễn Hoàng, mang giá trị nổi bật về kiến trúc tháp Phước Duyên, Đại Hồng Chung và bia Ngự kiến Thiên Mụ tự.',
     highlightValue:
       'Điểm hội tụ giữa Phật giáo Đàng Trong, nghệ thuật tạo hình cung đình và cảnh quan đôi bờ sông Hương.',
+    pastVsPresent:
+      'Xưa hiện lên trầm mặc trong tranh khắc và ảnh tư liệu B.A.V.H bên bến đò Kim Long; nay vẫn giữ nguyên dáng tháp Phước Duyên soi bóng sông Hương.',
     readerPerspective:
       'Đọc sách khảo cứu giúp em nhận ra từng bậc cấp, trụ biểu và nội tự đều mang dụng ý nối con người với dòng sông và thiên nhiên xứ Huế.',
-    citation: 'TS. Phan Thanh Hải, “Huế còn lại với di sản”, NXB Hà Nội · Đối chiếu Hà Xuân Dương.',
+    citation: 'B.A.V.H & Hà Xuân Dương · “Huế Đẹp Như Tranh” / “Kiến trúc chùa Thiên Mụ”.',
     qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/chua-thien-mu?code=NTT-HUE-DT03',
   },
   {
@@ -161,31 +166,234 @@ export const INITIAL_MACH_HUE_POINTS: MachHuePoint[] = [
     citation: 'TS. Phan Thanh Hải, “Huế còn lại với di sản”, NXB Hà Nội (Chuyên đề Bảo tồn & Phát huy di sản).',
     qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/lang-huong-thuy-xuan?code=NTT-HUE-DT04',
   },
+  {
+    id: 'mh-songhuong',
+    name: 'Đôi bờ Sông Hương & Bến Văn Lâu',
+    ward: 'Phường Phú Xuân & Thuận Hóa, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.4648, 107.5798],
+    stickerId: 'river',
+    researchContent:
+      'Ghi chép trong Bulletin des Amis du Vieux Hué (1914–1944) miêu tả dòng Hương Giang như trục cảnh quan – giao thông đường thủy và linh hồn của kinh đô đầu thế kỷ XX.',
+    highlightValue:
+      'Kết nối hài hòa không gian Kinh thành phía Bắc với phố thị, bến thuyền và cảnh quan thiên nhiên đôi bờ.',
+    pastVsPresent:
+      'Xưa là bến đò, thuyền rồng và giao thương thủy bộ nhộn nhịp; nay là tuyến đi bộ gỗ lim và công viên xanh đôi bờ sông Hương.',
+    readerPerspective:
+      'Đọc tư liệu B.A.V.H giúp em nhận ra quy hoạch đô thị Huế xưa luôn giữ khoảng thở cho dòng sông thay vì che chắn bằng cao ốc.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/song-huong-xua?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-truongtien',
+    name: 'Cầu Trường Tiền',
+    ward: 'Phường Thuận Hóa – Phú Xuân, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.4689, 107.5889],
+    stickerId: 'pavilion',
+    researchContent:
+      'Cây cầu sắt sáu vài mười hai nhịp bắc qua sông Hương (khởi công 1897, hoàn thành 1899), xuất hiện dày đặc trong ảnh tư liệu và ghi chép đầu thế kỷ XX của B.A.V.H.',
+    highlightValue:
+      'Chứng nhân giao thời giữa kỹ thuật cầu thép phương Tây và không gian văn hóa, sinh hoạt người Huế suốt hơn một thế kỷ.',
+    pastVsPresent:
+      'Trải qua nhiều lần tu sửa sau bão lũ năm 1904 và chiến tranh, cầu vẫn giữ nguyên dáng 6 nhịp vòm thép đặc trưng giữa trung tâm Huế.',
+    readerPerspective:
+      'Đối chiếu ảnh cầu Trường Tiền năm 1916 với hiện tại cho thấy sức sống bền bỉ của một biểu tượng nối đôi bờ văn hóa.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/cau-truong-tien?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-dongba',
+    name: 'Phố phường & Chợ Đông Ba',
+    ward: 'Phường Phú Xuân, Thành phố Huế',
+    group: 'phi-vat-the',
+    coords: [16.4718, 107.5906],
+    stickerId: 'non-la',
+    researchContent:
+      'Trung tâm buôn bán sầm uất nhất kinh đô bên bờ Bắc sông Hương từ thời vua Thành Thái (1899), phản ánh sinh hoạt thường nhật của cư dân Huế đầu thế kỷ XX.',
+    highlightValue:
+      'Bức tranh đời sống dân gian, ẩm thực, nghề thủ công và giao thương thủy – bộ đặc sắc ngoài vòng tường thành cung đình.',
+    pastVsPresent:
+      'Chợ Đông Ba ngày nay vẫn giữ vai trò đầu mối kinh tế – văn hóa ẩm thực Cố đô, lưu giữ nhiều gian hàng nón bài thơ, mè xửng và hương vị Huế.',
+    readerPerspective:
+      'Khám phá chợ Đông Ba trong sách giúp em hiểu Huế không chỉ trầm mặc cung đình mà còn rất gần gũi, sống động đời thường.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/cho-dong-ba?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-langtuduc',
+    name: 'Quần thể Lăng tẩm Triều Nguyễn (Lăng Tự Đức)',
+    ward: 'Phường Thủy Xuân, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.4329, 107.5656],
+    stickerId: 'book',
+    researchContent:
+      'Các bài khảo cứu của Léopold Cadière và học giả B.A.V.H về kiến trúc tẩm điện, hồ Lưu Khiêm và tư duy nghệ thuật sơn thủy trong hệ thống lăng tẩm Huế.',
+    highlightValue:
+      'Đỉnh cao quy hoạch cảnh quan viên lâm, nơi mỗi lăng tẩm là một công trình kiến trúc mang dấu ấn mỹ học và tâm thức riêng.',
+    pastVsPresent:
+      'Xưa là khu vực tĩnh mịch giữa rừng thông đồi Dương Xuân; nay được bảo tồn và mở cửa tham quan gắn với bảo vệ cảnh quan đồi Vọng Cảnh.',
+    readerPerspective:
+      'Qua lăng kính học giả hơn trăm năm trước, nghệ thuật chạm khắc, thơ văn trên gỗ đá ở lăng tẩm trở nên rõ nét và đáng trân trọng hơn.',
+    citation: 'Léopold Cadière & B.A.V.H, “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/lang-tam-hue?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-ngubinh',
+    name: 'Núi Ngự Bình',
+    ward: 'Phường Thủy Xuân, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.4342, 107.5892],
+    stickerId: 'lotus',
+    researchContent:
+      'Ngọn núi hình thang cân đứng phía trước Kinh thành Huế, được tư liệu B.A.V.H nhắc đến như bức tiền án thiên nhiên trong thế phong thủy kinh đô.',
+    highlightValue:
+      'Cặp biểu tượng “Sông Hương – Núi Ngự” đi sâu vào thi ca, nhạc họa và bản đồ cảnh quan Huế xưa.',
+    pastVsPresent:
+      'Đồi thông Ngự Bình ngày nay tiếp tục là lá phổi xanh phía Nam thành phố, đòi hỏi giữ gìn hành lang tầm nhìn không bị che khuất.',
+    readerPerspective:
+      'Núi Ngự Bình cho thấy người xưa coi thiên nhiên là một phần hữu cơ của kiến trúc đô thị chứ không tách rời.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/nui-ngu-binh?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-conhen',
+    name: 'Cồn Hến & Đôi bờ Vỹ Dạ',
+    ward: 'Phường Vỹ Dạ, Thành phố Huế',
+    group: 'phi-vat-the',
+    coords: [16.4748, 107.6012],
+    stickerId: 'non-la',
+    researchContent:
+      'Dải đất phù sa xanh mướt giữa sông Hương gần vùng Vỹ Dạ, gắn với cảnh quan vườn tược thanh bình và sinh hoạt làng quê ven đô Huế xưa.',
+    highlightValue:
+      'Minh chứng cho vẻ đẹp dung dị của cảnh sắc phụ cận kinh thành — nơi cây trái, bến nước và ẩm thực dân dã hòa làm một.',
+    pastVsPresent:
+      'Xưa chỉ sang đò từ Vỹ Dạ; nay nối cầu Phú Lưu và nổi tiếng với văn hóa cơm hến, nhưng vẫn cần gìn giữ không gian xanh giữa sông Hương.',
+    readerPerspective:
+      'Đối chiếu Cồn Hến đầu thế kỷ XX với hiện nay giúp em đặt câu hỏi về phát triển sinh kế cộng đồng gắn với bảo tồn cảnh quan.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/con-hen-vy-da?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-thuanan',
+    name: 'Cửa biển Thuận An',
+    ward: 'Phường Thuận An, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.5646, 107.6248],
+    stickerId: 'compass',
+    researchContent:
+      'Cửa biển chiến lược nơi sông Hương đổ ra Biển Đông qua đầm phá Tam Giang – Cầu Hai, được ghi chép kỹ trong B.A.V.H về phong cảnh đầm phá và phòng thủ duyên hải.',
+    highlightValue:
+      'Mở rộng bức tranh Huế từ không gian sông núi nội đô vươn ra miền đầm phá và biển cả giàu bản sắc.',
+    pastVsPresent:
+      'Xưa là cửa ngõ giao thương đường biển và trấn ải kinh đô; nay là đô thị biển phát triển du lịch sinh thái đầm phá – biển Thuận An.',
+    readerPerspective:
+      'Hành trình nối từ Kinh thành ra tới Thuận An giúp người trẻ hiểu cấu trúc địa lý hoàn chỉnh “núi – sông – phá – biển” của Huế.',
+    citation: 'Tập san B.A.V.H (1914–1944), “Huế Đẹp Như Tranh – Hué Pittoresque”, Nhã Nam.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/cua-bien-thuan-an?code=NTT-HUE-VH05',
+  },
+  {
+    id: 'mh-dangvanhoa',
+    name: 'Làng Thanh Lương & Nhà thờ Danh thần Đặng Văn Hòa',
+    ward: 'Phường Hóa Châu, Thành phố Huế',
+    group: 'tu-lieu',
+    coords: [16.5194, 107.5653],
+    stickerId: 'brush',
+    researchContent:
+      'Quê hương hạ lưu sông Bồ lưu giữ nhà thờ họ Đặng, sắc phong, gia phả và văn bia chữ Hán Nôm ghi chép hành trạng Lễ Trai Đặng Văn Hòa qua bốn triều Gia Long – Minh Mạng – Thiệu Trị – Tự Đức.',
+    highlightValue:
+      'Gắn kết nhân vật lịch sử với không gian văn hóa làng xã xứ Huế, minh chứng đức tính thanh liêm (tấu xin giảm thuế 1837, điều chỉnh thời vụ thuế 1838) và 2 nhiệm kỳ Tổng đốc Hà – Ninh (1835–1839, 1846–1847).',
+    pastVsPresent:
+      'Xưa là vùng đất hiếu học bên sông Bồ; nay di tích nhà thờ họ Đặng và tư liệu Hán Nôm được bảo tồn phục vụ giáo dục lịch sử địa phương.',
+    readerPerspective:
+      'Tiếp cận Châu bản và gia phả Hán Nôm bằng phương pháp phản biện giúp em thấy danh nhân không xa cách mà sống động trong trách nhiệm cộng đồng hôm nay.',
+    citation: '26 tham luận khoa học, “Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp”, NXB Đại học Huế.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/dang-van-hoa-thanh-luong?code=NTT-HUE-DN09',
+  },
+  {
+    id: 'mh-hiensi',
+    name: 'Vùng Hiền Sĩ & Di tích Dòng họ Đặng',
+    ward: 'Xã Phong Sơn / lưu vực sông Bồ, Thành phố Huế',
+    group: 'vat-the',
+    coords: [16.5355, 107.5198],
+    stickerId: 'book',
+    researchContent:
+      'Không gian gốc gác tổ tiên và hệ thống lăng mộ, văn bia gắn liền với dòng họ Đặng vùng Hiền Sĩ – Thanh Lương được khảo cứu trong phần thứ ba của tập sách.',
+    highlightValue:
+      'Lưu giữ mạch nguồn gia phong, truyền thống khoa bảng và hệ thống di tích vật thể – tư liệu dòng họ tiêu biểu vùng Bắc sông Hương – sông Bồ.',
+    pastVsPresent:
+      'Các công trình lăng mộ và bia ký cổ tiếp tục được con cháu cùng cơ quan văn hóa tu bổ, đối chiếu với sử liệu triều Nguyễn.',
+    readerPerspective:
+      'Nối Hiền Sĩ – Thanh Lương với Châu bản triều Nguyễn ở Kinh thành cho thấy rõ lộ trình trưởng thành của một nhà Nho quân tử xứ Huế.',
+    citation: 'Phần III: Di sản, bảo tồn và phát huy, “Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp”, NXB Đại học Huế.',
+    qrUrl: 'https://thuvienntt.hue.edu.vn/di-san/hien-si-ho-dang?code=NTT-HUE-DN09',
+  },
 ];
 
 export const ROUTE_PRESETS: Array<{
   id: string;
+  bookId: string;
+  shortLabel: string;
   routeName: string;
   themeDesc: string;
   selectedIds: string[];
 }> = [
   {
+    id: 'hue-xua-bavh',
+    bookId: 'huedepnhutranh',
+    shortLabel: 'Dấu ấn Huế xưa',
+    routeName: 'Mạch 01 · Bản đồ Dấu ấn Huế xưa (Huế Đẹp Như Tranh)',
+    themeDesc:
+      'Khi những trang sách B.A.V.H (1914–1944) mở ra một bản đồ ký ức: sông Hương, cầu Trường Tiền, Kinh thành, chợ Đông Ba, chùa Thiên Mụ, lăng tẩm, Ngự Bình, Cồn Hến và Thuận An.',
+    selectedIds: [
+      'mh-songhuong',
+      'mh-truongtien',
+      'mh-kinhthanh',
+      'mh-dongba',
+      'mh-thienmu',
+      'mh-langtuduc',
+      'mh-ngubinh',
+      'mh-conhen',
+      'mh-thuanan',
+    ],
+  },
+  {
+    id: 'danh-nhan-dang-van-hoa',
+    bookId: 'dangvanhoa',
+    shortLabel: 'Đặng Văn Hòa',
+    routeName: 'Mạch 02 · Dấu ấn Danh nhân Lễ Trai Đặng Văn Hòa',
+    themeDesc:
+      'Kết nối quê hương Hiền Sĩ, làng Thanh Lương với kho Châu bản triều Nguyễn và Kinh thành Huế để lần theo hành trạng bốn triều đại của vị đại thần thanh liêm.',
+    selectedIds: [
+      'mh-hiensi',
+      'mh-dangvanhoa',
+      'mh-tulieu-han-nom',
+      'mh-kinhthanh',
+    ],
+  },
+  {
     id: 'cung-dinh-tu-lieu',
-    routeName: 'Mạch 01 · Kinh đô – Kiến trúc & Tư liệu Hán Nôm',
+    bookId: 'hueconlaivoidisan',
+    shortLabel: 'Mạch 03 · Tư liệu',
+    routeName: 'Mạch 03 · Kinh đô – Kiến trúc & Tư liệu Hán Nôm',
     themeDesc:
       'Kết nối dấu ấn kiến trúc cung đình với kho tàng Châu bản, Mộc bản và văn bia cổ để hiểu chiều sâu lịch sử Cố đô.',
     selectedIds: ['mh-kinhthanh', 'mh-tulieu-han-nom', 'mh-thienmu'],
   },
   {
     id: 'song-huong-phi-vat-the',
-    routeName: 'Mạch 02 · Sông Hương – Âm nhạc, Tín ngưỡng & Làng nghề',
+    bookId: 'loicachaungoc',
+    shortLabel: 'Mạch 04 · Sông Hương',
+    routeName: 'Mạch 04 · Sông Hương – Âm nhạc, Tín ngưỡng & Làng nghề',
     themeDesc:
       'Hành trình dọc dòng Hương nối liền cổ tự Thiên Mụ, không gian Ca Huế – Nhã nhạc, tín ngưỡng Điện Hòn Chén và làng hương Thủy Xuân.',
     selectedIds: ['mh-thienmu', 'mh-cahue', 'mh-honchen', 'mh-thuyxuan'],
   },
   {
     id: 'bao-ton-toan-dien',
-    routeName: 'Mạch 03 · Toàn cảnh Di sản Huế – Quá khứ chạm Hiện tại',
+    bookId: 'hueconlaivoidisan',
+    shortLabel: 'Mạch 05 · Bảo tồn',
+    routeName: 'Mạch 05 · Toàn cảnh Di sản Huế – Quá khứ chạm Hiện tại',
     themeDesc:
       'Xâu chuỗi đủ 3 nhóm di sản vật thể, phi vật thể và tư liệu để nhìn nhận bài toán bảo tồn thích ứng tại Thành phố Huế hôm nay.',
     selectedIds: [
@@ -442,8 +650,10 @@ export function MachHueMapStudio({
       return;
     }
 
+    const matchedPreset = ROUTE_PRESETS.find((p) => p.routeName === routeName.trim());
     const baseBook =
-      HERITAGE_ITEMS.find((b) => b.id === 'hueconlaivoidisan') ?? HERITAGE_ITEMS[0];
+      HERITAGE_ITEMS.find((b) => b.id === (matchedPreset?.bookId ?? 'huedepnhutranh')) ??
+      HERITAGE_ITEMS[0];
     const pointNames = orderedRoutePoints.map((p) => p.name).join(' → ');
 
     setSubmitting(true);
@@ -491,26 +701,26 @@ export function MachHueMapStudio({
       <div className="flex flex-col justify-between gap-4 border-b border-[#172d35]/12 pb-4 lg:flex-row lg:items-end">
         <div>
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#6B2D5C]">
-            01. MẠCH HUẾ MAP | BẢN ĐỒ DI SẢN – MẠCH NỐI GIÁ TRỊ
+            01. MẠCH HUẾ MAP | BẢN ĐỒ DẤU ẤN HUẾ XƯA
           </div>
           <h3 className="mt-1 font-serif text-2xl font-semibold text-[#142b36]">
-            Gom những dấu ấn di sản – Mở ra những hành trình khám phá.
+            Khi những trang sách mở ra một bản đồ ký ức.
           </h3>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#4f5d59]">
-            Chọn các dấu ấn từ 26 chuyên đề <em>Huế còn lại với di sản</em>, phân nhóm Di sản vật thể – phi vật thể – tư liệu, gắn thẻ thông tin có trích dẫn &amp; mã QR rồi nối thành tuyến hành trình theo chủ đề.
+            Từ tư liệu <em>Huế Đẹp Như Tranh – Hué Pittoresque</em> và tủ sách địa chí NTT, đánh dấu sông Hương, cầu Trường Tiền, Kinh thành Huế, chợ Đông Ba, lăng tẩm, chùa chiền, Ngự Bình, Cồn Hến, Thuận An; đối chiếu Huế xưa – hiện nay và gắn mã QR truy cập tư liệu.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] font-semibold text-[#5c7068]">Tuyến gợi ý:</span>
-          {ROUTE_PRESETS.map((preset, idx) => (
+          {ROUTE_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => applyPreset(preset.id)}
               className="rounded-full border border-[#6B2D5C]/25 bg-[#F8EFF6] px-3 py-1.5 text-[11px] font-semibold text-[#6B2D5C] hover:bg-[#efe0ec] whitespace-nowrap"
             >
-              Mạch 0{idx + 1}
+              {preset.shortLabel}
             </button>
           ))}
         </div>
@@ -808,6 +1018,20 @@ export function MachHueMapStudio({
                   rows={2}
                   value={activePoint.highlightValue}
                   onChange={(e) => updateActivePoint({ highlightValue: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-[#172d35]/20 bg-[#faf8f4] p-2 text-xs leading-relaxed text-[#142b36]"
+                />
+              </div>
+
+              <div>
+                <label className="flex items-center gap-1 text-[11px] font-semibold text-[#142b36]">
+                  <Route className="h-3 w-3 text-[#8C1D14]" />
+                  Đối chiếu Huế xưa – Huế nay
+                </label>
+                <textarea
+                  rows={2}
+                  value={activePoint.pastVsPresent ?? ''}
+                  onChange={(e) => updateActivePoint({ pastVsPresent: e.target.value })}
+                  placeholder="So sánh hình ảnh, kiến trúc hoặc sinh hoạt xưa trong sách với địa danh hiện nay..."
                   className="mt-1 w-full rounded-xl border border-[#172d35]/20 bg-[#faf8f4] p-2 text-xs leading-relaxed text-[#142b36]"
                 />
               </div>

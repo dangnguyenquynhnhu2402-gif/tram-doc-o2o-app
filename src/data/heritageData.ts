@@ -55,6 +55,7 @@ export interface HeritageItem {
   shortDesc: string;
   chapter1Excerpt: string;
   highlights: string[];
+  sliceHeading?: string;
   sliceSections?: BookSliceSection[];
   reflectionQuestions?: string[];
   practicalJourneyNote?: string;
@@ -74,6 +75,316 @@ export interface HeritageItem {
 }
 
 export const HERITAGE_ITEMS: HeritageItem[] = [
+  {
+    id: 'huedepnhutranh',
+    shortName: 'Huế đẹp như tranh',
+    name: 'Đôi bờ sông Hương · Cầu Trường Tiền · Chợ Đông Ba',
+    category: 'van-hoa',
+    categoryLabel: 'Di sản · Ký ức Huế xưa',
+    adminAfterMerge: 'Phường Vỹ Dạ, Thành phố Huế (Sông Hương · Cồn Hến · Cầu Trường Tiền & Chợ Đông Ba)',
+    coords: [16.4691, 107.5902],
+    bookTitle: 'Huế Đẹp Như Tranh – Hué Pittoresque',
+    subtitle: 'Mở trang sách – Chạm miền ký ức',
+    author: 'Nhiều học giả (tiêu biểu Léopold Cadière) · Bulletin des Amis du Vieux Hué',
+    publisher: 'Tuyển dịch Tập san Những người bạn Cố đô Huế (1914–1944) · Nhã Nam',
+    libCode: 'NTT-HUE-VH05',
+    shelfLocation: 'Kệ Tư liệu Huế xưa · Tầng 1 · Ngăn A3',
+    availableCopies: 5,
+    totalCopies: 6,
+    coverTone: '#8C6E3B',
+    shortDesc:
+      'Tuyển dịch từ tập san Bulletin des Amis du Vieux Hué (1914–1944), phác họa diện mạo kinh đô Huế đầu thế kỷ XX qua sông Hương, cầu Trường Tiền, Kinh thành, chợ Đông Ba, lăng tẩm và vùng phụ cận.',
+    chapter1Excerpt:
+      'Huế Đẹp Như Tranh – Hué Pittoresque (Mở trang sách – Chạm miền ký ức):\n\nNếu muốn ngắm nhìn Huế qua lăng kính của hơn một thế kỷ trước, Huế Đẹp Như Tranh – Hué Pittoresque sẽ mở ra một hành trình khám phá đầy thú vị. Được tuyển dịch từ những bài viết trong tập san Bulletin des Amis du Vieux Hué (1914–1944), với sự góp mặt của nhiều học giả, tiêu biểu là Léopold Cadière, cuốn sách lưu giữ những ghi chép và khảo cứu quý giá về diện mạo kinh đô Huế đầu thế kỷ XX.\n\nKhông đơn thuần là những trang tư liệu về một vùng đất, cuốn sách đưa người đọc bước vào không gian Huế xưa qua từng dòng sông, con phố, công trình kiến trúc và cảnh sắc vùng phụ cận. Từ vẻ trầm mặc của kinh thành đến nhịp sống nơi phố thị, từ những dấu ấn cung đình đến nét thanh bình của cảnh quan thiên nhiên, tất cả cùng góp phần phác họa một Cố đô vừa giàu chiều sâu lịch sử, vừa mang vẻ đẹp riêng khó phai.',
+    highlights: [
+      'Tuyển dịch từ tập san học thuật Bulletin des Amis du Vieux Hué (1914–1944) với các khảo cứu của Léopold Cadière và Hội Đô thành Hiếu cổ.',
+      'Lưu giữ 5 lát cắt không gian Huế đầu thế kỷ XX: sông Hương – cầu Trường Tiền, Kinh thành, phố phường – chợ Đông Ba, lăng tẩm – chùa chiền và vùng phụ cận.',
+      'Kết nối trực tiếp với Bản đồ Dấu ấn Huế xưa (Mạch Huế Map) và Phiếu đọc phản biện 3 bước tại Thư viện mở NTT.',
+    ],
+    sliceHeading: 'Những lát cắt về Huế xưa',
+    sliceSections: [
+      {
+        number: '01',
+        title: 'Đôi bờ sông Hương và cầu Trường Tiền',
+        body: 'Sông Hương cùng cầu Trường Tiền hiện lên như những dấu ấn gắn liền với diện mạo và nhịp sống của Huế. Những ghi chép về dòng sông, cây cầu, bến nước mở ra góc nhìn về cảnh quan và đời sống đô thị bên dòng Hương Giang.',
+      },
+      {
+        number: '02',
+        title: 'Kinh thành và Hoàng cung Huế',
+        body: 'Những công trình cung đình, thành lũy, cửa thành và không gian kiến trúc hoàng gia góp phần tái hiện dấu ấn của kinh đô xưa, đồng thời gợi mở về nghệ thuật kiến trúc, quy hoạch và lịch sử triều Nguyễn.',
+      },
+      {
+        number: '03',
+        title: 'Phố phường và chợ Đông Ba',
+        body: 'Qua những trang tư liệu về phố phường và chợ Đông Ba, người đọc có thể khám phá một Huế không chỉ mang dáng vẻ cung đình mà còn hiện diện trong nhịp sống thường nhật, hoạt động giao thương và sinh hoạt của cư dân.',
+      },
+      {
+        number: '04',
+        title: 'Lăng tẩm và chùa chiền',
+        body: 'Những công trình lăng tẩm, chùa chiền mang đến góc nhìn về kiến trúc, tín ngưỡng, nghệ thuật và những giá trị văn hóa gắn bó với đời sống tinh thần của người dân xứ Huế.',
+      },
+      {
+        number: '05',
+        title: 'Cảnh sắc vùng phụ cận',
+        body: 'Ngự Bình, Cồn Hến, Thuận An cùng những vùng cảnh quan lân cận góp phần mở rộng bức tranh Huế xưa, nơi vẻ đẹp thiên nhiên hòa quyện với không gian văn hóa và lịch sử.',
+      },
+    ],
+    reflectionQuestions: [
+      'Huế xưa được tái hiện qua những phương diện nào và điều gì tạo nên nét đặc trưng của vùng đất này?',
+      'Những tư liệu trong sách giúp chúng ta hiểu thêm điều gì về sự thay đổi của Huế qua thời gian?',
+      'Nếu có cơ hội khám phá một địa danh được nhắc đến trong sách, bạn muốn đến đâu và vì sao?',
+    ],
+    practicalJourneyNote:
+      'Những tư liệu quý về Huế không chỉ nằm lại trên trang giấy. Hãy tìm đọc, khám phá và đối chiếu với những gì bạn đang nhìn thấy hôm nay. Hành trình khám phá Huế bắt đầu từ một trang sách, nhưng có thể tiếp tục ở chính những địa danh quanh ta. Đọc thêm – Khám phá sách – Quét mã QR để tìm nguồn tài liệu hoặc hướng dẫn tìm sách tại thư viện.',
+    criticalPrompt:
+      'Với Huế Đẹp Như Tranh – Hué Pittoresque, mỗi trang sách không chỉ gợi mở những hiểu biết về Huế xưa mà còn là cơ hội để học sinh đối chiếu tư liệu, suy ngẫm về giá trị văn hóa và kết nối những điều được đọc với thực tiễn đời sống hôm nay.',
+    interdisciplinaryLens: {
+      history:
+        'Bức tranh đô thị – cung đình – dân gian Huế đầu thế kỷ XX được ghi chép trong tập san Đô thành Hiếu cổ (B.A.V.H, 1914–1944).',
+      econLaw:
+        'Quy hoạch phố thị đầu cầu Trường Tiền, giao thương chợ Đông Ba xưa và bài toán bảo tồn di sản đô thị bên sông Hương hiện nay.',
+      contemporary:
+        'Đối chiếu hình ảnh Huế xưa với Thành phố Huế hôm nay qua Bản đồ Dấu ấn Huế xưa (Mạch Huế Map) và thẻ QR tại thư viện trường.',
+    },
+    worksheetSubtitle: 'Hãy đọc, suy ngẫm và ghi lại những khám phá của bạn.',
+    worksheetFooter:
+      'Đọc bằng sự tò mò – Suy nghĩ bằng góc nhìn riêng – Kết nối bằng hiểu biết. Mỗi ghi chú là một bước tiến từ tiếp nhận thông tin đến chủ động khám phá, đánh giá và hiểu sâu hơn về văn hóa địa phương.',
+    criticalStepOverrides: [
+      {
+        number: '01',
+        title: 'Chắt lọc tinh hoa',
+        subtitle: 'Điều gì đáng lưu giữ?',
+        bullets: [
+          'Lựa chọn thông tin, chi tiết, hình ảnh hoặc tư liệu có giá trị nổi bật.',
+          'Xác định nội dung trọng tâm và những điều bản thân chưa biết.',
+          'Ghi lại trích dẫn, dữ kiện và nguồn trang sách.',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu chắt lọc tư liệu – 3 điều đáng nhớ từ trang sách.',
+        worksheetTitle: 'Chắt lọc tinh hoa – Những điều tôi khám phá',
+        prompts: [
+          'Chi tiết, tư liệu hoặc nội dung tôi ấn tượng nhất:',
+          'Điều tôi học được từ trang sách:',
+          'Dữ kiện hoặc trích dẫn tôi muốn lưu lại:',
+        ],
+      },
+      {
+        number: '02',
+        title: 'Lăng kính đa chiều',
+        subtitle: 'Thông tin được nhìn nhận như thế nào?',
+        bullets: [
+          'Đặt câu hỏi về nội dung, cách diễn đạt, góc nhìn và tính xác thực của tư liệu.',
+          'Đối chiếu với nguồn thông tin khác khi có thể.',
+          'Phân biệt dữ kiện, nhận định và suy luận của người đọc.',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu đối chiếu – Một vấn đề, nhiều góc nhìn.',
+        worksheetTitle: 'Lăng kính đa chiều – Những điều tôi suy ngẫm',
+        prompts: [
+          'Điều gì khiến tôi tò mò hoặc muốn tìm hiểu thêm?',
+          'Tôi có thể đối chiếu nội dung này với nguồn nào khác?',
+          'Có những góc nhìn nào khác về vấn đề này?',
+        ],
+      },
+      {
+        number: '03',
+        title: 'Kết nối thực tiễn',
+        subtitle: 'Điều gì còn ý nghĩa trong hôm nay?',
+        bullets: [
+          'Liên hệ nội dung sách với cảnh quan, di tích, đời sống và văn hóa Huế hiện nay.',
+          'Nhận diện những giá trị cần gìn giữ, những thay đổi cần tìm hiểu.',
+          'Hình thành suy nghĩ, đề xuất hoặc hành động phù hợp.',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu kết nối – Từ tư liệu đến suy nghĩ và hành động.',
+        worksheetTitle: 'Kết nối thực tiễn – Những điều tôi nhận ra',
+        prompts: [
+          'Nội dung trong sách liên hệ với Huế hôm nay như thế nào?',
+          'Giá trị văn hóa nào cần được gìn giữ và lan tỏa?',
+          'Tôi có thể làm gì để góp phần lan tỏa những giá trị ấy?',
+        ],
+      },
+    ],
+    model3dBadge: 'SÁCH TƯ LIỆU B.A.V.H · 3D TƯƠNG TÁC',
+    model3dTitle: 'Huế Đẹp Như Tranh – Hué Pittoresque',
+    book3d: {
+      front: '/assets/books/hue-dep-nhu-tranh-front.jpg',
+      spine: '/assets/books/hue-dep-nhu-tranh-spine.jpg',
+      back: '/assets/books/hue-dep-nhu-tranh-back.jpg',
+      foreEdge: '/assets/books/hue-dep-nhu-tranh-edge.jpg',
+      boardColor: '#dfd0ab',
+      editionNote: 'Tuyển dịch Tập san B.A.V.H (1914–1944) · Nhã Nam · Kèm dải ruy-băng đỏ',
+    },
+    hotspots: [
+      {
+        name: 'Bìa trước — Huế Đẹp Như Tranh (Hué Pittoresque)',
+        desc: 'Ấn phẩm tuyển dịch Tập san Những người bạn Cố đô Huế số thứ 2 (Avril–Juin 1916).',
+        cam: { pos: [0, 0, 3.65], target: [0, 0, 0] },
+      },
+      {
+        name: 'Gáy sách — Mã kho NTT-HUE-VH05',
+        desc: 'Đặt tại Kệ Tư liệu Huế xưa · Tầng 1 · Ngăn A3, Thư viện THPT Nguyễn Trường Tộ.',
+        cam: { pos: [-3.15, 0, 0.02], target: [-0.35, 0, 0] },
+      },
+      {
+        name: 'Bìa sau — Khảo cứu của Léopold Cadière & B.A.V.H',
+        desc: 'Giới thiệu diện mạo kinh đô Huế đầu thế kỷ XX từ sông Hương đến Thuận An.',
+        cam: { pos: [0, 0, -3.65], target: [0, 0, 0] },
+      },
+    ],
+  },
+  {
+    id: 'dangvanhoa',
+    shortName: 'Danh nhân Đặng Văn Hòa',
+    name: 'Làng Thanh Lương & Nhà thờ Danh thần Đặng Văn Hòa',
+    category: 'danh-nhan',
+    categoryLabel: 'Danh nhân · Sử học Huế',
+    adminAfterMerge: 'Phường Hóa Châu, Thành phố Huế (làng Thanh Lương & quê hương Hiền Sĩ, vùng hạ lưu sông Bồ)',
+    coords: [16.5194, 107.5653],
+    bookTitle: 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
+    subtitle: 'Mở trang sách – Khám phá chân dung danh nhân',
+    author: 'Nhiều tác giả (26 tham luận khoa học · Viện Sử học & Sở VH&TT TP Huế)',
+    publisher: 'NXB Đại học Huế · ISBN 978-632-627-356-4',
+    libCode: 'NTT-HUE-DN09',
+    shelfLocation: 'Kệ Danh nhân Lịch sử · Tầng 1 · Ngăn B1',
+    availableCopies: 3,
+    totalCopies: 4,
+    coverTone: '#7a542f',
+    shortDesc:
+      'Công trình nghiên cứu tập hợp 26 tham luận khoa học gồm 3 phần: Thân thế – Sự nghiệp; Đóng góp lịch sử, văn hóa dân tộc; Di sản, bảo tồn và phát huy về Lễ Trai Đặng Văn Hòa.',
+    chapter1Excerpt:
+      'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp (Mở trang sách – Khám phá chân dung danh nhân):\n\nLễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp là công trình nghiên cứu tập hợp 26 tham luận khoa học, tái hiện tương đối toàn diện cuộc đời, sự nghiệp và những đóng góp của một nhân vật tiêu biểu dưới triều Nguyễn. Với hệ thống tư liệu và góc nhìn nghiên cứu đa dạng, cuốn sách không chỉ giúp người đọc hiểu rõ hơn về một vị đại thần mà còn mở ra nhiều khám phá về lịch sử, văn hóa và những di sản gắn liền với tên tuổi ông.\n\nTác phẩm được kết cấu thành ba phần: Thân thế, cuộc đời và sự nghiệp; Đóng góp đối với lịch sử, văn hóa dân tộc; Di sản, bảo tồn và phát huy. Mỗi phần là một lát cắt riêng, góp phần ghép nối chân dung Lễ Trai Đặng Văn Hòa (húy là Đặng Văn Thiêm) – người được biết đến với tài năng, phẩm chất thanh liêm và tinh thần trách nhiệm đối với đất nước, nhân dân.',
+    highlights: [
+      'Tập hợp 26 tham luận khoa học kết cấu 3 phần: Thân thế & Sự nghiệp; Đóng góp lịch sử – văn hóa; Di sản, bảo tồn & phát huy.',
+      'Dẫn chứng Châu bản triều Nguyễn năm 1837 (dâng tấu xin giảm thuế ở Hà Nội bị phạt 6 tháng lương) và năm 1838 (đề xuất điều chỉnh thời gian thu thuế theo mùa vụ).',
+      'Xác thực hai nhiệm kỳ Tổng đốc Hà – Ninh riêng biệt (1835–1839 và 1846–1847) cùng hệ thống tư liệu Hán Nôm, văn bia tại Hiền Sĩ, làng Thanh Lương.',
+    ],
+    sliceHeading: 'Những lát cắt về Lễ Trai Đặng Văn Hòa',
+    sliceSections: [
+      {
+        number: '01',
+        title: 'Đặng Văn Hòa – Chân dung nhà Nho quân tử',
+        body: 'Đặng Văn Hòa, húy là Đặng Văn Thiêm, hiệu Lễ Trai, là người con của vùng đất Cố đô Huế. Cuộc đời và sự nghiệp của ông được nhìn nhận qua nhiều phương diện: thân thế, gia đình, con đường học vấn, quá trình làm quan và những đóng góp đối với xã hội. Qua các tham luận, ông hiện lên như hình mẫu người quân tử, vị quan tài đức và nổi tiếng thanh liêm gắn liền với công việc và trách nhiệm đảm nhận.',
+      },
+      {
+        number: '02',
+        title: 'Hành trình quan trường qua bốn triều Nguyễn',
+        body: 'Trải qua các triều Gia Long, Minh Mạng, Thiệu Trị và Tự Đức, Đặng Văn Hòa từng đảm nhiệm nhiều chức vụ quan trọng trong bộ máy triều Nguyễn. Con đường quan lộ của ông được tái hiện qua các nguồn sử liệu, thư tịch và Châu bản triều Nguyễn — giúp hiểu rõ quá trình thăng tiến, chức trách và trách nhiệm thực tế của một vị quan đối với triều đình và nhân dân.',
+      },
+      {
+        number: '03',
+        title: 'Dấu ấn một vị quan gắn bó với việc dân',
+        body: 'Ông dành sự quan tâm thiết thực cho quản lý địa phương, trị thủy, thủy lợi, sản xuất nông nghiệp và ổn định đời sống nhân dân. Tư liệu năm 1837 ghi nhận ông dâng tấu xin giảm thuế cho dân tại Hà Nội và bị phạt sáu tháng lương; năm 1838 ông tiếp tục đề xuất điều chỉnh thời gian thu thuế phù hợp với đặc điểm ruộng đất và mùa vụ.',
+      },
+      {
+        number: '04',
+        title: 'Những đóng góp vượt ra ngoài phạm vi quan trường',
+        body: 'Các tham luận phần thứ hai đề cập vai trò của ông đối với cải cách, sử học, giáo dục, văn học, trị thủy và an ninh quốc phòng. Trong hai giai đoạn làm Tổng đốc Hà – Ninh (1835–1839 và 1846–1847) cũng như tại Nam Định, ông vừa quản lý địa phương vừa góp phần gìn giữ các công trình văn hóa tại Thăng Long – Hà Nội và nhiều vùng miền đất nước.',
+      },
+      {
+        number: '05',
+        title: 'Di sản – Những dấu vết còn lại với thời gian',
+        body: 'Phần thứ ba tập trung vào tư liệu Hán Nôm, văn bia, gia phả, hệ thống di tích và lăng mộ liên quan đến ông cùng dòng họ Đặng. Các dấu tích tại quê hương Hiền Sĩ, làng Thanh Lương và những địa điểm gắn với sự nghiệp của ông giúp kết nối nhân vật lịch sử với không gian văn hóa địa phương để bảo tồn và phát huy cho thế hệ sau.',
+      },
+    ],
+    reflectionQuestions: [
+      'Sự kiện năm 1837 (dâng tấu xin giảm thuế cho dân Hà Nội) và năm 1838 cho thấy điều gì về bản lĩnh và tinh thần trách nhiệm của Lễ Trai Đặng Văn Hòa?',
+      'Vì sao khi nghiên cứu Châu bản triều Nguyễn cần phân biệt tư liệu gốc với nhận định và xác định rõ hai nhiệm kỳ Tổng đốc Hà – Ninh (1835–1839 và 1846–1847)?',
+      'Những di tích và tư liệu Hán Nôm tại Hiền Sĩ, làng Thanh Lương gợi ra cách tiếp cận nào để thế hệ trẻ hôm nay gắn kết lịch sử địa phương với đời sống học đường?',
+    ],
+    practicalJourneyNote:
+      'Hành trình khám phá một danh nhân và những dấu ấn còn lại với thời gian: Từ những trang Châu bản và 26 tham luận khoa học, hãy kết nối dấu tích tại Hiền Sĩ – làng Thanh Lương với Mạch Huế Map để lan tỏa giá trị trung thực, thanh liêm và trách nhiệm cộng đồng.',
+    criticalPrompt:
+      'Từ sự kiện Đặng Văn Hòa dâng tấu xin giảm thuế cho dân năm 1837 dù bị phạt 6 tháng lương và hai nhiệm kỳ Tổng đốc Hà – Ninh (1835–1839, 1846–1847), em rút ra bài học gì về cách kiểm chứng sử liệu Châu bản và tinh thần trách nhiệm của người trẻ hôm nay?',
+    interdisciplinaryLens: {
+      history:
+        'Đối chiếu Châu bản triều Nguyễn qua 4 triều Gia Long – Minh Mạng – Thiệu Trị – Tự Đức và hai giai đoạn Tổng đốc Hà – Ninh riêng biệt (1835–1839 và 1846–1847).',
+      econLaw:
+        'Chính sách miễn giảm tô thuế năm 1837, điều chỉnh thời vụ thu thuế năm 1838, công tác trị thủy – thủy lợi và kỷ luật hành chính trong bộ máy nhà nước quân chủ.',
+      contemporary:
+        'Bảo tồn văn bia, gia phả Hán Nôm, di tích tại quê hương Hiền Sĩ và làng Thanh Lương gắn với chuyển đổi số sản phẩm sáng tạo tại Trạm Hành.',
+    },
+    worksheetSubtitle: 'Đọc sâu – Nhìn đa chiều – Nhận diện giá trị.',
+    worksheetFooter:
+      'Đọc phản biện không đơn thuần là tiếp nhận thông tin mà là quá trình kiểm chứng chứng cứ, xem xét bối cảnh và hình thành nhận định có căn cứ.',
+    criticalStepOverrides: [
+      {
+        number: '01',
+        title: 'Chắt lọc tinh hoa',
+        subtitle: 'Nhận diện những giá trị cốt lõi từ trang sách.',
+        bullets: [
+          'Nhận diện ba giá trị nổi bật: nhân cách thanh liêm, tinh thần trách nhiệm và ý thức gìn giữ di sản.',
+          'Ghi nhận dẫn chứng thực tiễn: xin giảm thuế (1837), điều chỉnh thu thuế theo mùa vụ (1838) và công tác trị thủy.',
+          'Chú ý các nghiên cứu về giáo dục, văn hóa, di tích và tư liệu Hán Nôm gắn với họ Đặng.',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu chắt lọc – Ba giá trị cốt lõi từ chân dung Lễ Trai Đặng Văn Hòa.',
+        worksheetTitle: 'Chắt lọc tinh hoa – Những giá trị tôi khám phá',
+        prompts: [
+          'Sự kiện hoặc đóng góp của Đặng Văn Hòa mà tôi ấn tượng nhất:',
+          'Dữ kiện lịch sử cụ thể (năm 1837, 1838 hoặc nhiệm kỳ quan trường) tôi muốn lưu giữ:',
+          'Biểu hiện nổi bật nhất của phẩm chất thanh liêm – trách nhiệm trong trang sách:',
+        ],
+      },
+      {
+        number: '02',
+        title: 'Lăng kính đa chiều',
+        subtitle: 'Đối chiếu chứng cứ – Đánh giá khách quan.',
+        bullets: [
+          'Đối chiếu góc nhìn từ 26 tham luận đa ngành với nguồn Châu bản hành chính triều Nguyễn.',
+          'Đặt sự kiện 1837 (bị phạt 6 tháng lương) và 1838 trong bối cảnh cơ chế quản lý triều đình đương thời.',
+          'Phân biệt ghi chép trong Châu bản với nhận định nghiên cứu; tách rõ hai nhiệm kỳ Tổng đốc Hà – Ninh (1835–1839 và 1846–1847).',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu đối chiếu sử liệu – Kiểm chứng bối cảnh và mốc thời gian.',
+        worksheetTitle: 'Lăng kính đa chiều – Những chứng cứ tôi đối chiếu',
+        prompts: [
+          'Châu bản triều Nguyễn cung cấp bằng chứng gì về hoạt động thực tế của Đặng Văn Hòa?',
+          'Vì sao cần phân biệt dữ kiện gốc với nhận định và tách rõ hai giai đoạn 1835–1839, 1846–1847?',
+          'Khi đặt quyết định xin giảm thuế năm 1837 vào bối cảnh đương thời, tôi nhìn nhận vấn đề thế nào?',
+        ],
+      },
+      {
+        number: '03',
+        title: 'Kết nối thực tiễn',
+        subtitle: 'Từ nhận thức lịch sử đến trách nhiệm hôm nay.',
+        bullets: [
+          'Nhìn nhận giá trị của sự trung thực, tinh thần cống hiến và trách nhiệm với cộng đồng thay vì chỉ ghi nhớ tên tuổi.',
+          'Tiếp cận Châu bản, tư liệu Hán Nôm, văn bia và di tích tại Hiền Sĩ, làng Thanh Lương bằng phương pháp khoa học.',
+          'Chuyển hóa hiểu biết thành sản phẩm lan tỏa tri thức lịch sử địa phương tại Trạm Hành.',
+        ],
+        productLabel: 'Sản phẩm nhỏ: Phiếu kết nối – Từ dấu ấn danh nhân đến hành động học đường.',
+        worksheetTitle: 'Kết nối thực tiễn – Bài học tôi rút ra',
+        prompts: [
+          'Phẩm chất nào của Lễ Trai Đặng Văn Hòa có ý nghĩa thiết thực nhất với học sinh hôm nay?',
+          'Làm thế nào để biến tư liệu Hán Nôm, văn bia và di tích làng Thanh Lương – Hiền Sĩ trở nên gần gũi với bạn trẻ?',
+          'Sản phẩm sáng tạo nào tại Trạm Hành (Mạch Huế Map / Mindmap / Podcast) tôi muốn thực hiện để lan tỏa câu chuyện danh nhân?',
+        ],
+      },
+    ],
+    model3dBadge: 'SÁCH BÌA CỨNG 3D · ẤN BẢN THỰC TẾ',
+    model3dTitle: 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
+    book3d: {
+      front: '/assets/books/dang-van-hoa-front.jpg',
+      spine: '/assets/books/dang-van-hoa-spine.jpg',
+      back: '/assets/books/dang-van-hoa-back.jpg',
+      foreEdge: '/assets/books/dang-van-hoa-edge.jpg',
+      isbn: '978-632-627-356-4',
+      editionNote: 'Ấn bản bìa cứng · Sách không bán · Kèm dải ruy-băng đỏ',
+    },
+    hotspots: [
+      {
+        name: 'Bìa trước — Chân dung & Ấn triện Hán-Nôm',
+        desc: 'Chân dung danh nhân Đặng Văn Hòa cùng biểu trưng Viện Sử học, Sở VH&TT TP Huế và Họ Đặng làng Thanh Lương.',
+        cam: { pos: [0, 0, 3.65], target: [0, 0, 0] },
+      },
+      {
+        name: 'Gáy sách — NXB Đại học Huế',
+        desc: 'Gáy sách cứng in rõ tên sách và biểu trưng Nhà xuất bản Đại học Huế.',
+        cam: { pos: [-3.15, 0, 0.02], target: [-0.35, 0, 0] },
+      },
+      {
+        name: 'Bìa sau — Châu phê cổ & Mã ISBN',
+        desc: 'Tư liệu chữ Hán-Nôm triều Nguyễn cùng mã ISBN 978-632-627-356-4 (Sách không bán).',
+        cam: { pos: [0, 0, -3.65], target: [0, 0, 0] },
+      },
+    ],
+  },
   {
     id: 'hueconlaivoidisan',
     shortName: 'Huế còn lại với di sản',
@@ -100,6 +411,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
       'Bao quát 5 mạch di sản cốt lõi: kiến trúc cung đình, di sản tư liệu Hán Nôm, văn hóa phi vật thể, tín ngưỡng tôn giáo và bài toán bảo tồn.',
       'Kết nối trực tiếp từ trang sách sang bản đồ Mạch Huế Map và phiếu đọc phản biện 3 bước tại Trạm Ngẫm – Trạm Hành.',
     ],
+    sliceHeading: 'Những mạch di sản mở ra từ trang sách',
     sliceSections: [
       {
         number: '01',
@@ -256,6 +568,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
       'Hệ thống hóa tiến trình lịch sử từ khởi lập 1601, đại trùng tu 1710–1715 đến thời vua Thiệu Trị xây tháp Phước Duyên.',
       'Giải mã cấu trúc khu vực ngoại vi (Nghi Môn, trụ biểu, nhà bia, Đại Hồng Chung) và nội tự trùng thiềm điệp ốc.',
     ],
+    sliceHeading: 'Những lát cắt về kiến trúc chùa Thiên Mụ',
     sliceSections: [
       {
         number: '01',
@@ -408,6 +721,7 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
       'Giới thiệu các soạn giả danh tiếng: Mai Am (Nguyễn Phúc Trinh Thận), Nguyễn Phúc Ưng Thiều, Tôn Thất Mỹ, Ưng Bình Thúc Giạ Thị, Tôn Thất Viễn Bào, Tôn Nữ Lệ Hoa.',
       'Lưu giữ hệ thống làn điệu đặc sắc: Đăng đàn cung, Thập thủ liên hoàn, Nam bình, Nam ai, Tứ đại cảnh, Phú lục, Hành vân, Lý giao duyên, Hò mái nhì…',
     ],
+    sliceHeading: 'Những lát cắt về lời ca châu ngọc',
     sliceSections: [
       {
         number: '01',
@@ -530,66 +844,6 @@ export const HERITAGE_ITEMS: HeritageItem[] = [
       {
         name: 'Bìa sau — Tóm tắt & Mã lưu chiểu',
         desc: 'Giới thiệu giá trị bảo tồn di sản lời ca Ca Huế thính phòng và dân gian.',
-        cam: { pos: [0, 0, -3.65], target: [0, 0, 0] },
-      },
-    ],
-  },
-  {
-    id: 'dangvanhoa',
-    shortName: 'Danh nhân Đặng Văn Hòa',
-    name: 'Làng Thanh Lương & Nhà thờ Danh thần Đặng Văn Hòa',
-    category: 'danh-nhan',
-    categoryLabel: 'Danh nhân · Sử học Huế',
-    adminAfterMerge: 'Phường Hóa Châu, Thành phố Huế (làng Thanh Lương, vùng hạ lưu sông Bồ)',
-    coords: [16.5194, 107.5653],
-    bookTitle: 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
-    author: 'Nhiều tác giả (Viện Sử học · Sở VH&TT TP Huế)',
-    publisher: 'NXB Đại học Huế · ISBN 978-632-627-356-4',
-    libCode: 'NTT-HUE-DN09',
-    shelfLocation: 'Kệ Danh nhân Lịch sử · Tầng 1 · Ngăn B1',
-    availableCopies: 3,
-    totalCopies: 4,
-    coverTone: '#7a542f',
-    shortDesc:
-      'Ấn phẩm bìa cứng nghiên cứu cuộc đời, hành trạng và tư tưởng trị quốc an dân của Lễ Trai Đặng Văn Hòa — vị đại thần thanh liêm trải bốn triều Nguyễn.',
-    chapter1Excerpt:
-      'Chương 1 — Từ sĩ tử làng Thanh Lương đến vị đại thần trải bốn triều Nguyễn (trích đoạn đọc thử):\n\nĐặng Văn Hòa (1791–1856), hiệu Lễ Trai, quê ở làng Thanh Lương, phủ Thừa Thiên (nay thuộc Thành phố Huế). Năm Quý Dậu (1813), ông đỗ Hương tiến dưới triều Gia Long và lần lượt đảm nhiệm nhiều trọng trách trải dài suốt bốn triều Gia Long, Minh Mạng, Thiệu Trị, Tự Đức — từ Tổng đốc Định Yên, Tổng đốc Hà Ninh đến Thượng thư các bộ Lễ, Binh, Hình, Công, Lại và hàm Hiệp biện Đại học sĩ.\n\nĐiểm sáng nổi bật trong sự nghiệp của Lễ Trai Đặng Văn Hòa không chỉ ở tài năng văn võ kiêm toàn mà còn ở đức tính thanh liêm, coi trọng thủy lợi nông nghiệp, cứu tế dân nghèo và giữ gìn kỷ cương phép nước. Hãy xoay phiên bản sách 3D để quan sát trọn vẹn bìa trước, gáy sách, bìa sau chữ Hán-Nôm triều Nguyễn và mượn bản in đầy đủ mã NTT-HUE-DN09 tại thư viện trường.',
-    highlights: [
-      'Công trình hợp tác khoa học giữa Viện Sử học, Sở Văn hóa & Thể thao TP Huế và Hội đồng Đặng tộc làng Thanh Lương.',
-      'Trang bìa sau phục dựng nguyên bản châu phê, ấn triện chữ Hán-Nôm ghi nhận công trạng quan trường triều Nguyễn.',
-      'Số hóa mô hình 3D trực tiếp từ ấn bản bìa cứng thực tế tại Thư viện THPT Nguyễn Trường Tộ.',
-    ],
-    criticalPrompt:
-      'Phẩm chất thanh liêm, trọng dân và tinh thần trách nhiệm công vụ của danh thần Đặng Văn Hòa gợi ra bài học gì cho văn hóa công vụ và đạo đức công dân trẻ hiện nay?',
-    interdisciplinaryLens: {
-      history: 'Vai trò của đội ngũ trí thức – quan lại xứ Huế trong bộ máy hành chính triều Nguyễn nửa đầu thế kỷ XIX.',
-      econLaw: 'Kinh nghiệm trị thủy, đắp đê điều, miễn giảm tô thuế cứu đói và giữ nghiêm kỷ luật hành chính công.',
-      contemporary: 'Bảo tồn di tích nhà thờ họ Đặng làng Thanh Lương gắn với giáo dục truyền thống hiếu học xứ Huế.',
-    },
-    model3dBadge: 'SÁCH BÌA CỨNG 3D · ẤN BẢN THỰC TẾ',
-    model3dTitle: 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
-    book3d: {
-      front: '/assets/books/dang-van-hoa-front.jpg',
-      spine: '/assets/books/dang-van-hoa-spine.jpg',
-      back: '/assets/books/dang-van-hoa-back.jpg',
-      foreEdge: '/assets/books/dang-van-hoa-edge.jpg',
-      isbn: '978-632-627-356-4',
-      editionNote: 'Ấn bản bìa cứng · Sách không bán · Kèm dải ruy-băng đỏ',
-    },
-    hotspots: [
-      {
-        name: 'Bìa trước — Chân dung & Ấn triện Hán-Nôm',
-        desc: 'Chân dung danh nhân Đặng Văn Hòa cùng biểu trưng Viện Sử học, Sở VH&TT TP Huế và Họ Đặng làng Thanh Lương.',
-        cam: { pos: [0, 0, 3.65], target: [0, 0, 0] },
-      },
-      {
-        name: 'Gáy sách — NXB Đại học Huế',
-        desc: 'Gáy sách cứng in rõ tên sách và biểu trưng Nhà xuất bản Đại học Huế.',
-        cam: { pos: [-3.15, 0, 0.02], target: [-0.35, 0, 0] },
-      },
-      {
-        name: 'Bìa sau — Châu phê cổ & Mã ISBN',
-        desc: 'Tư liệu chữ Hán-Nôm triều Nguyễn cùng mã ISBN 978-632-627-356-4 (Sách không bán).',
         cam: { pos: [0, 0, -3.65], target: [0, 0, 0] },
       },
     ],

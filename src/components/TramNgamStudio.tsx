@@ -185,15 +185,15 @@ export function TramNgamStudio({
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#F9ECE9] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C1D14]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#8C1D14]" />
-              Trạm 02 · Trạm Ngẫm — Sắc Son Hoàng Thành
+              Trạm 2 – Trạm Ngẫm | Đọc sâu – Hiểu đúng
             </span>
             <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
-              Đọc sâu – Hiểu đúng. Đối thoại với điều mình đọc.
+              Chắt lọc tinh hoa – Lăng kính đa chiều – Kết nối thực tiễn.
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#4f5d59]">
-            Đọc di sản bằng sự chủ động, nhìn nhận bằng tư duy phản biện liên môn (Kinh tế, Pháp luật,
-            Lịch sử) và kết nối bằng trải nghiệm để kiến tạo chính kiến độc lập.
+            Không chỉ đọc để biết, mà đọc để hiểu, suy ngẫm và hình thành góc nhìn của riêng mình —
+            chủ động chọn lọc tư liệu, đối chiếu bằng chứng và kết nối với Huế hôm nay.
           </p>
         </motion.div>
 
@@ -320,7 +320,7 @@ export function TramNgamStudio({
                       className="text-base font-bold uppercase tracking-[0.06em] text-[#273E63] sm:text-lg"
                       style={{ fontFamily: '"Grenze", "Playfair Display", serif' }}
                     >
-                      TRẠM 02 · TRẠM NGẪM
+                      TRẠM 2 · TRẠM NGẪM | {activeItem.shortName.toUpperCase()}
                     </div>
                     <h3
                       className="mt-0.5 text-[38px] font-extrabold uppercase leading-[0.94] tracking-[0.01em] text-[#273E63] sm:text-[48px]"
@@ -443,7 +443,11 @@ export function TramNgamStudio({
                       rows={3}
                       value={step1Essence}
                       onChange={(e) => setStep1Essence(e.target.value)}
-                      placeholder="Ghi lại bài ca/tác phẩm ấn tượng nhất, điều học được từ trang sách và dữ kiện muốn lưu giữ..."
+                      placeholder={
+                        activeItem.id === 'huedepnhutranh'
+                          ? 'Chi tiết, tư liệu hoặc hình ảnh Huế xưa ấn tượng nhất, điều học được và dữ kiện muốn lưu lại...'
+                          : 'Ghi lại chi tiết, tư liệu hoặc dẫn chứng ấn tượng nhất từ trang sách...'
+                      }
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>
@@ -466,7 +470,11 @@ export function TramNgamStudio({
                       rows={3}
                       value={step2Multidimensional}
                       onChange={(e) => setStep2Multidimensional(e.target.value)}
-                      placeholder="Đặt câu hỏi gợi mở, phân tích giá trị văn hóa Huế và nhìn nhận tác phẩm từ nhiều góc độ khác nhau..."
+                      placeholder={
+                        activeItem.id === 'huedepnhutranh'
+                          ? 'Điều khiến em tò mò, nguồn tư liệu khác để đối chiếu và các góc nhìn khác về Huế xưa...'
+                          : 'Đặt câu hỏi gợi mở, đối chiếu chứng cứ và nhìn nhận vấn đề từ nhiều góc độ khác nhau...'
+                      }
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>
@@ -489,7 +497,11 @@ export function TramNgamStudio({
                       rows={3}
                       value={step3Practice}
                       onChange={(e) => setStep3Practice(e.target.value)}
-                      placeholder="Từ điều đã đọc, em nhận ra giá trị nào cần gìn giữ và đề xuất cách lan tỏa tới bạn bè?"
+                      placeholder={
+                        activeItem.id === 'huedepnhutranh'
+                          ? 'Nội dung sách liên hệ với Huế hôm nay thế nào, giá trị nào cần gìn giữ và em có thể làm gì để lan tỏa?'
+                          : 'Từ điều đã đọc, em nhận ra giá trị nào cần gìn giữ và đề xuất cách lan tỏa tới bạn bè?'
+                      }
                       className="mt-1 w-full rounded-md border border-[#273E63]/30 bg-[#FCF9F2] p-2.5 text-xs leading-relaxed text-[#273E63] placeholder:text-[#273E63]/45 outline-none transition-colors focus:border-[#273E63]"
                     />
                   </div>

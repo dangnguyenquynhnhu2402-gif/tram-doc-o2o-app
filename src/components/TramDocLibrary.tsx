@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, BookOpen, MessageSquareQuote, Ticket, Box, Sparkles } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { motion } from 'motion/react';
 import { HERITAGE_ITEMS, type HeritageItem, type ResourceCategory } from '../data/heritageData';
 import { Book3DViewer } from './Book3DViewer';
@@ -24,6 +25,7 @@ export function TramDocLibrary({
   const [filter, setFilter] = useState<'all' | ResourceCategory>('all');
   const [spotlightBookId, setSpotlightBookId] = useState<string>(HERITAGE_ITEMS[0]?.id ?? '');
   const [activeSliceIdx, setActiveSliceIdx] = useState<number>(0);
+  const [showFullIntro, setShowFullIntro] = useState<boolean>(false);
 
   const spotlightBook = useMemo(
     () => HERITAGE_ITEMS.find((item) => item.id === spotlightBookId) ?? HERITAGE_ITEMS[0],
@@ -105,6 +107,7 @@ export function TramDocLibrary({
                       onClick={() => {
                         setSpotlightBookId(book.id);
                         setActiveSliceIdx(0);
+                        setShowFullIntro(false);
                       }}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                         active
@@ -143,6 +146,18 @@ export function TramDocLibrary({
               <p className="mt-3 text-sm leading-relaxed text-[#384845]">
                 {spotlightBook.shortDesc}
               </p>
+              <div className="mt-3 rounded-2xl border border-[#172d35]/10 bg-white/75 px-4 py-3 text-xs leading-relaxed text-[#384845]">
+                <p className={showFullIntro ? 'whitespace-pre-line' : 'line-clamp-4 whitespace-pre-line'}>
+                  {spotlightBook.chapter1Excerpt}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowFullIntro((v) => !v)}
+                  className="mt-1.5 font-semibold text-[#6B2D5C] hover:underline"
+                >
+                  {showFullIntro ? 'Thu gọn giới thiệu' : 'Đọc trọn phần giới thiệu trang sách →'}
+                </button>
+              </div>
               <div className="mt-3.5 rounded-xl border border-[#172d35]/10 bg-white/80 px-3.5 py-2.5 text-xs text-[#4f5d59]">
                 Vị trí kệ: <strong className="text-[#142b36]">{spotlightBook.shelfLocation}</strong>
                 <span className="mx-1.5" aria-hidden="true">·</span>
@@ -196,7 +211,7 @@ export function TramDocLibrary({
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#6B2D5C]">
-                    Những lát cắt về {spotlightBook.shortName.toLowerCase()}
+                    {spotlightBook.sliceHeading ?? `Những lát cắt về ${spotlightBook.shortName}`}
                   </div>
                   <h4 className="mt-1 font-serif text-xl font-semibold text-[#142b36]">
                     Khám phá 5 mạch giá trị từ trang sách
@@ -270,10 +285,20 @@ export function TramDocLibrary({
               </div>
 
               {spotlightBook.practicalJourneyNote && (
-                <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[#172d35]/10 bg-[#f4efe3] px-5 py-4 sm:flex-row sm:items-center">
-                  <div className="max-w-2xl text-xs leading-relaxed text-[#384845]">
-                    <strong className="text-[#142b36]">Từ trang sách đến hành trình thực: </strong>
-                    {spotlightBook.practicalJourneyNote}
+                <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-[#172d35]/10 bg-[#f4efe3] px-5 py-4 sm:flex-row sm:items-center">
+                  <div className="flex items-center gap-3.5">
+                    <div className="hidden shrink-0 rounded-xl border border-[#172d35]/15 bg-white p-1.5 sm:block">
+                      <QRCodeSVG
+                        value={`https://thuvienntt.hue.edu.vn/tram-doc/${spotlightBook.libCode}`}
+                        size={54}
+                        fgColor="#142b36"
+                        bgColor="#ffffff"
+                      />
+                    </div>
+                    <div className="max-w-2xl text-xs leading-relaxed text-[#384845]">
+                      <strong className="text-[#142b36]">Từ trang sách đến hành trình thực: </strong>
+                      {spotlightBook.practicalJourneyNote}
+                    </div>
                   </div>
                   <button
                     type="button"
