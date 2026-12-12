@@ -17,7 +17,7 @@ export default function App() {
   const [criticalBookId, setCriticalBookId] = useState<string>(HERITAGE_ITEMS[0].id);
 
   const [activeBookItem, setActiveBookItem] = useState<HeritageItem | null>(null);
-  const [activeBookTab, setActiveBookTab] = useState<'read' | 'borrow'>('read');
+  const [activeBookTab, setActiveBookTab] = useState<'read' | '3d' | 'borrow'>('read');
 
   const [worksheets, setWorksheets] = useState<WorksheetRecord[]>([]);
   const [creations, setCreations] = useState<CreationRecord[]>([]);
@@ -80,7 +80,7 @@ export default function App() {
   );
 
   const handleOpenBook = useCallback(
-    (item: HeritageItem, tab: 'read' | 'borrow' = 'read') => {
+    (item: HeritageItem, tab: 'read' | '3d' | 'borrow' = 'read') => {
       setActiveBookItem(item);
       setActiveBookTab(tab);
       if (tab === 'read') {
@@ -91,7 +91,7 @@ export default function App() {
   );
 
   const handleBookTabChange = useCallback(
-    (tab: 'read' | 'borrow') => {
+    (tab: 'read' | '3d' | 'borrow') => {
       setActiveBookTab(tab);
       if (tab === 'read') {
         trackEvent('preview_read');

@@ -8,6 +8,7 @@ import {
   Check,
   MessageSquareQuote,
   Ticket,
+  Box,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HERITAGE_ITEMS, type HeritageItem } from '../data/heritageData';
@@ -16,7 +17,7 @@ import { FIGMA_GENTLE, FIGMA_QUICK, FIGMA_VIEWPORT } from '../utils/figmaMotion'
 interface HeritageMapSectionProps {
   selectedPlaceId: string;
   onSelectPlace: (id: string) => void;
-  onOpenBook: (item: HeritageItem, tab?: 'read' | 'borrow') => void;
+  onOpenBook: (item: HeritageItem, tab?: 'read' | '3d' | 'borrow') => void;
   onOpenCritical: (item: HeritageItem) => void;
   onTrackMapEvent: () => void;
   onNotify: (msg: string) => void;
@@ -105,9 +106,12 @@ export function HeritageMapSection({
     const container = mapContainerRef.current;
     if (!container || mapInstanceRef.current) return;
 
+    const initialCoords: [number, number] =
+      HERITAGE_ITEMS[0]?.coords ?? [16.4665, 107.5835];
+
     const map = L.map(container, {
       scrollWheelZoom: false,
-    }).setView([16.4665, 107.5835], 13);
+    }).setView(initialCoords, 13);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
@@ -287,21 +291,15 @@ export function HeritageMapSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={FIGMA_VIEWPORT}
           transition={FIGMA_GENTLE}
-          className="flex flex-col justify-between gap-4 border-b border-[#BA833E]/30 pb-6 md:flex-row md:items-end"
+          className="border-b border-[#BA833E]/30 pb-6"
         >
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#FFFAE6] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8D2315] border border-[#BA833E]/40">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C75816]" />
-              Bản đồ Địa chí GPS Huế (Sau sắp xếp hành chính)
-            </span>
-            <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#1E4352] sm:text-4xl text-balance">
-              Mỗi tọa độ Huế, một cuốn sách địa chí.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[#594432]">
-            Cập nhật tên phường mới Thành phố Huế (Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ,
-            Thủy Xuân, Dương Nỗ) kết nối trực tiếp tới mã kệ sách tại Thư viện NTT.
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#FFFAE6] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8D2315] border border-[#BA833E]/40">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C75816]" />
+            Thư viện mở NTT · Thành phố Huế
+          </span>
+          <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#1E4352] sm:text-4xl text-balance">
+            Bản đồ Địa chí GPS Huế
+          </h2>
         </motion.div>
 
         {/* GPS & Quick Controls Toolbar */}
@@ -478,14 +476,14 @@ export function HeritageMapSection({
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-[#172d35]/12 pt-4">
+            <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[#172d35]/12 pt-4">
               <motion.button
                 type="button"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 transition={FIGMA_QUICK}
                 onClick={() => onOpenBook(selectedItem, 'read')}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#142b36] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#234554] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#142b36] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#234554] whitespace-nowrap"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Đọc thử
@@ -495,8 +493,19 @@ export function HeritageMapSection({
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 transition={FIGMA_QUICK}
+                onClick={() => onOpenBook(selectedItem, '3d')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#8d5228] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#73411e] whitespace-nowrap"
+              >
+                <Box className="h-3.5 w-3.5" />
+                Bản 3D
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                transition={FIGMA_QUICK}
                 onClick={() => onOpenBook(selectedItem, 'borrow')}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#700000] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#700000] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
               >
                 <Ticket className="h-3.5 w-3.5" />
                 Mượn sách
@@ -507,7 +516,7 @@ export function HeritageMapSection({
                 whileTap={{ scale: 0.96 }}
                 transition={FIGMA_QUICK}
                 onClick={() => onOpenCritical(selectedItem)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#172d35]/20 px-3.5 py-2.5 text-xs font-semibold text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#172d35]/20 px-3.5 py-2.5 text-xs font-semibold text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
               >
                 <MessageSquareQuote className="h-3.5 w-3.5" />
                 Phản biện

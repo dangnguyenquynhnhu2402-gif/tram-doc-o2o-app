@@ -10,14 +10,14 @@ interface ChatMessage {
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
     role: 'model',
-    text: 'Chào bạn! Mình là Cò NTT. Mình có thể giúp bạn tra cứu sách địa chí Huế theo mã kho, gợi mở câu hỏi Đọc phản biện 3 bước, hoặc giải đáp về bản đồ di sản Huế sau sắp xếp hành chính!',
+    text: 'Chào bạn! Mình là Cò NTT. Mình có thể giúp bạn tra cứu sách địa chí Huế theo mã kho, gợi mở câu hỏi Đọc phản biện 3 bước, hoặc giải đáp về bản đồ địa chí GPS Huế!',
   },
 ];
 
 const QUICK_PROMPTS = [
-  'Giới thiệu về Nguyễn Trường Tộ',
+  'Giới thiệu sách Lễ Trai Đặng Văn Hòa',
   'Khung Đọc phản biện 3 bước là gì?',
-  'Bản đồ Huế sau sáp nhập có những phường nào?',
+  'Cách tìm mã kệ sách trên Bản đồ GPS Huế?',
   'Gợi ý chủ đề Podcast Chuyện Cố đô',
 ];
 

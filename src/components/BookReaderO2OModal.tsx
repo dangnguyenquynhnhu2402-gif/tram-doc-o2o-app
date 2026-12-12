@@ -9,13 +9,15 @@ import {
   BookOpen,
   Ticket,
   ArrowRight,
+  Box,
 } from 'lucide-react';
 import type { HeritageItem } from '../data/heritageData';
+import { Book3DViewer } from './Book3DViewer';
 
 interface BookReaderO2OModalProps {
   item: HeritageItem | null;
-  activeTab: 'read' | 'borrow';
-  onTabChange: (tab: 'read' | 'borrow') => void;
+  activeTab: 'read' | '3d' | 'borrow';
+  onTabChange: (tab: 'read' | '3d' | 'borrow') => void;
   onClose: () => void;
   onBorrowSuccess: () => void;
   onOpenCritical: (item: HeritageItem) => void;
@@ -123,7 +125,9 @@ export function BookReaderO2OModal({
                   <div className="text-xs font-semibold uppercase tracking-widest text-[#9c5947]">
                     {activeTab === 'read'
                       ? 'Mục 01 · Màng lọc thông tin — Đọc thử Chương 1'
-                      : 'Mục 02 · Chuyển đổi O2O — Phiếu mượn sách giấy'}
+                      : activeTab === '3d'
+                        ? 'Mục 02 · Phiên bản Sách 3D — Xoay 360° quan sát bìa & gáy sách'
+                        : 'Mục 03 · Chuyển đổi O2O — Phiếu mượn sách giấy'}
                   </div>
                   <h2
                     id="book-reader-title"
@@ -147,10 +151,10 @@ export function BookReaderO2OModal({
                 </button>
               </div>
 
-              {/* Segmented Tab Bar separating Đọc thử & Mượn sách */}
+              {/* Segmented Tab Bar separating Đọc thử, Phiên bản 3D & Mượn sách */}
               <div
                 role="tablist"
-                aria-label="Chọn mục Đọc thử hoặc Mượn sách"
+                aria-label="Chọn mục Đọc thử, Phiên bản 3D hoặc Mượn sách"
                 className="mt-4 inline-flex flex-wrap gap-1 rounded-full bg-[#f1ede4] p-1"
               >
                 <button
@@ -171,6 +175,26 @@ export function BookReaderO2OModal({
                   )}
                   <BookOpen className="relative z-10 h-3.5 w-3.5" />
                   <span className="relative z-10">Đọc thử Chương 1</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === '3d'}
+                  onClick={() => onTabChange('3d')}
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                    activeTab === '3d' ? 'text-white' : 'text-[#4a5a56] hover:text-[#142b36]'
+                  }`}
+                >
+                  {activeTab === '3d' && (
+                    <motion.span
+                      layoutId="book-modal-tab-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#8d5228]"
+                    />
+                  )}
+                  <Box className="relative z-10 h-3.5 w-3.5" />
+                  <span className="relative z-10">Phiên bản 3D</span>
                 </button>
 
                 <button
@@ -225,6 +249,14 @@ export function BookReaderO2OModal({
                       <div className="mt-5 flex flex-col gap-2">
                         <button
                           type="button"
+                          onClick={() => onTabChange('3d')}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#73411e]"
+                        >
+                          <Box className="h-3.5 w-3.5" />
+                          Xem ấn bản sách 3D
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => onTabChange('borrow')}
                           className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#700000] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#520000]"
                         >
@@ -244,6 +276,50 @@ export function BookReaderO2OModal({
                           Mở Phiếu Đọc Phản Biện
                         </button>
                       </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : activeTab === '3d' ? (
+                <motion.div
+                  key="tab-3d"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="p-5 sm:p-7"
+                >
+                  <Book3DViewer item={item} />
+
+                  <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[#172d35]/12 bg-[#f4efe4] px-4 py-3.5 sm:flex-row sm:items-center">
+                    <div className="text-xs text-[#384845]">
+                      <span className="font-semibold text-[#142b36]">Vị trí thư viện:</span>{' '}
+                      {item.shelfLocation}
+                      {item.book3d?.editionNote && (
+                        <>
+                          <span className="mx-1.5 text-[#9c5947]" aria-hidden="true">
+                            ·
+                          </span>
+                          <span>{item.book3d.editionNote}</span>
+                        </>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onTabChange('read')}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#172d35]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#142b36] hover:bg-[#ebe5d8] whitespace-nowrap"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        Đọc thử Chương 1
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onTabChange('borrow')}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#700000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
+                      >
+                        <Ticket className="h-3.5 w-3.5" />
+                        Đặt mượn sách giấy
+                      </button>
                     </div>
                   </div>
                 </motion.div>

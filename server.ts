@@ -396,8 +396,8 @@ async function startServer() {
       id: `ws-${Date.now()}`,
       studentName: studentName.trim(),
       className: className.trim(),
-      bookId: bookId || 'kinhthanh',
-      bookTitle: bookTitle || 'Tài liệu Văn hóa Huế',
+      bookId: bookId || 'dangvanhoa',
+      bookTitle: bookTitle || 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
       step1Essence: step1Essence.trim(),
       step2Multidimensional: step2Multidimensional.trim(),
       step3Practice: step3Practice.trim(),
@@ -440,8 +440,8 @@ async function startServer() {
       title: title.trim(),
       authorName: authorName.trim(),
       className: className.trim(),
-      bookId: bookId || 'kinhthanh',
-      bookTitle: bookTitle || 'Tài liệu Địa chí Huế',
+      bookId: bookId || 'dangvanhoa',
+      bookTitle: bookTitle || 'Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp',
       summary: summary.trim(),
       durationLabel,
       audioDataUrl,
@@ -554,7 +554,7 @@ Hãy phản hồi khích lệ, súc tích bằng tiếng Việt, nêu rõ điể
           systemInstruction: `Bạn là "Cò NTT", trợ lý AI thân thiện, học thuật và giàu tư duy phản biện của Thư viện mở NTT (Trường THPT Nguyễn Trường Tộ, Thành phố Huế).
 Bạn am hiểu sâu sắc:
 1. Mô hình Thư viện kết nối Thực – Ảo (O2O) gồm 3 trạm: Trạm Đọc (màng lọc thông tin, mã kho sách NTT-HUE-*, định vị bản đồ), Trạm Ngẫm (Khung Đọc phản biện 3 bước: Chắt lọc tinh hoa → Lăng kính đa chiều liên môn Kinh tế/Pháp luật/Lịch sử → Kết nối thực tiễn), Trạm Hành (đồng kiến tạo Mindmap & Podcast Chuyện Cố đô).
-2. Bản đồ số Huế sau sắp xếp hành chính với các phường: Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ, Thủy Xuân, Dương Nỗ cùng 8 điểm di sản gắn liền với các đầu sách gốc và mã kệ tại Thư viện NTT.
+2. Bản đồ Địa chí GPS Huế kết nối tọa độ di sản với từng đầu sách gốc và mã kệ tại Thư viện NTT.
 3. Trả lời rõ ràng, có cấu trúc, chuẩn xác bằng tiếng Việt, gợi mở câu hỏi phản biện khi phù hợp.`,
         },
       });

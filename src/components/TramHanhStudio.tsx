@@ -72,7 +72,7 @@ export function TramHanhStudio({
   // Podcast studio state
   const [podAuthor, setPodAuthor] = useState('');
   const [podClass, setPodClass] = useState('');
-  const [podBookId, setPodBookId] = useState(HERITAGE_ITEMS[6].id);
+  const [podBookId, setPodBookId] = useState(HERITAGE_ITEMS[0]?.id ?? '');
   const [podTitle, setPodTitle] = useState('');
   const [podScript, setPodScript] = useState('');
   const [recording, setRecording] = useState(false);

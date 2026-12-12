@@ -28,7 +28,7 @@ const STATIONS: StationCardConfig[] = [
     hueColorName: 'Sắc Chàm Pháp Lam',
     subtitle: 'Màng lọc số & O2O',
     theory:
-      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, định vị 8 di sản trên bản đồ GPS và nhận phiếu giữ sách giấy tại thư viện trường.',
+      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, định vị các di sản trên bản đồ GPS và nhận phiếu giữ sách giấy tại thư viện trường.',
     highlights: ['Đọc thử Chương 1', 'Bản đồ GPS Huế', 'Phiếu mượn O2O'],
     target: '#tram-doc',
     accent: '#1E4352',
