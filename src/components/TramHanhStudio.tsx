@@ -9,8 +9,11 @@ import {
   Plus,
   X,
   Pencil,
+  Map as MapIcon,
+  Route,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { QRCodeSVG } from 'qrcode.react';
 import { HERITAGE_ITEMS, RUBRIC_CRITERIA } from '../data/heritageData';
 import { FIGMA_GENTLE, FIGMA_QUICK, FIGMA_VIEWPORT } from '../utils/figmaMotion';
 import {
@@ -21,10 +24,15 @@ import {
   type MindmapDocument,
   type MindmapNodeData,
 } from './MindmapStudio';
+import {
+  MachHueLeafletView,
+  MachHueMapStudio,
+  type MachHueMapDocument,
+} from './MachHueMapStudio';
 
 export interface CreationRecord {
   id: string;
-  type: 'mindmap' | 'podcast';
+  type: 'mindmap' | 'podcast' | 'map';
   title: string;
   authorName: string;
   className: string;
@@ -41,6 +49,7 @@ export interface CreationRecord {
   centerY?: number;
   canvasBg?: string;
   canvasStickers?: CanvasStickerData[];
+  mapRoute?: MachHueMapDocument;
   rubricScores: {
     logic: number;
     multiPerspective: number;
@@ -60,11 +69,17 @@ export function TramHanhStudio({
   onCreationPublished,
   onNotify,
 }: TramHanhStudioProps) {
-  const [activeTab, setActiveTab] = useState<'showcase' | 'create-mindmap' | 'create-podcast'>('showcase');
-  const [filterType, setFilterType] = useState<'all' | 'mindmap' | 'podcast'>('all');
+  const [activeTab, setActiveTab] = useState<
+    'showcase' | 'create-map' | 'create-mindmap' | 'create-podcast'
+  >('showcase');
+  const [filterType, setFilterType] = useState<'all' | 'map' | 'mindmap' | 'podcast'>('all');
   const [selectedMindmap, setSelectedMindmap] = useState<CreationRecord | null>(null);
+  const [selectedMapRecord, setSelectedMapRecord] = useState<CreationRecord | null>(null);
+  const [previewMapActiveId, setPreviewMapActiveId] = useState<string>('');
   const [remixDoc, setRemixDoc] = useState<MindmapDocument | null>(null);
+  const [remixMapDoc, setRemixMapDoc] = useState<MachHueMapDocument | null>(null);
   const [studioKey, setStudioKey] = useState(0);
+  const [mapStudioKey, setMapStudioKey] = useState(0);
   const [playingPodcastId, setPlayingPodcastId] = useState<string | null>(null);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
 
@@ -142,6 +157,15 @@ export function TramHanhStudio({
     setSelectedMindmap(null);
     setActiveTab('create-mindmap');
     onNotify('Đã mở sơ đồ vào xưởng để bạn tùy ý chỉnh sửa màu sắc & sticker!');
+  };
+
+  const handleRemixMap = (record: CreationRecord) => {
+    if (!record.mapRoute) return;
+    setRemixMapDoc(record.mapRoute);
+    setMapStudioKey((k) => k + 1);
+    setSelectedMapRecord(null);
+    setActiveTab('create-map');
+    onNotify('Đã mở Mạch Huế Map để bạn bổ sung dấu ấn & nối tuyến khám phá mới!');
   };
 
   const startRecording = async () => {
@@ -255,7 +279,8 @@ export function TramHanhStudio({
             Biến hiểu biết thành sản phẩm. Lan tỏa giá trị Huế.
           </h2>
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#4f5d59]">
-            Mỗi trang sách là một điểm khởi đầu. Thiết kế sơ đồ tư duy đa màu kèm sticker theo cách hiểu riêng hoặc thu âm Podcast để đưa văn hóa địa phương đến gần cộng đồng học sinh.
+            Di sản được kể lại bằng những góc nhìn mới, những hình thức sáng tạo và tiếng nói của người trẻ: từ{' '}
+            <strong className="text-[#142b36]">01. Mạch Huế Map</strong> nối điểm di sản, Sơ đồ tư duy đa sắc đến Podcast Cố đô.
           </p>
         </div>
 
@@ -263,6 +288,7 @@ export function TramHanhStudio({
         <div className="flex flex-wrap gap-1 rounded-full bg-[#f1ede4] p-1 shrink-0" role="tablist">
           {[
             { id: 'showcase' as const, label: `Kho Tri Thức (${creations.length})`, icon: null },
+            { id: 'create-map' as const, label: 'Mạch Huế Map', icon: MapIcon },
             { id: 'create-mindmap' as const, label: 'Tạo Sơ đồ tư duy', icon: Plus },
             { id: 'create-podcast' as const, label: 'Thu Podcast Cố đô', icon: Mic },
           ].map((tab) => {
@@ -309,6 +335,7 @@ export function TramHanhStudio({
               <div className="flex items-center gap-1 rounded-full bg-[#f1ede4] p-1">
                 {[
                   { id: 'all', label: 'Tất cả sản phẩm' },
+                  { id: 'map', label: 'Mạch Huế Map' },
                   { id: 'mindmap', label: 'Sơ đồ tư duy' },
                   { id: 'podcast', label: 'Podcast Chuyện Cố đô' },
                 ].map((tab) => {
@@ -317,7 +344,9 @@ export function TramHanhStudio({
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setFilterType(tab.id as 'all' | 'mindmap' | 'podcast')}
+                      onClick={() =>
+                        setFilterType(tab.id as 'all' | 'map' | 'mindmap' | 'podcast')
+                      }
                       className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                         active ? 'text-[#142b36]' : 'text-[#4f5d59] hover:text-[#142b36]'
                       }`}
@@ -334,14 +363,24 @@ export function TramHanhStudio({
                   );
                 })}
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab('create-mindmap')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#6B2D5C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#532047]"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Tự vẽ Sơ đồ tư duy đa màu
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('create-map')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#143B4D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1e5066] whitespace-nowrap"
+                >
+                  <Route className="h-3.5 w-3.5" />
+                  Mở Mạch Huế Map
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('create-mindmap')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#6B2D5C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#532047] whitespace-nowrap"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Tự vẽ Sơ đồ tư duy đa màu
+                </button>
+              </div>
             </div>
 
             <div className="grid gap-5 md:grid-cols-3">
@@ -358,10 +397,17 @@ export function TramHanhStudio({
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs text-[#9c5947]">
                         <span className="font-semibold uppercase tracking-wider">
-                          {item.type === 'mindmap' ? 'Sơ đồ tư duy' : 'Podcast Chuyện Cố đô'}
+                          {item.type === 'map'
+                            ? 'Mạch Huế Map'
+                            : item.type === 'mindmap'
+                              ? 'Sơ đồ tư duy'
+                              : 'Podcast Chuyện Cố đô'}
                         </span>
                         <span className="font-mono text-[#5c7068] tabular-nums">
-                          {item.durationLabel ?? `${item.mindmapNodes?.length ?? 4} nhánh`}
+                          {item.durationLabel ??
+                            (item.type === 'map'
+                              ? `${item.mapRoute?.selectedIds?.length ?? 3} điểm nối`
+                              : `${item.mindmapNodes?.length ?? 4} nhánh`)}
                         </span>
                       </div>
 
@@ -383,7 +429,35 @@ export function TramHanhStudio({
                         <span>Giải pháp {item.rubricScores.solution}/5</span>
                       </div>
 
-                      {item.type === 'mindmap' ? (
+                      {item.type === 'map' ? (
+                        <div className="flex gap-1.5">
+                          <motion.button
+                            type="button"
+                            whileTap={{ scale: 0.96 }}
+                            onClick={() => {
+                              setSelectedMapRecord(item);
+                              setPreviewMapActiveId(
+                                item.mapRoute?.selectedIds?.[0] ??
+                                  item.mapRoute?.points?.[0]?.id ??
+                                  ''
+                              );
+                            }}
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#143B4D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1e5066]"
+                          >
+                            <MapIcon className="h-3.5 w-3.5" />
+                            Xem Bản đồ
+                          </motion.button>
+                          <motion.button
+                            type="button"
+                            whileTap={{ scale: 0.96 }}
+                            onClick={() => handleRemixMap(item)}
+                            className="inline-flex items-center justify-center gap-1 rounded-full border border-[#172d35]/20 bg-[#faf8f4] px-3 py-2 text-xs font-semibold text-[#142b36] hover:bg-[#efeae0]"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                            Sửa
+                          </motion.button>
+                        </div>
+                      ) : item.type === 'mindmap' ? (
                         <div className="flex gap-1.5">
                           <motion.button
                             type="button"
@@ -458,6 +532,28 @@ export function TramHanhStudio({
                 ))}
               </div>
             </div>
+          </motion.div>
+        )}
+
+        {/* TAB 2: 01. MẠCH HUẾ MAP | BẢN ĐỒ DI SẢN – MẠCH NỐI GIÁ TRỊ */}
+        {activeTab === 'create-map' && (
+          <motion.div
+            key="tab-map"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={FIGMA_QUICK}
+          >
+            <MachHueMapStudio
+              key={mapStudioKey}
+              initialDoc={remixMapDoc}
+              onPublishSuccess={() => {
+                setRemixMapDoc(null);
+                setActiveTab('showcase');
+                onCreationPublished();
+              }}
+              onNotify={onNotify}
+            />
           </motion.div>
         )}
 
@@ -680,6 +776,113 @@ export function TramHanhStudio({
                     }
                   )}
                 />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mạch Huế Map Interactive Preview Modal */}
+      <AnimatePresence>
+        {selectedMapRecord && selectedMapRecord.mapRoute && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#09181e]/85 p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedMapRecord(null);
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={FIGMA_QUICK}
+              className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-[#172d35]/20 bg-[#fbf9f5] p-6 shadow-2xl"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#172d35]/12 pb-4">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#6B2D5C]">
+                    Mạch Huế Map · {selectedMapRecord.authorName} ({selectedMapRecord.className})
+                  </div>
+                  <h3 className="mt-1 font-serif text-2xl font-semibold text-[#142b36]">
+                    {selectedMapRecord.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#5c7068]">
+                    {selectedMapRecord.mapRoute.themeDesc}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleRemixMap(selectedMapRecord)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#6B2D5C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#532047]"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Chỉnh sửa Mạch nối này
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMapRecord(null)}
+                    aria-label="Đóng bản đồ Mạch Huế"
+                    className="grid h-9 w-9 place-items-center rounded-full border border-[#172d35]/15 hover:bg-[#ebe6df]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+                <MachHueLeafletView
+                  points={selectedMapRecord.mapRoute.points}
+                  selectedIds={selectedMapRecord.mapRoute.selectedIds}
+                  activePointId={previewMapActiveId}
+                  onSelectPoint={setPreviewMapActiveId}
+                  heightClass="h-[380px]"
+                />
+                {(() => {
+                  const pt =
+                    selectedMapRecord.mapRoute.points.find((p) => p.id === previewMapActiveId) ??
+                    selectedMapRecord.mapRoute.points[0];
+                  if (!pt) return null;
+                  return (
+                    <div className="flex flex-col justify-between rounded-2xl border border-[#172d35]/12 bg-white p-4 text-xs">
+                      <div className="space-y-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-[#6B2D5C]">
+                              Điểm di sản đang xem
+                            </div>
+                            <h4 className="mt-0.5 font-serif text-lg font-semibold text-[#142b36]">
+                              {pt.name}
+                            </h4>
+                            <p className="text-[11px] text-[#5c7068]">{pt.ward}</p>
+                          </div>
+                          <QRCodeSVG value={pt.qrUrl} size={56} fgColor="#142b36" bgColor="#ffffff" />
+                        </div>
+                        <p className="leading-relaxed text-[#384845]">
+                          <strong className="text-[#142b36]">Khảo cứu: </strong>
+                          {pt.researchContent}
+                        </p>
+                        <p className="leading-relaxed text-[#384845]">
+                          <strong className="text-[#142b36]">Giá trị nổi bật: </strong>
+                          {pt.highlightValue}
+                        </p>
+                        <p className="rounded-xl bg-[#f4efe4] p-2.5 leading-relaxed text-[#142b36]">
+                          <strong>Góc nhìn người đọc: </strong>
+                          {pt.readerPerspective}
+                        </p>
+                      </div>
+                      <p className="mt-3 border-t border-[#172d35]/10 pt-2 text-[11px] italic text-[#5c7068]">
+                        Nguồn: {pt.citation}
+                      </p>
+                    </div>
+                  );
+                })()}
               </div>
             </motion.div>
           </motion.div>

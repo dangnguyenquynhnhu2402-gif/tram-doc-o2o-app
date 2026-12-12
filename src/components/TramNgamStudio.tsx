@@ -188,12 +188,12 @@ export function TramNgamStudio({
               Trạm 02 · Trạm Ngẫm — Sắc Son Hoàng Thành
             </span>
             <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
-              Đừng chỉ tiếp nhận. Hãy đối thoại với điều mình đọc.
+              Đọc sâu – Hiểu đúng. Đối thoại với điều mình đọc.
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#4f5d59]">
-            Giàn giáo nhận thức giúp học sinh vận dụng kiến thức Kinh tế, Pháp luật, Lịch sử
-            để giải cấu trúc văn bản di sản và kiến tạo chính kiến độc lập.
+            Đọc di sản bằng sự chủ động, nhìn nhận bằng tư duy phản biện liên môn (Kinh tế, Pháp luật,
+            Lịch sử) và kết nối bằng trải nghiệm để kiến tạo chính kiến độc lập.
           </p>
         </motion.div>
 
@@ -208,7 +208,7 @@ export function TramNgamStudio({
                 bullets: [s.description],
                 productLabel: s.guidingPrompt,
                 worksheetTitle: s.title,
-                prompts: ['', '', ''] as [string, string, string],
+                prompts: [] as string[],
               }))).map((step, idx) => (
                 <motion.div
                   key={step.number}
@@ -349,7 +349,8 @@ export function TramNgamStudio({
 
                 {/* Editorial Subtitle with Crimson Highlight */}
                 <p className="relative z-10 mt-3 text-[13px] font-medium italic text-[#273E63] sm:text-sm">
-                  Đọc bằng sự tò mò – Suy nghĩ bằng góc nhìn riêng – Kết nối bằng hiểu biết{' '}
+                  {activeItem.worksheetSubtitle ??
+                    'Đọc bằng sự tò mò – Suy nghĩ bằng góc nhìn riêng – Kết nối bằng hiểu biết'}{' '}
                   <span className="font-bold not-italic text-[#BC2C29]">· {activeItem.shortName}</span>
                 </p>
 
@@ -560,6 +561,12 @@ export function TramNgamStudio({
                       {saving ? 'Đang lưu phiếu...' : 'Nộp Phiếu Đọc Phản Biện'}
                     </motion.button>
                   </div>
+
+                  {activeItem.worksheetFooter && (
+                    <p className="pt-1 text-center text-[11px] font-medium italic text-[#273E63]/85">
+                      {activeItem.worksheetFooter}
+                    </p>
+                  )}
                 </form>
 
                 {/* Bottom Heritage Footer matching demo: Hue Pavilion Cutout (Left) + QR THAM GIA NGAY (Right) */}

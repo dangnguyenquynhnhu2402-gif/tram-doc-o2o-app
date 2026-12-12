@@ -86,7 +86,7 @@ interface CanvasSticker {
 
 interface CreationRecord {
   id: string;
-  type: 'mindmap' | 'podcast';
+  type: 'mindmap' | 'podcast' | 'map';
   title: string;
   authorName: string;
   className: string;
@@ -103,6 +103,24 @@ interface CreationRecord {
   centerY?: number;
   canvasBg?: string;
   canvasStickers?: CanvasSticker[];
+  mapRoute?: {
+    routeName: string;
+    themeDesc: string;
+    selectedIds: string[];
+    points: Array<{
+      id: string;
+      name: string;
+      ward: string;
+      group: 'vat-the' | 'phi-vat-the' | 'tu-lieu';
+      coords: [number, number];
+      stickerId: string;
+      researchContent: string;
+      highlightValue: string;
+      readerPerspective: string;
+      citation: string;
+      qrUrl: string;
+    }>;
+  };
   rubricScores: {
     logic: number;
     multiPerspective: number;
@@ -454,6 +472,7 @@ async function startServer() {
       centerY,
       canvasBg,
       canvasStickers,
+      mapRoute,
     } = req.body as Partial<CreationRecord>;
 
     if (!type || !title?.trim() || !authorName?.trim() || !className?.trim() || !summary?.trim()) {
@@ -466,8 +485,8 @@ async function startServer() {
       title: title.trim(),
       authorName: authorName.trim(),
       className: className.trim(),
-      bookId: bookId || 'loicachaungoc',
-      bookTitle: bookTitle || 'Lời ca châu ngọc – 102 bài bản lời ca Huế',
+      bookId: bookId || 'hueconlaivoidisan',
+      bookTitle: bookTitle || 'Huế còn lại với di sản',
       summary: summary.trim(),
       durationLabel,
       audioDataUrl,
@@ -479,10 +498,15 @@ async function startServer() {
       centerY,
       canvasBg,
       canvasStickers,
+      mapRoute,
       rubricScores: {
         logic: 4,
-        multiPerspective: mindmapNodes && mindmapNodes.length >= 3 ? 5 : 4,
-        solution: 4,
+        multiPerspective:
+          (mindmapNodes && mindmapNodes.length >= 3) ||
+          (mapRoute && mapRoute.selectedIds.length >= 3)
+            ? 5
+            : 4,
+        solution: type === 'map' ? 5 : 4,
       },
       createdAt: new Date().toISOString(),
     };
@@ -585,9 +609,10 @@ Hãy phản hồi khích lệ, súc tích bằng tiếng Việt, nêu rõ điể
         config: {
           systemInstruction: `Bạn là "Cò NTT", trợ lý AI thân thiện, học thuật và giàu tư duy phản biện của Thư viện mở NTT (Trường THPT Nguyễn Trường Tộ, Thành phố Huế).
 Bạn am hiểu sâu sắc:
-1. Mô hình Thư viện kết nối Thực – Ảo (O2O) gồm 3 trạm: Trạm Đọc (màng lọc thông tin, mã kho sách NTT-HUE-*, định vị bản đồ), Trạm Ngẫm (Khung Đọc phản biện 3 bước: Chắt lọc tinh hoa → Lăng kính đa chiều liên môn Kinh tế/Pháp luật/Lịch sử → Kết nối thực tiễn), Trạm Hành (đồng kiến tạo Mindmap & Podcast Chuyện Cố đô).
-2. Bản đồ Địa chí GPS Huế kết nối tọa độ di sản với từng đầu sách gốc và mã kệ tại Thư viện NTT.
-3. Trả lời rõ ràng, có cấu trúc, chuẩn xác bằng tiếng Việt, gợi mở câu hỏi phản biện khi phù hợp.`,
+1. Mô hình Thư viện kết nối Thực – Ảo (O2O) gồm 3 trạm: Trạm Đọc (màng lọc thông tin, mã kho sách NTT-HUE-*, định vị bản đồ, sách 3D tương tác), Trạm Ngẫm (Khung Đọc phản biện 3 bước: Chắt lọc tinh hoa → Lăng kính đa chiều liên môn Kinh tế/Pháp luật/Lịch sử → Kết nối thực tiễn), Trạm Hành (01. Mạch Huế Map – Bản đồ di sản & mạch nối giá trị, Sơ đồ tư duy đa sắc & Podcast Chuyện Cố đô).
+2. Các đầu sách địa chí thực tế tại Thư viện NTT: "Huế còn lại với di sản" (TS. Phan Thanh Hải, mã NTT-HUE-DT04), "Kiến trúc chùa Thiên Mụ" (Hà Xuân Dương, mã NTT-HUE-DT03), "Lời ca châu ngọc – 102 bài bản lời ca Huế" (Bảo tàng Lịch sử TP Huế & Võ Quê, mã NTT-HUE-VH02), và "Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp" (mã NTT-HUE-DN09).
+3. Bản đồ Địa chí GPS Huế kết nối tọa độ di sản theo tên phường mới Thành phố Huế (Phú Xuân, Thuận Hóa, Kim Long, Thủy Xuân, Hóa Châu...) với từng đầu sách gốc và mã kệ tại Thư viện NTT.
+4. Trả lời rõ ràng, có cấu trúc, chuẩn xác bằng tiếng Việt, gợi mở câu hỏi phản biện khi phù hợp.`,
         },
       });
 

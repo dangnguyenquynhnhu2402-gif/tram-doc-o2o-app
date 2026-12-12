@@ -434,7 +434,7 @@ export function Book3DViewer({ item, compact = false }: Book3DViewerProps) {
     const halfTotalD = blockDepth / 2 + boardThick / 2;
 
     const boardEdgeMat = new THREE.MeshStandardMaterial({
-      color: item.book3d ? '#cfb888' : item.coverTone,
+      color: item.book3d?.boardColor ?? (item.book3d ? '#cfb888' : item.coverTone),
       roughness: 0.65,
       metalness: 0.02,
       envMapIntensity: 0.35,

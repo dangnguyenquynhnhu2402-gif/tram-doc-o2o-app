@@ -57,7 +57,165 @@ export interface MindmapDocument {
 const LOGICAL_W = 1000;
 const LOGICAL_H = 620;
 
-function buildTemplate(templateKey: 'loicachaungoc' | 'dangvanhoa' | 'blank'): MindmapDocument {
+function buildTemplate(
+  templateKey: 'hueconlaivoidisan' | 'thienmu' | 'loicachaungoc' | 'dangvanhoa' | 'blank'
+): MindmapDocument {
+  if (templateKey === 'hueconlaivoidisan') {
+    return {
+      title: 'Huế còn lại với di sản – 5 Mạch khảo cứu',
+      bookId: 'hueconlaivoidisan',
+      centerColorId: 'jade',
+      centerStickerId: 'pavilion',
+      centerX: 500,
+      centerY: 310,
+      canvasBg: 'parchment',
+      nodes: [
+        {
+          id: 'n1',
+          parentId: 'center',
+          category: 'essence',
+          label: '01. Kiến trúc & Di tích cung đình',
+          detail: 'Quy hoạch Kinh thành, cung điện, lăng tẩm triều Nguyễn hài hòa phong thủy sông Hương – núi Ngự.',
+          colorId: 'crimson',
+          stickerId: 'pavilion',
+          shape: 'rounded',
+          x: 205,
+          y: 125,
+        },
+        {
+          id: 'n2',
+          parentId: 'center',
+          category: 'history',
+          label: '02. Di sản tư liệu & Hán Nôm',
+          detail: 'Châu bản, Mộc bản, văn bia Ngự chế và thư tịch Hán Nôm lưu giữ ký ức hành chính – văn hóa Cố đô.',
+          colorId: 'lapis',
+          stickerId: 'book',
+          shape: 'card',
+          x: 205,
+          y: 320,
+        },
+        {
+          id: 'n3',
+          parentId: 'center',
+          category: 'custom',
+          label: '03. Văn hóa phi vật thể & Nghệ thuật',
+          detail: 'Nhã nhạc cung đình, Ca Huế, tuồng cổ, lễ hội và làng nghề thủ công trao truyền qua nhiều thế hệ.',
+          colorId: 'plum',
+          stickerId: 'lute',
+          shape: 'pill',
+          x: 235,
+          y: 505,
+        },
+        {
+          id: 'n4',
+          parentId: 'center',
+          category: 'econ-law',
+          label: '04. Tín ngưỡng & Tôn giáo',
+          detail: 'Sự giao thoa Phật giáo Đàng Trong, cổ tự bên sông Hương, tín ngưỡng thờ Mẫu và điện miếu.',
+          colorId: 'gold',
+          stickerId: 'lantern',
+          shape: 'rounded',
+          x: 790,
+          y: 170,
+        },
+        {
+          id: 'n5',
+          parentId: 'center',
+          category: 'solution',
+          label: '05. Bảo tồn & Phát huy hôm nay',
+          detail: 'Nối điểm di sản trên Mạch Huế Map, số hóa QR tư liệu và lan tỏa trách nhiệm của thế hệ trẻ NTT.',
+          colorId: 'jade',
+          stickerId: 'compass',
+          shape: 'dashed',
+          x: 790,
+          y: 445,
+        },
+      ],
+      canvasStickers: [
+        { id: 'cs1', stickerId: 'lotus', x: 500, y: 100, scale: 1 },
+        { id: 'cs2', stickerId: 'river', x: 590, y: 515, scale: 1 },
+      ],
+    };
+  }
+
+  if (templateKey === 'thienmu') {
+    return {
+      title: 'Kiến trúc chùa Thiên Mụ – Hà Xuân Dương',
+      bookId: 'thienmu',
+      centerColorId: 'lapis',
+      centerStickerId: 'pavilion',
+      centerX: 500,
+      centerY: 310,
+      canvasBg: 'parchment',
+      nodes: [
+        {
+          id: 'n1',
+          parentId: 'center',
+          category: 'essence',
+          label: 'Địa thế đồi Hà Khê & Cảnh quan',
+          detail: 'Tả ngạn sông Hương, thế hồi long, minh đường tụ thủy; mặt bằng giật cấp nương theo dốc đồi tự nhiên.',
+          colorId: 'jade',
+          stickerId: 'river',
+          shape: 'rounded',
+          x: 205,
+          y: 135,
+        },
+        {
+          id: 'n2',
+          parentId: 'center',
+          category: 'history',
+          label: 'Tiến trình lịch sử 1601 – Triều Nguyễn',
+          detail: 'Khởi lập 1601 (Nguyễn Hoàng), đại trùng tu 1710–1715 (Nguyễn Phúc Chu), tháp Phước Duyên thời Thiệu Trị.',
+          colorId: 'gold',
+          stickerId: 'book',
+          shape: 'card',
+          x: 205,
+          y: 330,
+        },
+        {
+          id: 'n3',
+          parentId: 'center',
+          category: 'custom',
+          label: 'Không gian Ngoại vi & Nội tự',
+          detail: 'Ngoại vi: bậc cấp, 4 trụ biểu, bi đình, Đại Hồng Chung, tháp Phước Duyên. Nội tự: Nghi Môn, trùng thiềm điệp ốc.',
+          colorId: 'crimson',
+          stickerId: 'pavilion',
+          shape: 'pill',
+          x: 235,
+          y: 500,
+        },
+        {
+          id: 'n4',
+          parentId: 'center',
+          category: 'econ-law',
+          label: 'Nghệ thuật & Thủ công truyền thống',
+          detail: 'Khung gỗ lim, ngói lưu ly, mộc nhà rường, đúc đồng, chạm đá, đắp vữa vôi và khảm sành sứ – pháp lam.',
+          colorId: 'plum',
+          stickerId: 'lens',
+          shape: 'rounded',
+          x: 790,
+          y: 165,
+        },
+        {
+          id: 'n5',
+          parentId: 'center',
+          category: 'solution',
+          label: 'Bảo tồn & Lan tỏa của Gen Z NTT',
+          detail: 'Đối chiếu thực địa, kể câu chuyện kiến trúc qua Sơ đồ tư duy và Podcast để giữ gìn di sản Cố đô.',
+          colorId: 'amber',
+          stickerId: 'compass',
+          shape: 'dashed',
+          x: 790,
+          y: 440,
+        },
+      ],
+      canvasStickers: [
+        { id: 'cs1', stickerId: 'lotus', x: 500, y: 100, scale: 1 },
+        { id: 'cs2', stickerId: 'lantern', x: 600, y: 520, scale: 1 },
+      ],
+    };
+  }
+
   if (templateKey === 'loicachaungoc') {
     return {
       title: 'Lời ca châu ngọc – 102 bài bản lời ca Huế',
@@ -629,7 +787,7 @@ export function MindmapStudio({
   onNotify,
 }: MindmapStudioProps) {
   const [doc, setDoc] = useState<MindmapDocument>(
-    () => initialDoc ?? buildTemplate('loicachaungoc')
+    () => initialDoc ?? buildTemplate('hueconlaivoidisan')
   );
   const [selected, setSelected] = useState<
     { kind: 'center' } | { kind: 'node'; id: string } | { kind: 'sticker'; id: string }
@@ -857,6 +1015,28 @@ export function MindmapStudio({
 
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] font-semibold text-[#5c7068]">Mẫu nhanh:</span>
+          <button
+            type="button"
+            onClick={() => {
+              const t = buildTemplate('hueconlaivoidisan');
+              setDoc(t);
+              setSelected({ kind: 'node', id: t.nodes[0].id });
+            }}
+            className="rounded-full border border-[#2E5B50]/35 bg-[#EBF4F0] px-3 py-1.5 text-[11px] font-semibold text-[#1E493D] hover:bg-[#daeae2]"
+          >
+            Huế còn lại với di sản
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const t = buildTemplate('thienmu');
+              setDoc(t);
+              setSelected({ kind: 'node', id: t.nodes[0].id });
+            }}
+            className="rounded-full border border-[#1E4352]/30 bg-[#EEF5F8] px-3 py-1.5 text-[11px] font-semibold text-[#1E4352] hover:bg-[#dceaf0]"
+          >
+            Chùa Thiên Mụ
+          </button>
           <button
             type="button"
             onClick={() => {

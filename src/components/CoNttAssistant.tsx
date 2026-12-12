@@ -15,10 +15,10 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 ];
 
 const QUICK_PROMPTS = [
+  'Khám phá sách Huế còn lại với di sản',
+  'Mạch Huế Map là gì?',
+  'Khám phá sách Kiến trúc chùa Thiên Mụ',
   'Khám phá sách Lời ca châu ngọc',
-  'Giới thiệu sách Lễ Trai Đặng Văn Hòa',
-  'Khung Đọc phản biện 3 bước là gì?',
-  'Gợi ý làm Sơ đồ tư duy & Podcast Huế',
 ];
 
 export function CoNttAssistant() {
