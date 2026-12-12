@@ -1,0 +1,6 @@
+{
+  "name": "Thư viện mở NTT — Chạm vào Huế",
+  "description": "Ứng dụng mô hình Thư viện kết nối Thực – Ảo (O2O) và phương pháp Đọc phản biện (Critical Reading) nhằm thay đổi hành vi và lan tỏa tài liệu văn hóa địa phương của học sinh Trường THPT Nguyễn Trường Tộ, thành phố Huế.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

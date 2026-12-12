@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b36">
+<title>Thư viện mở NTT — Chạm vào Huế</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=DM+Serif+Display&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#172d35;--navy:#142b36;--navy2:#203d47;--paper:#f4f0e7;--cream:#fbf8f0;--gold:#b78c50;--gold2:#d5b77f;--muted:#6c7774;--line:rgba(23,45,53,.13);--rust:#9c5947;--sage:#74877a;--shadow:0 18px 50px rgba(24,42,44,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.65}button,input{font:inherit}button{cursor:pointer}.serif{font-family:'Playfair Display',serif}.display{font-family:'DM Serif Display',serif;font-weight:400}.topline{height:5px;background:linear-gradient(90deg,var(--gold),#e0cda5,var(--rust))}.nav{position:sticky;top:0;z-index:40;background:rgba(244,240,231,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav-inner{max-width:1200px;margin:auto;padding:13px 28px;display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:205px}.brand-mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold2);font-family:Georgia;font-size:21px}.brand strong{display:block;font-size:13px;letter-spacing:.14em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em}.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{font-size:11.5px;text-decoration:none;color:#53615f;font-weight:600;transition:.2s;white-space:nowrap}.navlinks a:hover{color:var(--rust)}.nav-cta,.btn{border:0;border-radius:3px;padding:11px 17px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;transition:transform .25s,background .25s,box-shadow .25s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#294b55;box-shadow:0 8px 18px #142b3628}.menu-btn{display:none;background:none;border:0;font-size:22px;color:var(--ink)}
+.hero{background:var(--navy);color:#f6f0e4;position:relative;overflow:hidden;min-height:600px}.hero:before{content:"";position:absolute;width:620px;height:620px;border:1px solid #d6bd8c28;border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 48px #d6bd8c0b,0 0 0 100px #d6bd8c08}.hero:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #d6bd8c35;border-radius:50%;right:8%;bottom:-240px}.hero-inner{max-width:1200px;margin:auto;padding:90px 28px 84px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);font-weight:700}.hero h1{font:clamp(48px,6vw,78px)/1.05 'DM Serif Display',serif;letter-spacing:-.025em;margin:22px 0}.hero h1 em{color:var(--gold2);font-style:normal}.hero p{max-width:510px;color:#d5dcd7;font-size:14px;line-height:1.9}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn-gold{background:var(--gold);color:#182f37}.btn-outline{background:transparent;border:1px solid #d9c69f;color:#f5efdf}.hero-note{margin-top:38px;display:flex;align-items:center;gap:12px;color:#b9c4be;font-size:11px}.hero-note span{width:34px;height:1px;background:var(--gold)}.hero-art{min-height:390px;position:relative;display:grid;place-items:center;perspective:1000px}.art-frame{width:min(100%,430px);height:370px;border:1px solid #d9c69f55;position:relative;transform:rotateY(-8deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);background:linear-gradient(145deg,#284650,#172f39 65%,#203b42);box-shadow:24px 30px 60px #06171d66}.hero-art:hover .art-frame{transform:rotateY(0) rotateX(0) translateY(-5px)}.art-frame:before{content:"HUẾ";position:absolute;right:22px;top:12px;font:italic 18px 'Playfair Display';letter-spacing:.2em;color:#d4bc8b}.art-sun{position:absolute;width:190px;height:190px;border-radius:50%;background:#c8a56e;right:60px;top:65px;opacity:.92;box-shadow:0 0 80px #c8a56e40}.art-river{position:absolute;left:0;right:0;bottom:0;height:145px;background:linear-gradient(160deg,transparent 10%,#a9a28a 10.5%,#a9a28a 11%,transparent 11.5%),linear-gradient(175deg,#536f70,#233e48 55%,#152d38);clip-path:polygon(0 30%,20% 17%,43% 33%,65% 12%,100% 25%,100% 100%,0 100%)}.art-roof{position:absolute;bottom:115px;left:55px;width:220px;height:90px;background:#172b32;clip-path:polygon(0 45%,18% 20%,50% 0,82% 20%,100% 45%,92% 52%,50% 27%,8% 52%)}.art-building{position:absolute;bottom:75px;left:82px;width:166px;height:70px;background:#b99b69;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);opacity:.9}.art-label{position:absolute;left:22px;bottom:20px;color:#e7d9bd;font:13px 'Playfair Display';letter-spacing:.15em}.floating-card{position:absolute;right:-12px;bottom:35px;background:var(--cream);color:var(--ink);padding:14px 17px;width:160px;box-shadow:var(--shadow);transform:translateZ(40px)}.floating-card small{display:block;color:var(--rust);font-size:9px;letter-spacing:.16em}.floating-card strong{font:19px 'Playfair Display'}
+.section{max-width:1200px;margin:auto;padding:88px 28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--rust);font-weight:700;text-transform:uppercase}.section h2{font:clamp(32px,4vw,46px)/1.12 'DM Serif Display';margin:10px 0 0;letter-spacing:-.02em}.section-intro{max-width:450px;color:var(--muted);font-size:12px}.station-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.station{background:var(--cream);border:1px solid var(--line);padding:27px;min-height:250px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d;cursor:pointer}.station:hover{transform:translateY(-7px) rotateX(1deg);box-shadow:var(--shadow)}.station-no{font:italic 13px 'Playfair Display';color:var(--gold)}.station-icon{width:48px;height:48px;border:1px solid #b78c5070;border-radius:50%;display:grid;place-items:center;color:var(--rust);font-size:21px;margin:20px 0}.station h3{font:25px 'Playfair Display';margin:0 0 8px}.station p{font-size:12px;color:var(--muted);max-width:270px}.arrow{position:absolute;right:25px;bottom:24px;color:var(--gold);font-size:22px}
+
+/* Bản đồ số GPS & Sách địa danh */
+.map-band{background:#ede7da;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.gps-status{font-size:11.5px;color:#43534f;background:var(--cream);border:1px solid var(--line);padding:9px 14px;border-radius:3px;display:flex;align-items:center;gap:8px}
+.gps-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+.gps-dot.active{background:#2e8b57;box-shadow:0 0 0 4px rgba(46,139,87,.2)}
+.map-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.map-box{position:relative;border:1px solid var(--line);background:#dce3de;min-height:540px;box-shadow:var(--shadow);z-index:1}
+#hueMap{width:100%;height:100%;min-height:540px}
+.place-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.place-pill{border:1px solid var(--line);background:var(--cream);padding:7px 11px;font-size:10.5px;color:var(--ink);border-radius:2px;transition:.2s}
+.place-pill:hover,.place-pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.book-dossier{background:var(--cream);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.dossier-badge{display:inline-flex;align-items:center;gap:6px;background:#efe7d6;color:var(--rust);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-left:3px solid var(--gold);margin-bottom:10px}
+.dossier-place{font:26px 'DM Serif Display';margin:0 0 4px;color:var(--navy)}
+.dossier-admin{font-size:11px;color:var(--muted);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.book-card-box{background:#f5efe3;border:1px solid rgba(183,140,80,.35);padding:16px;margin-bottom:14px}
+.book-card-box small{display:block;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);font-weight:700}
+.book-card-box h4{font:20px 'Playfair Display';margin:6px 0 4px;color:var(--ink)}
+.book-author{font-size:11.5px;color:#4a5a56;margin-bottom:10px}
+.lib-code-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:#f6f0e4;padding:9px 12px;font-size:11px;border-radius:2px;margin-top:8px}
+.lib-code-box code{font-family:monospace;color:var(--gold2);font-size:11.5px;font-weight:700}
+.copy-code-btn{border:1px solid #d5b77f66;background:transparent;color:var(--gold2);padding:3px 8px;font-size:10px;border-radius:2px}
+.copy-code-btn:hover{background:var(--gold);color:var(--navy)}
+.book-highlights{margin:10px 0;padding:0;list-style:none}
+.book-highlights li{font-size:12px;color:#384845;padding:5px 0 5px 16px;position:relative;line-height:1.6}
+.book-highlights li:before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:10px;top:6px}
+.dossier-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.btn-3d{background:var(--rust);color:#fff}
+.btn-3d:hover{background:#7d4232}
+.custom-pin{background:var(--navy);color:var(--gold2);border:2px solid #fbf8f0;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.custom-pin.selected{background:var(--rust);color:#fff;transform:scale(1.15)}
+
+/* Modal Trình xem 3D Kiến trúc Di sản */
+.viewer3d-backdrop{position:fixed;inset:0;background:rgba(8,21,26,.86);backdrop-filter:blur(6px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.viewer3d-backdrop.show{display:flex}
+.viewer3d-modal{width:min(980px,100%);background:var(--navy);color:#f6f0e4;border:1px solid rgba(213,183,127,.35);box-shadow:0 35px 100px rgba(0,0,0,.65);display:grid;grid-template-columns:1.35fr .65fr;overflow:hidden;max-height:90vh}
+.viewer3d-stage{position:relative;background:radial-gradient(circle at 50% 35%,#294a55 0%,#12262f 75%,#0b1920 100%);min-height:470px;display:flex;flex-direction:column}
+#canvas3dContainer{width:100%;height:100%;min-height:470px;cursor:grab;position:relative}
+#canvas3dContainer:active{cursor:grabbing}
+.viewer3d-hud-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:5}
+.viewer3d-badge{background:rgba(20,43,54,.85);border:1px solid rgba(213,183,127,.4);padding:7px 12px;font-size:10px;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;backdrop-filter:blur(4px)}
+.viewer3d-controls{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;z-index:5}
+.cam-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cam-btn{border:1px solid rgba(213,183,127,.45);background:rgba(20,43,54,.85);color:#f6f0e4;padding:6px 10px;font-size:10.5px;border-radius:2px;transition:.2s}
+.cam-btn:hover,.cam-btn.active{background:var(--gold);color:var(--navy);font-weight:600}
+.viewer3d-hint{font-size:10px;color:#c3cec8;background:rgba(16,37,45,.8);padding:5px 10px;border-radius:2px}
+.viewer3d-sidebar{background:var(--cream);color:var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;position:relative}
+.viewer3d-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:24px;color:var(--ink)}
+.viewer3d-sidebar h3{font:24px 'DM Serif Display';margin:6px 28px 6px 0;color:var(--navy)}
+.viewer3d-sub{font-size:11px;color:var(--muted);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hotspot-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.hotspot-item{text-align:left;border:1px solid var(--line);background:#f5efe3;padding:10px 12px;border-radius:2px;transition:.2s}
+.hotspot-item:hover,.hotspot-item.active{border-color:var(--rust);background:#efe4d0}
+.hotspot-item strong{display:block;font-size:12px;color:var(--navy)}
+.hotspot-item span{display:block;font-size:11px;color:#4a5a56;margin-top:2px;line-height:1.5}
+.viewer3d-book-ref{margin-top:12px;padding:11px 12px;background:#e9e2d5;border-left:3px solid var(--gold);font-size:11px;color:#384845}
+
+.dark-band{background:#e8e1d3;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.library-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.searchbox{display:flex;align-items:center;gap:9px;background:var(--cream);border:1px solid var(--line);padding:0 14px;flex:1;min-width:220px}.searchbox input{border:0;background:transparent;outline:0;padding:13px 0;width:100%;font-size:12px;color:var(--ink)}.filter{border:1px solid var(--line);background:transparent;padding:11px 14px;color:var(--ink);font-size:11px}.filter.active{background:var(--navy);color:#fff}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.resource{background:var(--cream);border:1px solid var(--line);overflow:hidden;transition:.3s}.resource:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.resource-cover{height:155px;position:relative;overflow:hidden;background:#344f54;display:flex;align-items:end;padding:18px;color:#f8f1e4}.resource-cover:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #e5d2a255;border-radius:50%;right:-20px;top:-70px;box-shadow:0 0 0 25px #e5d2a20a,0 0 0 55px #e5d2a20a}.resource-cover:after{content:"";position:absolute;inset:auto 0 0;height:65%;background:linear-gradient(transparent,#10272eaa)}.resource-cover span{position:relative;z-index:1;font:25px 'Playfair Display'}.cover-2{background:#76594a}.cover-3{background:#536c60}.cover-4{background:#7b6d4e}.cover-5{background:#394b64}.cover-6{background:#8b5b4d}.resource-body{padding:18px}.tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);font-weight:700}.resource h3{font:20px 'Playfair Display';margin:7px 0}.resource p{font-size:11px;color:var(--muted);min-height:48px}.resource-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}.small-btn{border:1px solid var(--line);background:transparent;padding:8px 10px;font-size:10px;color:var(--ink)}.small-btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.small-btn.accent3d{background:var(--rust);color:white;border-color:var(--rust)}
+.method{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}.method-intro{position:sticky;top:100px}.method-intro p{font-size:13px;color:var(--muted)}.method-steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}.step-no{font:34px 'DM Serif Display';color:var(--gold)}.step h3{font:23px 'Playfair Display';margin:0 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}.question{margin-top:12px;padding:13px 16px;background:#e9e2d5;border-left:2px solid var(--gold);font-size:11px;color:#43534f}
+.o2o{background:var(--navy);color:#f7f0e3}.o2o .section{padding-top:76px;padding-bottom:76px}.o2o .kicker{color:var(--gold2)}.o2o .section-intro{color:#c3cec8}.o2o .section h2{color:#f7f0e3}.o2o-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px}.flow-item{padding:24px;border-top:1px solid #d7c08a66;position:relative}.flow-item:not(:last-child):after{content:"→";position:absolute;right:-8px;top:18px;color:var(--gold2);font-size:20px}.flow-item small{color:var(--gold2);letter-spacing:.15em;font-size:9px}.flow-item h3{font:24px 'Playfair Display';margin:10px 0}.flow-item p{font-size:11px;color:#c3cec8}.qr-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px;padding:20px 22px;background:#203e47;border:1px solid #d7c08a55}.qr-panel p{font-size:11px;color:#c3cec8;margin:4px 0}.qr-demo{width:76px;height:76px;background:#f6f0e4;color:var(--navy);display:grid;place-items:center;font-size:43px;flex-shrink:0}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.action-card{background:var(--cream);padding:25px;border:1px solid var(--line)}.action-card h3{font:24px 'Playfair Display';margin:0 0 8px}.action-card p{font-size:12px;color:var(--muted)}.action-card ul{padding-left:18px;color:var(--muted);font-size:11px}.action-card .btn{margin-top:10px}
+.footer{background:#10252d;color:#d8ded8;padding:38px 28px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:30px;align-items:center}.footer p{font-size:10px;color:#aebbb4;margin:4px 0}.footer strong{font-size:12px;letter-spacing:.15em}
+.modal-backdrop{position:fixed;inset:0;background:#08191dcc;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{width:min(620px,100%);max-height:85vh;overflow:auto;background:var(--cream);padding:28px;position:relative;box-shadow:0 30px 90px #0005}.modal-close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:23px}.modal h2{font:32px 'DM Serif Display';margin:0 35px 8px 0}.modal p{font-size:13px;color:var(--muted)}.modal .modal-label{font-size:9px;color:var(--rust);letter-spacing:.16em;text-transform:uppercase;font-weight:700}.reader-content{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:13px;line-height:1.9}
+.chat-launch{position:fixed;right:24px;bottom:22px;z-index:50;border:0;background:transparent;padding:0;filter:drop-shadow(0 9px 15px #142b3630);transition:transform .25s}.chat-launch:hover{transform:translateY(-5px) rotate(-3deg)}.stork{width:83px;height:92px;display:block}.chat-hint{position:absolute;right:76px;bottom:27px;background:var(--cream);border:1px solid var(--line);padding:8px 12px;white-space:nowrap;font-size:10px;box-shadow:var(--shadow);border-radius:15px 15px 2px 15px}.chat-window{position:fixed;right:24px;bottom:120px;width:min(390px,calc(100vw - 32px));height:540px;max-height:76vh;background:var(--cream);border:1px solid var(--line);box-shadow:0 25px 80px #10252d40;z-index:55;display:none;flex-direction:column}.chat-window.open{display:flex}.chat-head{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.chat-head .mini-stork{width:35px;height:35px;background:#f2eadb;border-radius:50%;display:grid;place-items:center;font-size:21px;flex-shrink:0}.chat-head strong{font-size:12px;display:block}.chat-head small{font-size:9px;color:#c9d3cc;display:block}.chat-head-actions{margin-left:auto;display:flex;align-items:center;gap:6px}.chat-head button{border:0;background:none;color:white;font-size:15px;padding:4px 6px;border-radius:4px}.chat-head button:hover{background:rgba(255,255,255,.12)}.ai-config{display:none;padding:10px 12px;background:#efe9dc;border-bottom:1px solid var(--line);font-size:10px}.ai-config.show{display:block}.ai-config label{display:block;font-weight:700;color:var(--navy);margin-bottom:4px}.ai-config input{width:100%;border:1px solid var(--line);background:#fff;padding:7px 9px;font-size:10px;margin-bottom:7px;outline:0}.ai-config-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.ai-config small{color:var(--muted);font-size:9px}.ai-config .save-ai{border:0;background:var(--navy);color:#fff;padding:5px 10px;border-radius:3px;font-size:10px;font-weight:600}.chat-body{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.bubble{max-width:89%;padding:10px 12px;font-size:11px;line-height:1.65;border-radius:12px;white-space:pre-line;word-break:break-word}.bubble.bot{background:#eee8dc;align-self:flex-start;border-bottom-left-radius:3px}.bubble.user{background:var(--navy);color:white;align-self:flex-end;border-bottom-right-radius:3px}.bubble.typing{opacity:.75;font-style:italic}.quick-asks{display:flex;gap:6px;flex-wrap:wrap}.quick-asks button{font-size:9px;border:1px solid var(--line);background:transparent;padding:6px 8px;border-radius:20px;color:var(--ink)}.quick-asks button:hover{background:#eee8dc}.chat-form{display:flex;padding:10px;border-top:1px solid var(--line);gap:7px}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);background:white;padding:10px;font-size:11px;outline:0}.chat-form button{border:0;background:var(--gold);color:var(--navy);padding:0 13px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:var(--navy);color:white;padding:10px 16px;font-size:11px;opacity:0;pointer-events:none;transition:.3s;z-index:100}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.map-layout,.viewer3d-modal{grid-template-columns:1fr}.map-box,#hueMap{min-height:400px}.viewer3d-stage,#canvas3dContainer{min-height:330px}}
+@media(max-width:850px){.navlinks{gap:10px}.navlinks a{font-size:10px}.hero-inner{gap:25px}.station-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}.method{gap:30px}}
+@media(max-width:650px){.nav-inner{padding:11px 18px}.menu-btn{display:block;margin-left:auto}.navlinks{display:none;position:absolute;top:63px;left:0;right:0;background:var(--cream);padding:18px 22px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 22px 55px}.hero-art{min-height:300px}.art-frame{height:290px}.art-sun{width:145px;height:145px}.hero h1{font-size:53px}.section{padding:62px 20px}.section-head{display:block}.section-intro{margin-top:14px}.station-grid,.resource-grid,.action-grid{grid-template-columns:1fr}.station{min-height:220px}.method{grid-template-columns:1fr;gap:20px}.method-intro{position:static}.o2o-flow{grid-template-columns:1fr}.flow-item:not(:last-child):after{content:"↓";right:20px;top:auto;bottom:-18px;z-index:2}.qr-panel{align-items:flex-start}.footer-inner{display:block}.footer-inner p{margin-top:12px}.chat-launch{right:12px;bottom:12px}.stork{width:70px;height:78px}.chat-hint{display:none}.chat-window{right:12px;bottom:96px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<nav class="nav">
+ <div class="nav-inner">
+  <a class="brand" href="#home"><span class="brand-mark">N</span><span><strong>THƯ VIỆN MỞ NTT</strong><small>CHẠM VÀO HUẾ · ĐỌC SÂU · HIỂU THẬT</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+  <div class="navlinks" id="navlinks"><a href="#stations">KHÔNG GIAN ĐỌC</a><a href="#gps-map">BẢN ĐỒ GPS &amp; 3D</a><a href="#library">KHO TÀI LIỆU</a><a href="#critical">ĐỌC PHẢN BIỆN</a><a href="#o2o">KẾT NỐI O2O</a><a href="#activities">LAN TỎA</a></div>
+  <button class="nav-cta" onclick="open3DViewer('kinhthanh')">MÔ HÌNH ĐẠI NỘI 3D ↗</button>
+ </div>
+</nav>
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">Một không gian đọc mới · Dành cho thế hệ NTT</div>
+   <h1>Chạm vào Huế.<br><em>Đọc sâu.</em><br>Hiểu thật.</h1>
+   <p>Không chỉ đọc để biết, mà còn đọc để đặt câu hỏi, khám phá mô hình di sản 3D, nhìn lại những điều thân thuộc và tự mình kể tiếp câu chuyện văn hóa Huế.</p>
+   <div class="hero-actions"><button class="btn btn-gold" onclick="document.querySelector('#gps-map').scrollIntoView({behavior:'smooth'})">MỞ BẢN ĐỒ GPS &amp; 3D ↗</button><button class="btn btn-outline" onclick="open3DViewer('kinhthanh')">KHÁM PHÁ ĐẠI NỘI 3D</button></div>
+   <div class="hero-note"><span></span> THƯ VIỆN KẾT NỐI THỰC – ẢO · THPT NGUYỄN TRƯỜNG TỘ</div>
+  </div>
+  <div class="hero-art" style="cursor:pointer" onclick="open3DViewer('kinhthanh')" title="Bấm để mở mô hình 3D Đại Nội Huế"><div class="art-frame"><div class="art-sun"></div><div class="art-roof"></div><div class="art-building"></div><div class="art-river"></div><div class="art-label">BẤM ĐỂ MỞ MÔ HÌNH ĐẠI NỘI 3D ↗</div><div class="floating-card"><small>GÓC NHÌN 3D MỚI</small><strong>Đại Nội Huế</strong><div style="font-size:10px;color:#6c7774;margin-top:3px">Xoay 360° &amp; khám phá kiến trúc.</div></div></div></div>
+ </div>
+</header>
+
+<section class="section" id="stations">
+ <div class="section-head"><div><div class="kicker">Explore · Ba điểm chạm</div><h2>Một hành trình, ba trạm dừng.</h2></div><p class="section-intro">Từ tiếp cận tri thức đến suy ngẫm và tạo ra giá trị mới. Mỗi trạm là một bước nhỏ để người đọc trở thành người chủ động kiến tạo tri thức.</p></div>
+ <div class="station-grid">
+  <article class="station" onclick="document.querySelector('#library').scrollIntoView({behavior:'smooth'})"><div class="station-no">01 / DISCOVER</div><div class="station-icon">⌕</div><h3>Trạm Đọc</h3><p>Tìm kiếm, khám phá và tiếp cận kho tài liệu về lịch sử, di tích, danh nhân, ẩm thực và nghệ thuật Huế.</p><span class="arrow">↗</span></article>
+  <article class="station" onclick="document.querySelector('#critical').scrollIntoView({behavior:'smooth'})"><div class="station-no">02 / REFLECT</div><div class="station-icon">✳</div><h3>Trạm Ngẫm</h3><p>Đọc có câu hỏi, kiểm chứng thông tin, so sánh góc nhìn và hình thành nhận định của riêng mình.</p><span class="arrow">↗</span></article>
+  <article class="station" onclick="document.querySelector('#activities').scrollIntoView({behavior:'smooth'})"><div class="station-no">03 / CREATE</div><div class="station-icon">✎</div><h3>Trạm Hành</h3><p>Biến điều đã đọc thành bài viết, sơ đồ tư duy, podcast hoặc video để chia sẻ cùng cộng đồng.</p><span class="arrow">↗</span></article>
+ </div>
+</section>
+
+<!-- Bản đồ số Huế tích hợp GPS sau sáp nhập & Mô hình 3D -->
+<div class="map-band" id="gps-map">
+<section class="section">
+ <div class="section-head">
+  <div>
+   <div class="kicker">Heritage GPS &amp; 3D · Bản đồ địa chí sau sáp nhập</div>
+   <h2>Mỗi tọa độ Huế, một cuốn sách &amp; không gian 3D.</h2>
+  </div>
+  <p class="section-intro">Định vị vị trí hiện tại trên bản đồ Thành phố Huế (cập nhật tên phường mới sau sắp xếp), bấm vào từng địa danh để mở <strong>mô hình kiến trúc 3D</strong> và cuốn sách gắn liền tại thư viện.</p>
+ </div>
+
+ <div class="map-toolbar">
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn btn-gold" id="locateGpsBtn">⌖ ĐỊNH VỊ GPS CỦA TÔI</button>
+   <button class="btn" id="nearestPlaceBtn">★ ĐỊA DANH GẦN NHẤT</button>
+   <button class="btn btn-3d" id="toolbar3dBtn">◈ XEM MÔ HÌNH 3D ĐỊA DANH NÀY</button>
+  </div>
+  <div class="gps-status" id="gpsStatus"><span class="gps-dot" id="gpsDot"></span><span id="gpsText">Chưa bật GPS — Bấm "Định vị GPS của tôi" để đo khoảng cách tới các di sản.</span></div>
+ </div>
+
+ <div class="place-pills" id="placePills"></div>
+
+ <div class="map-layout">
+  <div class="map-box"><div id="hueMap" aria-label="Bản đồ số di sản Huế"></div></div>
+  <aside class="book-dossier" id="bookDossier">
+   <div>
+    <div class="dossier-badge" id="dossierAdminBadge">ĐỊA DANH DI SẢN · THÀNH PHỐ HUẾ</div>
+    <h3 class="dossier-place" id="dossierPlaceName">Kinh thành Huế &amp; Ngọ Môn</h3>
+    <div class="dossier-admin" id="dossierAdminDetail">Đơn vị hành chính mới: Phường Phú Xuân, Thành phố Huế · Tọa độ: 16.4698° N, 107.5784° E</div>
+
+    <div class="book-card-box">
+     <small>CUỐN SÁCH GẮN LIỀN VỚI ĐỊA DANH</small>
+     <h4 id="dossierBookTitle">Kinh thành Huế – Kiến trúc &amp; Lịch sử Triều Nguyễn</h4>
+     <div class="book-author" id="dossierBookMeta">Tác giả: Phan Thuận An · NXB Thuận Hóa · Chủ đề: Di tích – Kiến trúc</div>
+     <div class="lib-code-box">
+      <span>Mã nguồn thư viện: <code id="dossierLibCode">NTT-HUE-DT01</code></span>
+      <button type="button" class="copy-code-btn" id="copyLibCodeBtn">Sao chép mã</button>
+     </div>
+    </div>
+
+    <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);font-weight:700">Những nét đặc biệt của cuốn sách</div>
+    <ul class="book-highlights" id="dossierHighlights"></ul>
+   </div>
+
+   <div class="dossier-actions">
+    <button class="btn btn-3d" id="dossier3dBtn">◈ XEM MÔ HÌNH 3D</button>
+    <button class="btn" id="dossierReadBtn">MỞ TƯ LIỆU ↗</button>
+    <button class="small-btn" id="dossierReflectBtn" style="padding:11px 13px;font-size:11px">Đọc phản biện</button>
+   </div>
+  </aside>
+ </div>
+</section>
+</div>
+
+<div class="dark-band">
+<section class="section" id="library">
+ <div class="section-head"><div><div class="kicker">Digital collection · Kho tư liệu</div><h2>Những câu chuyện làm nên Huế.</h2></div><p class="section-intro">Một điểm bắt đầu để tìm hiểu văn hóa địa phương. Mỗi đầu sách đều đi kèm tư liệu đọc, gợi ý đọc phản biện và không gian mô phỏng 3D.</p></div>
+ <div class="library-tools"><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Tìm di tích, danh nhân, nhã nhạc..." aria-label="Tìm tài liệu"></div><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="di-tich">Di tích</button><button class="filter" data-filter="danh-nhan">Danh nhân</button><button class="filter" data-filter="van-hoa">Văn hóa</button></div>
+ <div class="resource-grid" id="resourceGrid">
+  <article class="resource" data-category="di-tich" data-search="kinh thành huế đại nội ngọ môn di tích kiến trúc triều nguyễn"><div class="resource-cover"><span>Kinh thành Huế</span></div><div class="resource-body"><div class="tag">Di tích · Kiến trúc</div><h3>Dấu ấn một kinh đô</h3><p>Khám phá không gian Đại Nội – Ngọ Môn, cấu trúc kiến trúc và dấu tích một thời lịch sử.</p><div class="resource-actions"><button class="small-btn primary" data-read="kinhthanh">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="kinhthanh">Mô hình 3D</button><button class="small-btn" data-reflect="Kinh thành Huế">Đọc phản biện</button></div></div></article>
+  <article class="resource" data-category="danh-nhan" data-search="nguyễn trường tộ danh nhân canh tân tư tưởng"><div class="resource-cover cover-2"><span>Nguyễn Trường Tộ</span></div><div class="resource-body"><div class="tag">Danh nhân · Tư tưởng</div><h3>Khát vọng canh tân</h3><p>Tìm hiểu những đề xuất đổi mới và bối cảnh lịch sử đặt ra các vấn đề canh tân đất nước.</p><div class="resource-actions"><button class="small-btn primary" data-read="nguyentruongto">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="nguyentruongto">Mô hình 3D</button><button class="small-btn" data-reflect="Các đề xuất canh tân của Nguyễn Trường Tộ">Đọc phản biện</button></div></div></article>
+  <article class="resource" data-category="van-hoa" data-search="nhã nhạc cung đình huế duyệt thị đường âm nhạc truyền thống"><div class="resource-cover cover-3"><span>Nhã nhạc cung đình</span></div><div class="resource-body"><div class="tag">Nghệ thuật · Âm nhạc</div><h3>Âm thanh của di sản</h3><p>Nhìn nhã nhạc như một di sản sống tại Duyệt Thị Đường và cách người trẻ tiếp nhận hôm nay.</p><div class="resource-actions"><button class="small-btn primary" data-read="nhanhac">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="nhanhac">Mô hình 3D</button><button class="small-btn" data-reflect="Giá trị của Nhã nhạc cung đình Huế với người trẻ">Đọc phản biện</button></div></div></article>
+  <article class="resource" data-category="van-hoa" data-search="ẩm thực huế vỹ dạ cồn hến món ăn văn hóa vị huế"><div class="resource-cover cover-4"><span>Vị Huế</span></div><div class="resource-body"><div class="tag">Ẩm thực · Đời sống</div><h3>Văn hóa trong một món ăn</h3><p>Từ nguyên liệu, cách chế biến đến phép tắc thưởng thức – ẩm thực kể câu chuyện về nếp sống.</p><div class="resource-actions"><button class="small-btn primary" data-read="amthuc">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="amthuc">Mô hình 3D</button><button class="small-btn" data-reflect="Ẩm thực Huế phản ánh nếp sống địa phương như thế nào">Đọc phản biện</button></div></div></article>
+  <article class="resource" data-category="di-tich" data-search="chùa thiên mụ tháp phước duyên kiến trúc lịch sử sông hương"><div class="resource-cover cover-5"><span>Chùa Thiên Mụ</span></div><div class="resource-body"><div class="tag">Di tích · Tín ngưỡng</div><h3>Ngọn tháp bên dòng Hương</h3><p>Tiếp cận di tích qua lịch sử hình thành, tháp Phước Duyên 7 tầng và cảnh quan văn hóa Huế.</p><div class="resource-actions"><button class="small-btn primary" data-read="thienmu">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="thienmu">Mô hình 3D</button><button class="small-btn" data-reflect="Di tích Chùa Thiên Mụ trong đời sống Huế">Đọc phản biện</button></div></div></article>
+  <article class="resource" data-category="van-hoa" data-search="ca huế sông hương thuyền rồng nghệ thuật diễn xướng"><div class="resource-cover cover-6"><span>Ca Huế trên sông Hương</span></div><div class="resource-body"><div class="tag">Nghệ thuật · Diễn xướng</div><h3>Tiếng lòng trên dòng Hương</h3><p>Tìm hiểu không gian diễn xướng, đặc trưng âm nhạc và câu chuyện gìn giữ nghệ thuật truyền thống.</p><div class="resource-actions"><button class="small-btn primary" data-read="cahue">Đọc tư liệu ↗</button><button class="small-btn accent3d" data-view3d="cahue">Mô hình 3D</button><button class="small-btn" data-reflect="Làm thế nào để ca Huế gần hơn với người trẻ">Đọc phản biện</button></div></div></article>
+ </div>
+ <p id="noResults" style="display:none;font-size:12px;color:var(--muted);padding:20px 0">Chưa tìm thấy tài liệu phù hợp. Hãy thử một từ khóa khác.</p>
+</section>
+</div>
+
+<section class="section" id="critical">
+ <div class="method">
+  <div class="method-intro"><div class="kicker">Critical reading · Cẩm nang</div><h2>Đừng chỉ tiếp nhận.<br><em style="color:var(--rust)">Hãy đối thoại</em> với điều mình đọc.</h2><p>Đọc phản biện không có nghĩa là phủ nhận mọi thông tin. Đó là quá trình chủ động tìm hiểu nguồn gốc, đánh giá lập luận và đưa ra phản hồi có căn cứ.</p><button class="btn" onclick="openPractice()">THỬ ĐỌC PHẢN BIỆN ↗</button></div>
+  <div class="method-steps">
+   <div class="step"><div class="step-no">01</div><div><h3>Giải mã &amp; Hoài nghi tích cực</h3><p>Ai là người viết? Tài liệu ra đời trong bối cảnh nào? Người viết đang nhìn sự kiện từ góc độ nào? Thông tin nào cần được kiểm chứng thêm?</p><div class="question">Gợi ý: “Tại sao trong bối cảnh ấy, cụ Nguyễn Trường Tộ lại đưa ra những đề xuất canh tân?”</div></div></div>
+   <div class="step"><div class="step-no">02</div><div><h3>Đánh giá &amp; Liên hệ</h3><p>Đặt nội dung bên cạnh những nguồn tư liệu khác, đối chiếu với thực tế hiện nay và xem xét giá trị của vấn đề trong đời sống đương đại.</p><div class="question">Gợi ý: “Giá trị cốt lõi của Nhã nhạc cung đình Huế trong mắt người trẻ thời đại số là gì?”</div></div></div>
+   <div class="step"><div class="step-no">03</div><div><h3>Tái tạo &amp; Phản hồi</h3><p>Trình bày nhận định của bản thân bằng lập luận và dẫn chứng; có thể chuyển hóa thành bài viết, sơ đồ tư duy, podcast hoặc video ngắn.</p><div class="question">Gợi ý: “Nếu giới thiệu một di sản Huế với bạn bè, em sẽ chọn góc nhìn nào để câu chuyện trở nên gần gũi?”</div></div></div>
+  </div>
+ </div>
+</section>
+
+<div class="o2o" id="o2o"><section class="section">
+ <div class="section-head"><div><div class="kicker">Online to Offline · Kết nối hai không gian</div><h2>Một mã QR. Hai cách chạm vào tri thức.</h2></div><p class="section-intro">Không gian số mở rộng khả năng tiếp cận; thư viện vật lý tạo cơ hội gặp gỡ, đọc sách giấy và trao đổi trực tiếp.</p></div>
+ <div class="o2o-flow">
+  <div class="flow-item"><small>01 · ONLINE</small><h3>Khám phá trước</h3><p>Tìm tài liệu, xoay mô hình di sản 3D, nghe audio hoặc xem nội dung số để khơi gợi hứng thú.</p></div>
+  <div class="flow-item"><small>02 · OFFLINE</small><h3>Trải nghiệm thật</h3><p>Đến thư viện, tìm sách giấy theo mã kho, quét mã QR trên kệ hoặc bảng tin để mở tài nguyên liên quan.</p></div>
+  <div class="flow-item"><small>03 · SHARE</small><h3>Lan tỏa tiếp</h3><p>Gửi phản hồi, chia sẻ sản phẩm sáng tạo và giới thiệu tài liệu hữu ích tới bạn bè.</p></div>
+ </div>
+ <div class="qr-panel"><div><strong style="font:22px 'Playfair Display'">Điểm chạm O2O tại thư viện</strong><p>Đây là mã QR minh họa. Khi triển khai thật, nhóm nghiên cứu thay bằng QR dẫn tới tài liệu, mô hình 3D hoặc trang sách tương ứng.</p></div><div class="qr-demo" aria-label="Biểu tượng QR">▦</div></div>
+</section></div>
+
+<section class="section" id="activities">
+ <div class="section-head"><div><div class="kicker">From reading to sharing</div><h2>Đọc một mình. Lan tỏa cùng nhau.</h2></div><p class="section-intro">Tạo không gian để học sinh thử nghiệm, tranh luận và biến hiểu biết thành những sản phẩm văn hóa có tiếng nói riêng.</p></div>
+ <div class="action-grid">
+  <article class="action-card"><div class="kicker">Workshop · Đọc sâu – Hiểu Huế</div><h3>Học cách đọc đến tận cùng.</h3><p>Buổi thực hành theo nhóm, sử dụng tư liệu địa phương để luyện đặt câu hỏi, kiểm tra nguồn và xây dựng lập luận.</p><ul><li>Phân tích một tư liệu ngắn</li><li>Đặt câu hỏi và tìm nguồn đối chiếu</li><li>Trình bày nhận định có dẫn chứng</li></ul><button class="btn" onclick="showToast('Tính năng đăng ký workshop sẽ được kết nối khi có lịch tổ chức.')">TÌM HIỂU WORKSHOP ↗</button></article>
+  <article class="action-card"><div class="kicker">Culture Debate · Sân chơi tranh biện</div><h3>Cố đô dưới góc nhìn Gen Z.</h3><p>Không dừng ở việc ghi nhớ dữ kiện, học sinh được thử nhìn di sản từ nhiều phía và bảo vệ quan điểm bằng chứng cứ.</p><ul><li>Chủ đề tranh biện về văn hóa Huế</li><li>Phản biện dựa trên tư liệu đáng tin cậy</li><li>Tôn trọng khác biệt trong đối thoại</li></ul><button class="btn" onclick="openPractice()">THỬ MỘT CÂU HỎI ↗</button></article>
+ </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div><strong>THƯ VIỆN MỞ NTT</strong><p>Chạm vào Huế · Đọc sâu · Hiểu thật</p></div><p>Không gian học tập và khám phá văn hóa địa phương<br>Trường THPT Nguyễn Trường Tộ · Thành phố Huế</p></div></footer>
+
+<!-- Modal Trình xem Mô hình 3D Di sản -->
+<div class="viewer3d-backdrop" id="viewer3dBackdrop" role="dialog" aria-modal="true" aria-labelledby="v3dTitle">
+ <div class="viewer3d-modal">
+  <div class="viewer3d-stage">
+   <div class="viewer3d-hud-top">
+    <div class="viewer3d-badge" id="v3dBadge">MÔ HÌNH KIẾN TRÚC 3D · ĐẠI NỘI HUẾ</div>
+   </div>
+   <div id="canvas3dContainer"></div>
+   <div class="viewer3d-controls">
+    <div class="cam-btns">
+     <button type="button" class="cam-btn active" data-cam="overview">Toàn cảnh</button>
+     <button type="button" class="cam-btn" data-cam="front">Chính diện</button>
+     <button type="button" class="cam-btn" data-cam="top">Từ trên cao</button>
+     <button type="button" class="cam-btn" id="toggleRotateBtn">⟳ Tự xoay: BẬT</button>
+    </div>
+    <div class="viewer3d-hint">Kéo chuột để xoay 360° · Cuộn để thu phóng</div>
+   </div>
+  </div>
+  <div class="viewer3d-sidebar">
+   <div>
+    <button type="button" class="viewer3d-close" id="viewer3dClose" aria-label="Đóng mô hình 3D">×</button>
+    <div class="kicker">Không gian mô phỏng 3D</div>
+    <h3 id="v3dTitle">Quần thể Đại Nội – Ngọ Môn</h3>
+    <div class="viewer3d-sub" id="v3dSub">Phường Phú Xuân, Thành phố Huế · Mã sách: NTT-HUE-DT01</div>
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-weight:700">Điểm nhấn kiến trúc (bấm để xem chi tiết)</div>
+    <div class="hotspot-list" id="v3dHotspots"></div>
+   </div>
+   <div>
+    <div class="viewer3d-book-ref" id="v3dBookRef"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+     <button type="button" class="btn" id="v3dOpenDocBtn" style="flex:1">ĐỌC SÁCH &amp; TƯ LIỆU ↗</button>
+     <button type="button" class="small-btn" id="v3dReflectBtn" style="padding:11px 12px">Phản biện</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Trợ lý AI Cò NTT -->
+<button class="chat-launch" id="chatLaunch" aria-label="Mở trợ lý AI Cò NTT">
+ <span class="chat-hint">Hỏi Cò mọi câu hỏi nhé!</span>
+ <svg class="stork" viewBox="0 0 100 110" role="img" aria-label="Cò chibi NTT">
+  <ellipse cx="51" cy="91" rx="25" ry="6" fill="#142b36" opacity=".12"/>
+  <path d="M35 44 Q23 29 28 15 Q40 18 46 35" fill="#fffaf0" stroke="#263d42" stroke-width="2"/>
+  <path d="M65 43 Q79 28 72 15 Q60 19 55 36" fill="#fffaf0" stroke="#263d42" stroke-width="2"/>
+  <ellipse cx="50" cy="61" rx="27" ry="31" fill="#fffaf0" stroke="#263d42" stroke-width="2.2"/>
+  <path d="M34 68 Q49 48 67 67 Q62 87 49 88 Q37 86 34 68" fill="#e9e2d4"/>
+  <path d="M43 35 Q40 18 52 12 Q66 9 70 24 Q72 39 59 46" fill="#fffaf0" stroke="#263d42" stroke-width="2.2"/>
+  <path d="M67 26 Q82 26 93 32 Q80 37 68 35" fill="#d9a24e" stroke="#263d42" stroke-width="1.7"/>
+  <circle cx="54" cy="27" r="2.8" fill="#263d42"/><circle cx="55" cy="26" r=".8" fill="#fff"/>
+  <path d="M48 37 Q54 42 60 37" fill="none" stroke="#b76f61" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M35 55 Q19 57 18 72 Q29 77 42 67" fill="#fffaf0" stroke="#263d42" stroke-width="2"/>
+  <path d="M49 91 L46 101 M59 91 L62 101" stroke="#d49b48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 102 L48 102 M58 102 L67 102" stroke="#263d42" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M37 15 Q48 2 63 13" fill="none" stroke="#b78c50" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="68" cy="52" r="3" fill="#d58b7a" opacity=".65"/>
+ </svg>
+</button>
+<div class="chat-window" id="chatWindow">
+ <div class="chat-head">
+  <div class="mini-stork">🪽</div>
+  <div><strong>Cò NTT · Trợ lý AI</strong><small id="aiStatus">Chế độ thông minh nội bộ + Hỗ trợ API</small></div>
+  <div class="chat-head-actions">
+   <button id="aiSettingsBtn" title="Cài đặt AI API" aria-label="Cài đặt AI API">⚙</button>
+   <button id="clearChatBtn" title="Xóa đoạn chat" aria-label="Xóa đoạn chat">↺</button>
+   <button id="chatClose" aria-label="Đóng">×</button>
+  </div>
+ </div>
+ <div class="ai-config" id="aiConfig">
+  <label for="apiKeyInput">Kết nối Gemini API (tùy chọn để trả lời mọi câu hỏi trực tuyến):</label>
+  <input id="apiKeyInput" type="password" placeholder="Dán Gemini API Key (AIza...) tại đây...">
+  <div class="ai-config-row">
+   <small>Lưu cục bộ trên trình duyệt của bạn.</small>
+   <button type="button" class="save-ai" id="saveApiKeyBtn">Lưu Key</button>
+  </div>
+ </div>
+ <div class="chat-body" id="chatBody">
+  <div class="bubble bot">Chào bạn! Mình là Cò NTT 🪽. Bạn có thể bấm xem mô hình 3D Đại Nội Huế, hỏi về bản đồ địa danh sau sáp nhập, sách gắn với từng di tích hoặc bất kỳ câu hỏi nào!</div>
+  <div class="quick-asks"><button data-ask="Giới thiệu về Nguyễn Trường Tộ">Nguyễn Trường Tộ</button><button data-ask="Đọc phản biện là gì?">Đọc phản biện</button><button data-ask="Bản đồ số Huế sau sáp nhập có gì?">Bản đồ sau sáp nhập</button><button data-ask="Tạo dàn ý bài thuyết trình về di sản Huế">Dàn ý thuyết trình</button></div>
+ </div>
+ <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Hỏi Cò bất kỳ câu hỏi nào..." autocomplete="off"><button type="submit">GỬI ↗</button></form>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-label" id="modalLabel">TƯ LIỆU</div><h2 id="modalTitle"></h2><div id="modalText" class="reader-content"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="importmap">
+{
+ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const models3DData={
+ kinhthanh:{
+  badge:'MÔ HÌNH KIẾN TRÚC 3D · ĐẠI NỘI HUẾ',
+  title:'Quần thể Đại Nội – Ngọ Môn & Điện Thái Hòa',
+  sub:'Phường Phú Xuân, Thành phố Huế · Mã sách: NTT-HUE-DT01',
+  bookRef:'📖 Gắn với sách: "Kinh thành Huế – Kiến trúc & Lịch sử Triều Nguyễn" (Phan Thuận An, NXB Thuận Hóa).',
+  hotspots:[
+   {name:'Ngọ Môn & Lầu Ngũ Phụng',desc:'Cổng chính phía Nam Hoàng thành gồm nền đài 5 cửa (Ngọ Môn ở giữa dành cho vua) và Lầu Ngũ Phụng lợp ngói lưu ly vàng – xanh phía trên.',cam:{pos:[0,5.2,13.5],target:[0,1.8,3.2]}},
+   {name:'Hồ Thái Dịch & Cầu Trung Đạo',desc:'Trục thần đạo nối từ Ngọ Môn qua cầu Trung Đạo bắc ngang hồ Thái Dịch dẫn thẳng vào sân Đại Triều Nghi.',cam:{pos:[6.5,4.5,6.5],target:[0,0.8,0]}},
+   {name:'Điện Thái Hòa (Trùng thiềm điệp ốc)',desc:'Trung tâm quyền lực của triều Nguyễn, nơi diễn ra các lễ Đại triều với kiến trúc mái chồng diêm đặc trưng xứ Huế.',cam:{pos:[5.5,4.8,-4.5],target:[0,1.6,-3.8]}},
+   {name:'Hệ thống Hào nước & Tường Hoàng thành',desc:'Thành gạch bao quanh hình vuông kết hợp hào nước hộ thành phòng thủ và điều hòa vi khí hậu.',cam:{pos:[-11,8.5,11],target:[0,1.2,0]}}
+  ],
+  build(group){
+   const stoneMat=new THREE.MeshStandardMaterial({color:0x6b675e,roughness:0.85});
+   const brickMat=new THREE.MeshStandardMaterial({color:0x8c4738,roughness:0.75});
+   const goldRoof=new THREE.MeshStandardMaterial({color:0xd4a438,roughness:0.35,metalness:0.25});
+   const greenRoof=new THREE.MeshStandardMaterial({color:0x2e6f5e,roughness:0.4,metalness:0.2});
+   const woodMat=new THREE.MeshStandardMaterial({color:0x5a281e,roughness:0.6});
+   const waterMat=new THREE.MeshStandardMaterial({color:0x2f6d75,roughness:0.15,metalness:0.3});
+   const courtMat=new THREE.MeshStandardMaterial({color:0xd8ccb8,roughness:0.9});
+
+   // Nền & Hào nước
+   const moat=new THREE.Mesh(new THREE.BoxGeometry(20,0.2,20),waterMat);
+   moat.position.y=-0.12;
+   group.add(moat);
+
+   const ground=new THREE.Mesh(new THREE.BoxGeometry(16.5,0.25,16.5),courtMat);
+   ground.position.y=0;
+   group.add(ground);
+
+   // Tường Hoàng thành bao quanh
+   const wallBack=new THREE.Mesh(new THREE.BoxGeometry(16,1.3,0.45),brickMat);
+   wallBack.position.set(0,0.75,-7.8);
+   const wallLeft=new THREE.Mesh(new THREE.BoxGeometry(0.45,1.3,15.6),brickMat);
+   wallLeft.position.set(-7.8,0.75,0);
+   const wallRight=wallLeft.clone();
+   wallRight.position.x=7.8;
+   group.add(wallBack,wallLeft,wallRight);
+
+   // Đài Ngọ Môn hình chữ U
+   const ngoMonBase=new THREE.Mesh(new THREE.BoxGeometry(8.4,1.6,2.2),stoneMat);
+   ngoMonBase.position.set(0,0.9,5.4);
+   const wingL=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.5,2.6),stoneMat);
+   wingL.position.set(-3.35,0.85,6.8);
+   const wingR=wingL.clone();
+   wingR.position.x=3.35;
+   group.add(ngoMonBase,wingL,wingR);
+
+   // 5 cửa vòm Ngọ Môn
+   [-2.4,-1.2,0,1.2,2.4].forEach((x,i)=>{
+    const h=i===2?1.15:0.95;
+    const gate=new THREE.Mesh(new THREE.BoxGeometry(0.65,h,2.28),new THREE.MeshStandardMaterial({color:0x1b1d1e}));
+    gate.position.set(x,0.12+h/2,5.4);
+    group.add(gate);
+   });
+
+   // Lầu Ngũ Phụng trên Ngọ Môn
+   const hallMain=new THREE.Mesh(new THREE.BoxGeometry(4.6,0.9,1.4),woodMat);
+   hallMain.position.set(0,2.15,5.4);
+   const roofMain=new THREE.Mesh(new THREE.ConeGeometry(3.4,1.0,4),goldRoof);
+   roofMain.rotation.y=Math.PI/4;
+   roofMain.scale.set(1.15,0.85,0.55);
+   roofMain.position.set(0,2.95,5.4);
+   group.add(hallMain,roofMain);
+
+   [-3.2,3.2].forEach(x=>{
+    const sidePav=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.75,1.8),woodMat);
+    sidePav.position.set(x,2.05,6.2);
+    const sideRoof=new THREE.Mesh(new THREE.ConeGeometry(1.45,0.75,4),greenRoof);
+    sideRoof.rotation.y=Math.PI/4;
+    sideRoof.position.set(x,2.75,6.2);
+    group.add(sidePav,sideRoof);
+   });
+
+   // Hồ Thái Dịch & Cầu Trung Đạo
+   const pond=new THREE.Mesh(new THREE.BoxGeometry(7.2,0.12,2.6),waterMat);
+   pond.position.set(0,0.1,1.6);
+   const bridge=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.22,3.0),stoneMat);
+   bridge.position.set(0,0.2,1.6);
+   group.add(pond,bridge);
+
+   // Sân Đại Triều Nghi & Điện Thái Hòa
+   const terrace=new THREE.Mesh(new THREE.BoxGeometry(7.4,0.45,4.8),stoneMat);
+   terrace.position.set(0,0.32,-3.4);
+   const thaiHoaBody=new THREE.Mesh(new THREE.BoxGeometry(5.6,1.35,3.2),woodMat);
+   thaiHoaBody.position.set(0,1.2,-3.5);
+   const lowerRoof=new THREE.Mesh(new THREE.ConeGeometry(4.5,0.9,4),goldRoof);
+   lowerRoof.rotation.y=Math.PI/4;
+   lowerRoof.scale.set(1.15,0.8,0.75);
+   lowerRoof.position.set(0,2.15,-3.5);
+   const upperRoof=new THREE.Mesh(new THREE.ConeGeometry(3.4,0.85,4),goldRoof);
+   upperRoof.rotation.y=Math.PI/4;
+   upperRoof.scale.set(1.1,0.85,0.7);
+   upperRoof.position.set(0,2.68,-3.5);
+   group.add(terrace,thaiHoaBody,lowerRoof,upperRoof);
+  }
+ },
+ thienmu:{
+  badge:'MÔ HÌNH KIẾN TRÚC 3D · CHÙA THIÊN MỤ',
+  title:'Tháp Phước Duyên 7 Tầng & Đồi Hà Khê',
+  sub:'Phường Kim Long, Thành phố Huế · Mã sách: NTT-HUE-DT05',
+  bookRef:'📖 Gắn với sách: "Chùa Thiên Mụ – Lịch sử và Kiến trúc" (NXB Thuận Hóa).',
+  hotspots:[
+   {name:'Tháp Phước Duyên 7 tầng bát giác',desc:'Xây dựng năm 1844 dưới thời vua Thiệu Trị, cao 21m, mỗi tầng thờ một vị Phật, biểu tượng kiến trúc tiêu biểu của xứ Huế.',cam:{pos:[0,4.5,9.5],target:[0,3.2,0]}},
+   {name:'Bia Ngự kiến Thiên Mụ tự (1715)',desc:'Đặt trên lưng rùa đá bên cạnh tháp, khắc bài văn của chúa Nguyễn Phúc Chu ghi dấu lần trùng tu quy mô lớn.',cam:{pos:[4.2,2.4,4.2],target:[2.1,0.9,1.2]}},
+   {name:'Đồi Hà Khê & Bến sông Hương',desc:'Thế đất nhìn ra dòng Hương Giang, kết hợp hài hòa giữa kiến trúc Phật giáo và cảnh quan sông núi.',cam:{pos:[-7,6,8],target:[0,1.8,0]}}
+  ],
+  build(group){
+   const grass=new THREE.Mesh(new THREE.CylinderGeometry(7.5,8.2,0.5,32),new THREE.MeshStandardMaterial({color:0x4b6e53,roughness:0.9}));
+   grass.position.y=-0.1;
+   const river=new THREE.Mesh(new THREE.BoxGeometry(20,0.15,5),new THREE.MeshStandardMaterial({color:0x2b6770,roughness:0.2}));
+   river.position.set(0,-0.22,7.8);
+   const baseOct=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.6,0.6,8),new THREE.MeshStandardMaterial({color:0x77736a}));
+   baseOct.position.y=0.45;
+   group.add(grass,river,baseOct);
+
+   const brickTower=new THREE.MeshStandardMaterial({color:0x9e4b3b,roughness:0.7});
+   const roofTile=new THREE.MeshStandardMaterial({color:0x2e5e54,roughness:0.4});
+   const goldTop=new THREE.MeshStandardMaterial({color:0xd6a63e,metalness:0.4,roughness:0.3});
+
+   let y=0.75;
+   for(let i=0;i<7;i++){
+    const r=1.55 - i*0.14;
+    const h=0.68 - i*0.025;
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(r*0.92,r,h,8),brickTower);
+    body.position.y=y+h/2;
+    const eave=new THREE.Mesh(new THREE.ConeGeometry(r*1.28,0.28,8),roofTile);
+    eave.position.y=y+h+0.08;
+    group.add(body,eave);
+    y+=h+0.12;
+   }
+   const spire=new THREE.Mesh(new THREE.ConeGeometry(0.25,0.9,8),goldTop);
+   spire.position.y=y+0.45;
+   group.add(spire);
+
+   // Đình bia đá bên cạnh
+   const pavBase=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.2,1.5),new THREE.MeshStandardMaterial({color:0x77736a}));
+   pavBase.position.set(2.5,0.25,1.2);
+   const stele=new THREE.Mesh(new THREE.BoxGeometry(0.5,1.1,0.18),new THREE.MeshStandardMaterial({color:0x555859}));
+   stele.position.set(2.5,0.85,1.2);
+   const pavRoof=new THREE.Mesh(new THREE.ConeGeometry(1.25,0.65,4),roofTile);
+   pavRoof.rotation.y=Math.PI/4;
+   pavRoof.position.set(2.5,1.75,1.2);
+   group.add(pavBase,stele,pavRoof);
+  }
+ },
+ nguyentruongto:{
+  badge:'MÔ HÌNH KHÔNG GIAN 3D · DI SẢN NGUYỄN TRƯỜNG TỘ',
+  title:'Không gian Học đường & Tư tưởng Canh tân NTT',
+  sub:'Phường Thuận Hóa, Thành phố Huế · Mã sách: NTT-HUE-DN02',
+  bookRef:'📖 Gắn với sách: "Nguyễn Trường Tộ – Con người và Di thảo" (Trương Bá Cần biên soạn).',
+  hotspots:[
+   {name:'Khối Nhà học Truyền thống THPT Nguyễn Trường Tộ',desc:'Biểu tượng tiếp nối tinh thần thực học, khai phóng và đổi mới giáo dục từ di sản danh nhân Nguyễn Trường Tộ.',cam:{pos:[0,4.5,11],target:[0,1.6,0]}},
+   {name:'Đài Tưởng niệm & Bia 58 Bản Điều trần',desc:'Tôn vinh khát vọng canh tân đất nước thế kỷ XIX trên các lĩnh vực khoa học, kinh tế, giáo dục và ngoại giao.',cam:{pos:[4.5,3,5.5],target:[0,1.2,2.8]}}
+  ],
+  build(group){
+   const court=new THREE.Mesh(new THREE.BoxGeometry(15,0.25,12),new THREE.MeshStandardMaterial({color:0xd8cfc0}));
+   const mainHall=new THREE.Mesh(new THREE.BoxGeometry(8.8,2.6,3.2),new THREE.MeshStandardMaterial({color:0xefe5ce}));
+   mainHall.position.set(0,1.4,-1.2);
+   const roof=new THREE.Mesh(new THREE.ConeGeometry(6.4,1.2,4),new THREE.MeshStandardMaterial({color:0x9c4938}));
+   roof.rotation.y=Math.PI/4;
+   roof.scale.set(1.15,0.85,0.55);
+   roof.position.set(0,3.2,-1.2);
+   const ped=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.7,1.6),new THREE.MeshStandardMaterial({color:0x6b675e}));
+   ped.position.set(0,0.45,2.8);
+   const monument=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.7,0.45),new THREE.MeshStandardMaterial({color:0xb78c50,metalness:0.3,roughness:0.4}));
+   monument.position.set(0,1.55,2.8);
+   group.add(court,mainHall,roof,ped,monument);
+  }
+ },
+ nhanhac:{
+  badge:'MÔ HÌNH KIẾN TRÚC 3D · DUYỆT THỊ ĐƯỜNG',
+  title:'Nhà hát Duyệt Thị Đường – Không gian Nhã nhạc',
+  sub:'Phường Phú Xuân, Thành phố Huế · Mã sách: NTT-HUE-VH03',
+  bookRef:'📖 Gắn với sách: "Âm nhạc cung đình triều Nguyễn" (Nguyễn Thuyết Phong).',
+  hotspots:[
+   {name:'Sân khấu Biểu diễn Hoàng gia',desc:'Nhà hát cổ nhất còn tồn tại của Việt Nam (xây dựng năm 1826), nơi trình diễn Nhã nhạc và Tuồng cung đình.',cam:{pos:[0,4.2,9.5],target:[0,1.6,0]}},
+   {name:'Hệ cột gỗ Lim & Trần vòm tinh tú',desc:'Không gian cộng hưởng âm thanh tự nhiên cho biên chế dàn Đại nhạc và Tiểu nhạc triều Nguyễn.',cam:{pos:[5.5,3.8,5.5],target:[0,1.8,0]}}
+  ],
+  build(group){
+   const floor=new THREE.Mesh(new THREE.BoxGeometry(13,0.3,11),new THREE.MeshStandardMaterial({color:0xc9bda9}));
+   const stage=new THREE.Mesh(new THREE.BoxGeometry(6.6,0.45,5.4),new THREE.MeshStandardMaterial({color:0x632b20}));
+   stage.position.y=0.35;
+   const roof=new THREE.Mesh(new THREE.ConeGeometry(5.5,1.4,4),new THREE.MeshStandardMaterial({color:0x2e6f5e}));
+   roof.rotation.y=Math.PI/4;
+   roof.scale.set(1.05,0.85,0.9);
+   roof.position.y=3.1;
+   group.add(floor,stage,roof);
+   const colMat=new THREE.MeshStandardMaterial({color:0x8c3b2b});
+   [[-2.7,-2.1],[2.7,-2.1],[-2.7,2.1],[2.7,2.1],[0,-2.1],[0,2.1]].forEach(([x,z])=>{
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.18,2.2,16),colMat);
+    col.position.set(x,1.55,z);
+    group.add(col);
+   });
+  }
+ },
+ amthuc:{
+  badge:'MÔ HÌNH KHÔNG GIAN 3D · NHÀ RƯỜNG VỸ DẠ',
+  title:'Không gian Nhà rường & Văn hóa Ẩm thực Vỹ Dạ',
+  sub:'Phường Vỹ Dạ, Thành phố Huế · Mã sách: NTT-HUE-VH04',
+  bookRef:'📖 Gắn với sách: "Món ngon xứ Huế & Văn hóa ẩm thực Huế" (Hoàng Thị Kim Cúc).',
+  hotspots:[
+   {name:'Kiến trúc Nhà rường 3 gian 2 chái',desc:'Không gian sinh hoạt truyền thống giữa vườn cây xanh Vỹ Dạ – Cồn Hến, nơi lưu giữ nếp gia phong và nghệ thuật ẩm thực Huế.',cam:{pos:[0,4.2,9.8],target:[0,1.5,0]}},
+   {name:'Bình phong & Sân vườn',desc:'Bố cục phong thủy truyền thống tạo sự tĩnh tại, gắn kết thiên nhiên với nghệ thuật bày biện mâm cỗ Huế.',cam:{pos:[5.2,3.5,6.2],target:[0,1.1,2.2]}}
+  ],
+  build(group){
+   const garden=new THREE.Mesh(new THREE.BoxGeometry(14,0.2,12),new THREE.MeshStandardMaterial({color:0x577554}));
+   const house=new THREE.Mesh(new THREE.BoxGeometry(6.8,1.8,3.6),new THREE.MeshStandardMaterial({color:0x593425}));
+   house.position.set(0,1.0,-1.0);
+   const roof=new THREE.Mesh(new THREE.ConeGeometry(5.3,1.35,4),new THREE.MeshStandardMaterial({color:0x7a4234}));
+   roof.rotation.y=Math.PI/4;
+   roof.scale.set(1.15,0.85,0.7);
+   roof.position.set(0,2.45,-1.0);
+   const screen=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.25,0.25),new THREE.MeshStandardMaterial({color:0x8c8578}));
+   screen.position.set(0,0.72,2.6);
+   group.add(garden,house,roof,screen);
+  }
+ },
+ cahue:{
+  badge:'MÔ HÌNH KHÔNG GIAN 3D · CA HUẾ SÔNG HƯƠNG',
+  title:'Thuyền Rồng & Không gian Diễn xướng Sông Hương',
+  sub:'Phường Thuận Hóa – Sông Hương, Huế · Mã sách: NTT-HUE-VH06',
+  bookRef:'📖 Gắn với sách: "Ca Huế – Lịch sử và Nghệ thuật" (Văn Lang / Dương Bích Hà).',
+  hotspots:[
+   {name:'Thuyền Rồng Ca Huế',desc:'Không gian biểu diễn thính phòng trên mặt nước sông Hương với dàn nhạc ngũ tuyệt (Tranh, Tỳ, Nhị, Nguyệt, Bầu).',cam:{pos:[5.8,3.6,7.2],target:[0,1.2,0]}},
+   {name:'Mặt nước Hương Giang đêm hội',desc:'Dòng chảy kết nối hai bờ Phú Xuân – Thuận Hóa, tạo nên độ vang tự nhiên cho làn điệu Nam ai, Nam bình.',cam:{pos:[-7,5.2,7],target:[0,0.8,0]}}
+  ],
+  build(group){
+   const river=new THREE.Mesh(new THREE.BoxGeometry(16,0.2,14),new THREE.MeshStandardMaterial({color:0x1b4d59,roughness:0.15,metalness:0.35}));
+   const hull=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.65,1.8),new THREE.MeshStandardMaterial({color:0x7d3627}));
+   hull.position.y=0.35;
+   const cabin=new THREE.Mesh(new THREE.BoxGeometry(4.2,1.15,1.45),new THREE.MeshStandardMaterial({color:0x3f2119}));
+   cabin.position.y=1.15;
+   const boatRoof=new THREE.Mesh(new THREE.ConeGeometry(3.3,0.7,4),new THREE.MeshStandardMaterial({color:0xd4a438}));
+   boatRoof.rotation.y=Math.PI/4;
+   boatRoof.scale.set(1.15,0.75,0.5);
+   boatRoof.position.y=2.0;
+   const dragonHead=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.2,6),new THREE.MeshStandardMaterial({color:0xd4a438}));
+   dragonHead.position.set(3.4,1.0,0);
+   dragonHead.rotation.z=-0.4;
+   group.add(river,hull,cabin,boatRoof,dragonHead);
+  }
+ },
+ langhuong:{
+  badge:'MÔ HÌNH KHÔNG GIAN 3D · LÀNG HƯƠNG THỦY XUÂN',
+  title:'Không gian Phơi Hương Đa Sắc Thủy Xuân',
+  sub:'Phường Thủy Xuân, Thành phố Huế · Mã sách: NTT-HUE-LN07',
+  bookRef:'📖 Gắn với sách: "Làng nghề thủ công truyền thống Thừa Thiên Huế" (NXB Thuận Hóa).',
+  hotspots:[
+   {name:'Các Bó Chân Hương Nhuộm Sắc Tự Nhiên',desc:'Những bó hương xòe tròn như đóa hoa ngũ sắc phơi nắng bên trục đường Huyền Trân Công Chúa.',cam:{pos:[0,4.2,8.5],target:[0,1.2,0]}},
+   {name:'Xưởng Se Hương Trầm Thủ Công',desc:'Nơi nghệ nhân phối trộn quế chi, trầm hương, thảo quả theo bí quyết truyền đời.',cam:{pos:[5.5,3.5,5.5],target:[0,1.2,-1.5]}}
+  ],
+  build(group){
+   const yard=new THREE.Mesh(new THREE.BoxGeometry(14,0.2,12),new THREE.MeshStandardMaterial({color:0xd8ccb8}));
+   group.add(yard);
+   const colors=[0xc93b2b,0xe09f24,0x2e7d5b,0x9b3b7a,0xd96326,0x2c699a];
+   [[-3.2,1.8],[-1.1,2.4],[1.2,2.2],[3.3,1.6],[-2.2,-0.5],[0.2,-0.3],[2.5,-0.6]].forEach(([x,z],idx)=>{
+    const bundle=new THREE.Mesh(new THREE.ConeGeometry(0.95,1.65,16),new THREE.MeshStandardMaterial({color:colors[idx%colors.length],roughness:0.6}));
+    bundle.rotation.x=Math.PI;
+    bundle.position.set(x,0.95,z);
+    const tie=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.25,16),new THREE.MeshStandardMaterial({color:0x4a3222}));
+    tie.position.set(x,0.35,z);
+    group.add(bundle,tie);
+   });
+  }
+ },
+ duongno:{
+  badge:'MÔ HÌNH KIẾN TRÚC 3D · DI TÍCH DƯƠNG NỖ',
+  title:'Nhà lưu niệm Bác Hồ tại Làng Dương Nỗ',
+  sub:'Phường Dương Nỗ, Thành phố Huế · Mã sách: NTT-HUE-LS08',
+  bookRef:'📖 Gắn với sách: "Búp sen xanh" (Sơn Tùng) & Tư liệu Bảo tàng Hồ Chí Minh.',
+  hotspots:[
+   {name:'Ngôi Nhà Tranh 3 Gian 2 Chái',desc:'Nơi thầy đồ Nguyễn Sinh Sắc mở lớp dạy học và hai anh em Nguyễn Sinh Khiêm – Nguyễn Sinh Cung sinh sống giai đoạn 1898–1900.',cam:{pos:[0,4.0,9.5],target:[0,1.4,0]}},
+   {name:'Đình làng Dương Nỗ & Bến sông Phổ Lợi',desc:'Không gian văn hóa làng quê ven phá Tam Giang nuôi dưỡng tâm hồn tuổi thơ Chủ tịch Hồ Chí Minh.',cam:{pos:[-6,4.2,6.5],target:[0,1.1,0]}}
+  ],
+  build(group){
+   const ground=new THREE.Mesh(new THREE.BoxGeometry(14,0.2,12),new THREE.MeshStandardMaterial({color:0x607a52}));
+   const walls=new THREE.Mesh(new THREE.BoxGeometry(6.4,1.65,3.4),new THREE.MeshStandardMaterial({color:0xc9b48c}));
+   walls.position.set(0,0.9,-0.5);
+   const thatchRoof=new THREE.Mesh(new THREE.ConeGeometry(5.1,1.45,4),new THREE.MeshStandardMaterial({color:0x9c824c,roughness:0.95}));
+   thatchRoof.rotation.y=Math.PI/4;
+   thatchRoof.scale.set(1.15,0.85,0.72);
+   thatchRoof.position.set(0,2.35,-0.5);
+   group.add(ground,walls,thatchRoof);
+  }
+ }
+};
+
+let scene3d,camera3d,renderer3d,controls3d,currentGroup3d,animId3d;
+let autoRotate3d=true;
+let current3dId='kinhthanh';
+
+function ensure3DEngine(){
+ if(renderer3d) return;
+ const container=document.getElementById('canvas3dContainer');
+ scene3d=new THREE.Scene();
+ camera3d=new THREE.PerspectiveCamera(45,container.clientWidth/container.clientHeight,0.1,100);
+ camera3d.position.set(0,5.2,13.5);
+
+ renderer3d=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer3d.setSize(container.clientWidth,container.clientHeight);
+ renderer3d.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ container.appendChild(renderer3d.domElement);
+
+ const hemi=new THREE.HemisphereLight(0xfff6e5,0x233e48,1.15);
+ const dir=new THREE.DirectionalLight(0xffe7bd,1.4);
+ dir.position.set(8,14,10);
+ scene3d.add(hemi,dir);
+
+ controls3d=new OrbitControls(camera3d,renderer3d.domElement);
+ controls3d.enableDamping=true;
+ controls3d.dampingFactor=0.06;
+ controls3d.maxPolarAngle=Math.PI/2.05;
+ controls3d.minDistance=4;
+ controls3d.maxDistance=24;
+
+ window.addEventListener('resize',()=>{
+  if(!document.getElementById('viewer3dBackdrop').classList.contains('show')) return;
+  camera3d.aspect=container.clientWidth/container.clientHeight;
+  camera3d.updateProjectionMatrix();
+  renderer3d.setSize(container.clientWidth,container.clientHeight);
+ });
+}
+
+function renderLoop3D(){
+ animId3d=requestAnimationFrame(renderLoop3D);
+ if(currentGroup3d && autoRotate3d){
+  currentGroup3d.rotation.y+=0.0035;
+ }
+ controls3d.update();
+ renderer3d.render(scene3d,camera3d);
+}
+
+window.open3DViewer=function(id){
+ const model=models3DData[id]||models3DData.kinhthanh;
+ current3dId=models3DData[id]?id:'kinhthanh';
+ const backdrop3d=document.getElementById('viewer3dBackdrop');
+ backdrop3d.classList.add('show');
+
+ ensure3DEngine();
+ const container=document.getElementById('canvas3dContainer');
+ camera3d.aspect=container.clientWidth/container.clientHeight;
+ camera3d.updateProjectionMatrix();
+ renderer3d.setSize(container.clientWidth,container.clientHeight);
+
+ if(currentGroup3d) scene3d.remove(currentGroup3d);
+ currentGroup3d=new THREE.Group();
+ model.build(currentGroup3d);
+ scene3d.add(currentGroup3d);
+
+ document.getElementById('v3dBadge').textContent=model.badge;
+ document.getElementById('v3dTitle').textContent=model.title;
+ document.getElementById('v3dSub').textContent=model.sub;
+ document.getElementById('v3dBookRef').textContent=model.bookRef;
+
+ const hsWrap=document.getElementById('v3dHotspots');
+ hsWrap.innerHTML='';
+ model.hotspots.forEach((hs,idx)=>{
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='hotspot-item'+(idx===0?' active':'');
+  btn.innerHTML=`<strong>0${idx+1}. ${hs.name}</strong><span>${hs.desc}</span>`;
+  btn.onclick=()=>{
+   document.querySelectorAll('.hotspot-item').forEach(el=>el.classList.remove('active'));
+   btn.classList.add('active');
+   autoRotate3d=false;
+   document.getElementById('toggleRotateBtn').textContent='⟳ Tự xoay: TẮT';
+   camera3d.position.set(...hs.cam.pos);
+   controls3d.target.set(...hs.cam.target);
+   controls3d.update();
+  };
+  hsWrap.appendChild(btn);
+ });
+
+ camera3d.position.set(...model.hotspots[0].cam.pos);
+ controls3d.target.set(...model.hotspots[0].cam.target);
+ controls3d.update();
+
+ cancelAnimationFrame(animId3d);
+ renderLoop3D();
+};
+
+function close3DViewer(){
+ document.getElementById('viewer3dBackdrop').classList.remove('show');
+ cancelAnimationFrame(animId3d);
+}
+
+document.getElementById('viewer3dClose').onclick=close3DViewer;
+document.getElementById('viewer3dBackdrop').addEventListener('click',e=>{
+ if(e.target.id==='viewer3dBackdrop') close3DViewer();
+});
+document.getElementById('toggleRotateBtn').onclick=function(){
+ autoRotate3d=!autoRotate3d;
+ this.textContent=`⟳ Tự xoay: ${autoRotate3d?'BẬT':'TẮT'}`;
+};
+document.querySelectorAll('[data-cam]').forEach(btn=>btn.addEventListener('click',()=>{
+ if(!camera3d||!controls3d) return;
+ document.querySelectorAll('[data-cam]').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ const mode=btn.dataset.cam;
+ if(mode==='overview'){camera3d.position.set(0,5.2,13.5);controls3d.target.set(0,1.5,0);}
+ if(mode==='front'){camera3d.position.set(0,2.2,11.5);controls3d.target.set(0,1.5,0);}
+ if(mode==='top'){camera3d.position.set(0,14.5,2.5);controls3d.target.set(0,0.5,0);}
+ controls3d.update();
+}));
+document.getElementById('v3dOpenDocBtn').onclick=()=>{
+ close3DViewer();
+ if(window.openResourceById) window.openResourceById(current3dId);
+};
+document.getElementById('v3dReflectBtn').onclick=()=>{
+ close3DViewer();
+ window.practiceTopic=document.getElementById('v3dTitle').textContent;
+ if(window.openPractice) window.openPractice();
+};
+document.querySelectorAll('[data-view3d]').forEach(b=>b.addEventListener('click',()=>window.open3DViewer(b.dataset.view3d)));
+</script>
+
+<script>
+const resources={
+ kinhthanh:{label:'DI TÍCH · KIẾN TRÚC · MÃ KHO: NTT-HUE-DT01',title:'Kinh thành Huế – Dấu ấn một kinh đô',text:`Kinh thành Huế (Đại Nội – Ngọ Môn) là trung tâm của Quần thể di tích Cố đô Huế, hiện thuộc địa bàn Phường Phú Xuân (sau sắp xếp đơn vị hành chính Thành phố Huế).
+
+Cuốn sách tiêu biểu gắn với địa danh: "Kinh thành Huế" (Phan Thuận An, NXB Thuận Hóa) — Mã nguồn thư viện: NTT-HUE-DT01 (Kệ Địa chí Huế · Tầng 2).
+• Nét đặc biệt: Hệ thống hóa đầy đủ cấu trúc 3 vòng thành (Kinh thành, Hoàng thành, Tử Cấm Thành), giải mã quy hoạch phong thủy Ngự Bình – Sông Hương và kèm bản vẽ mặt bằng cổ đối chiếu hiện trạng.
+
+Gợi ý đọc sâu: Hãy kết hợp xoay mô hình 3D Đại Nội trên trang với bản vẽ quy hoạch cổ trong sách để nhận diện bố cục Ngọ Môn – Hồ Thái Dịch – Điện Thái Hòa.`},
+ nguyentruongto:{label:'DANH NHÂN · TƯ TƯỞNG · MÃ KHO: NTT-HUE-DN02',title:'Nguyễn Trường Tộ – Khát vọng canh tân',text:`Nguyễn Trường Tộ (1830–1871) được biết đến với những bản điều trần đề xuất đổi mới trên nhiều lĩnh vực trong bối cảnh Việt Nam thế kỉ XIX đứng trước những biến động lớn.
+
+Cuốn sách tiêu biểu gắn với địa danh Trường THPT Nguyễn Trường Tộ (Phường Thuận Hóa): "Nguyễn Trường Tộ – Con người và Di thảo" (Trương Bá Cần biên soạn) — Mã nguồn thư viện: NTT-HUE-DN02.
+• Nét đặc biệt: Tập hợp nguyên văn và bản dịch chú giải 58 bản điều trần về kinh tế, giáo dục, ngoại giao, kỹ thuật; giúp người đọc tiếp cận trực tiếp văn bản gốc thay vì chỉ đọc tóm tắt thứ cấp.
+
+Câu hỏi gợi mở: Điều kiện xã hội và chính trị đương thời đã tạo thuận lợi hoặc trở thành rào cản ra sao đối với các đề xuất ấy?`},
+ nhanhac:{label:'NGHỆ THUẬT · ÂM NHẠC · MÃ KHO: NTT-HUE-VH03',title:'Nhã nhạc cung đình Huế – Âm thanh của di sản',text:`Nhã nhạc cung đình Huế gắn với không gian Duyệt Thị Đường trong Đại Nội (Phường Phú Xuân), có hệ thống bài bản, nhạc cụ và quy thức biểu diễn riêng.
+
+Cuốn sách tiêu biểu gắn với địa danh: "Âm nhạc cung đình triều Nguyễn" (Nguyễn Thuyết Phong & nhiều tác giả) — Mã nguồn thư viện: NTT-HUE-VH03.
+• Nét đặc biệt: Kèm ký âm các bài bản cổ truyền, sơ đồ biên chế dàn Đại nhạc – Tiểu nhạc và phân tích chức năng nghi lễ của từng nhạc cụ trong tế lễ cung đình.
+
+Thử suy nghĩ: Làm thế nào để người trẻ tiếp cận nhã nhạc mà không làm mất đi tính chuẩn mực và chiều sâu của loại hình nghệ thuật này?`},
+ amthuc:{label:'ẨM THỰC · ĐỜI SỐNG · MÃ KHO: NTT-HUE-VH04',title:'Vị Huế – Văn hóa trong một món ăn',text:`Từ vùng Vỹ Dạ – Cồn Hến (Phường Vỹ Dạ) đến các làng nghề truyền thống quanh đô thị Huế, ẩm thực kể câu chuyện về nếp sống và triết lý hài hòa âm dương.
+
+Cuốn sách tiêu biểu gắn với địa danh: "Văn hóa ẩm thực Huế" / "Món ngon xứ Huế" (Hoàng Thị Kim Cúc) — Mã nguồn thư viện: NTT-HUE-VH04.
+• Nét đặc biệt: Tác phẩm kinh điển được viết từ trải nghiệm giáo dục nữ công gia chánh tại Huế, ghi chép tỉ mỉ kỹ thuật chế biến, phép tắc bày biện và thẩm mỹ thưởng thức của người Cố đô.
+
+Đọc phản biện: Tránh khái quát hóa mọi món ăn Huế; hãy chọn một món cụ thể để đối chiếu nguồn tư liệu lịch sử và biến tấu đương đại.`},
+ thienmu:{label:'DI TÍCH · TÍN NGƯỠNG · MÃ KHO: NTT-HUE-DT05',title:'Chùa Thiên Mụ – Ngọn tháp bên dòng Hương',text:`Chùa Thiên Mụ tọa lạc trên đồi Hà Khê, thuộc địa bàn Phường Kim Long (sau sắp xếp đơn vị hành chính Thành phố Huế), là biểu tượng cảnh quan – tín ngưỡng bên bờ Bắc sông Hương.
+
+Cuốn sách tiêu biểu gắn với địa danh: "Chùa Thiên Mụ – Lịch sử và Kiến trúc" (Nhiều tác giả, NXB Thuận Hóa) — Mã nguồn thư viện: NTT-HUE-DT05.
+• Nét đặc biệt: Giải mã văn bia Ngự kiến Thiên Mụ tự của chúa Nguyễn Phúc Chu (1715), phân tích kiến trúc tháp Phước Duyên 7 tầng và vai trò của ngôi chùa trong tiến trình mở cõi Đàng Trong.
+
+Câu hỏi mở: Cần ứng xử như thế nào để hoạt động tham quan du lịch không làm ảnh hưởng đến sự tôn nghiêm và giá trị văn hóa của di tích?`},
+ cahue:{label:'NGHỆ THUẬT · DIỄN XƯỚNG · MÃ KHO: NTT-HUE-VH06',title:'Ca Huế trên sông Hương – Tiếng lòng xứ sở',text:`Ca Huế là loại hình nghệ thuật diễn xướng mang bản sắc địa phương, kết hợp những yếu tố âm nhạc bác học và dân gian trên dòng Hương Giang (kết nối bờ Bắc Phường Phú Xuân và bờ Nam Phường Thuận Hóa).
+
+Cuốn sách tiêu biểu gắn với địa danh: "Ca Huế – Lịch sử và Nghệ thuật" (Văn Lang / Dương Bích Hà) — Mã nguồn thư viện: NTT-HUE-VH06.
+• Nét đặc biệt: Hệ thống hóa hai điệu thức chính (điệu Bắc, điệu Nam), phân tích kỹ thuật nhấn nhá đặc trưng của tiếng Huế và lịch sử chuyển dịch từ không gian thính phòng sang diễn xướng trên sông.
+
+Gợi ý tìm hiểu: Hãy phân biệt trải nghiệm biểu diễn phục vụ du lịch với hoạt động thực hành, truyền dạy nghệ thuật.`},
+ langhuong:{label:'LÀNG NGHỀ · DI SẢN · MÃ KHO: NTT-HUE-LN07',title:'Làng hương Thủy Xuân & Đồi Vọng Cảnh – Sắc màu bên dòng Hương',text:`Nằm trên trục đường Huyền Trân Công Chúa thuộc Phường Thủy Xuân (sau sắp xếp đơn vị hành chính Thành phố Huế), làng nghề làm hương trầm truyền thống gắn liền với đời sống tâm linh và cảnh quan vùng gò đồi Tây Nam Huế.
+
+Cuốn sách tiêu biểu gắn với địa danh: "Làng nghề thủ công truyền thống Thừa Thiên Huế" (NXB Thuận Hóa) — Mã nguồn thư viện: NTT-HUE-LN07.
+• Nét đặc biệt: Ghi chép công thức phối trộn thảo mộc tự nhiên của nghệ nhân Thủy Xuân, quy trình vót tăm tre – se hương thủ công và câu chuyện chuyển mình của làng nghề trong kinh tế di sản hiện nay.`},
+ duongno:{label:'DI TÍCH LỊCH SỬ · MÃ KHO: NTT-HUE-LS08',title:'Nhà lưu niệm Bác Hồ tại Dương Nỗ – Ký ức tuổi thơ Người ở Huế',text:`Di tích tọa lạc tại Phường Dương Nỗ (hình thành từ việc sáp nhập các đơn vị vùng Phú Dương – Phú Mậu – Phú Thanh), nơi lưu giữ dấu ấn những năm tháng tuổi thơ Chủ tịch Hồ Chí Minh cùng gia đình sinh sống từ năm 1898 đến 1900.
+
+Cuốn sách tiêu biểu gắn với địa danh: "Búp sen xanh" (Sơn Tùng, NXB Kim Đồng) & "Di tích lưu niệm Chủ tịch Hồ Chí Minh ở Thừa Thiên Huế" — Mã nguồn thư viện: NTT-HUE-LS08.
+• Nét đặc biệt: Tái hiện sinh động không gian làng quê ven phá Tam Giang – sông Phổ Lợi, lớp học đầu tiên của thầy đồ Nguyễn Sinh Sắc và cội nguồn hình thành nhân cách, tình yêu quê hương đất nước của Người.`}
+};
+
+const hueMapPlaces=[
+ {
+  id:'kinhthanh',
+  shortName:'Kinh thành Huế (Đại Nội)',
+  name:'Kinh thành Huế & Đại Nội – Ngọ Môn',
+  adminAfterMerge:'Phường Phú Xuân, Thành phố Huế (trung tâm Bắc sông Hương sau sắp xếp)',
+  coords:[16.4698,107.5784],
+  bookTitle:'Kinh thành Huế – Kiến trúc & Lịch sử Triều Nguyễn',
+  bookMeta:'Tác giả: Phan Thuận An · NXB Thuận Hóa · Lĩnh vực: Di tích & Quy hoạch đô thị',
+  libCode:'NTT-HUE-DT01',
+  highlights:[
+   'Giải mã cấu trúc phòng thủ 3 vòng thành (Kinh thành, Hoàng thành, Tử Cấm Thành) và mô hình kiến trúc Đại Nội – Ngọ Môn.',
+   'Kèm hệ thống bản vẽ mặt bằng cổ đối chiếu với không gian đô thị Phường Phú Xuân hiện nay.',
+   'Nguồn tư liệu gốc tin cậy để kiểm chứng các giai thoại dân gian về các công trình trong Đại Nội.'
+  ]
+ },
+ {
+  id:'nguyentruongto',
+  shortName:'THPT Nguyễn Trường Tộ',
+  name:'Không gian Di sản Danh nhân Nguyễn Trường Tộ',
+  adminAfterMerge:'Phường Thuận Hóa, Thành phố Huế (trung tâm Nam sông Hương sau sắp xếp)',
+  coords:[16.4616,107.5882],
+  bookTitle:'Nguyễn Trường Tộ – Con người và Di thảo',
+  bookMeta:'Biên soạn: Trương Bá Cần · NXB TP.HCM · Lĩnh vực: Lịch sử & Tư tưởng canh tân',
+  libCode:'NTT-HUE-DN02',
+  highlights:[
+   'Tuyển tập đầy đủ 58 bản điều trần lịch sử cùng phần phiên âm, dịch nghĩa và chú giải bối cảnh thế kỷ XIX.',
+   'Giúp học sinh THPT Nguyễn Trường Tộ đối chiếu trực tiếp tư tưởng canh tân giáo dục, khoa học – kỹ thuật của danh nhân mang tên trường.',
+   'Tích hợp mã QR tại kệ sách O2O của thư viện trường để tra cứu nhanh từng chuyên đề.'
+  ]
+ },
+ {
+  id:'thienmu',
+  shortName:'Chùa Thiên Mụ',
+  name:'Chùa Thiên Mụ & Đồi Hà Khê',
+  adminAfterMerge:'Phường Kim Long, Thành phố Huế (mở rộng không gian di sản phía Tây Bắc)',
+  coords:[16.4534,107.5449],
+  bookTitle:'Chùa Thiên Mụ – Lịch sử và Kiến trúc',
+  bookMeta:'Nhiều tác giả · NXB Thuận Hóa · Lĩnh vực: Di tích Tín ngưỡng & Cảnh quan',
+  libCode:'NTT-HUE-DT05',
+  highlights:[
+   'Dịch chú trọn vẹn tấm bia đá khắc bài ký của chúa Nguyễn Phúc Chu (năm 1715) đặt tại chùa.',
+   'Phân tích biểu tượng tháp Phước Duyên 7 tầng và mối liên hệ phong thủy với dòng sông Hương.',
+   'Cung cấp góc nhìn đa chiều giữa bảo tồn di sản tâm linh và phát triển du lịch bền vững.'
+  ]
+ },
+ {
+  id:'nhanhac',
+  shortName:'Duyệt Thị Đường',
+  name:'Duyệt Thị Đường – Không gian Nhã nhạc Cung đình',
+  adminAfterMerge:'Phường Phú Xuân, Thành phố Huế (Quần thể Di tích Cố đô Huế)',
+  coords:[16.4706,107.5799],
+  bookTitle:'Âm nhạc cung đình triều Nguyễn',
+  bookMeta:'Tác giả: Nguyễn Thuyết Phong · Lĩnh vực: Di sản phi vật thể UNESCO',
+  libCode:'NTT-HUE-VH03',
+  highlights:[
+   'Hệ thống hóa biên chế dàn Đại nhạc – Tiểu nhạc, nhạc khí truyền thống và chức năng nghi lễ cung đình.',
+   'Có bản ký âm các bài bản cổ làm cơ sở đối chiếu giữa biểu diễn bảo tồn và sân khấu hóa đương đại.',
+   'Gợi mở nhiều chủ đề tranh biện về cách đưa Nhã nhạc đến gần hơn với khán giả Gen Z.'
+  ]
+ },
+ {
+  id:'amthuc',
+  shortName:'Vỹ Dạ – Cồn Hến',
+  name:'Không gian Văn hóa & Ẩm thực Vỹ Dạ – Cồn Hến',
+  adminAfterMerge:'Phường Vỹ Dạ, Thành phố Huế (bờ Nam hạ lưu sông Hương)',
+  coords:[16.4765,107.6038],
+  bookTitle:'Món ngon xứ Huế & Văn hóa ẩm thực Huế',
+  bookMeta:'Tác giả: Hoàng Thị Kim Cúc · Lĩnh vực: Văn hóa đời sống & Nữ công gia chánh',
+  libCode:'NTT-HUE-VH04',
+  highlights:[
+   'Cẩm nang kinh điển đúc kết từ chương trình nữ công gia chánh tại Huế, chuẩn xác từng công đoạn gia giảm.',
+   'Lý giải triết lý hài hòa ngũ vị – âm dương và tính thẩm mỹ trong mâm cơm người Huế.',
+   'Giúp phân biệt nét tinh tế bản địa của ẩm thực Vỹ Dạ – Cồn Hến với các biến thể thương mại.'
+  ]
+ },
+ {
+  id:'cahue',
+  shortName:'Bến Tòa Khâm – Sông Hương',
+  name:'Không gian Diễn xướng Ca Huế trên Sông Hương',
+  adminAfterMerge:'Phường Thuận Hóa, Thành phố Huế (trục cảnh quan sông Hương)',
+  coords:[16.4664,107.5898],
+  bookTitle:'Ca Huế – Lịch sử và Nghệ thuật',
+  bookMeta:'Tác giả: Văn Lang / Dương Bích Hà · Lĩnh vực: Nghệ thuật diễn xướng truyền thống',
+  libCode:'NTT-HUE-VH06',
+  highlights:[
+   'Phân tích cấu trúc hai hệ thống điệu Bắc (trang trọng, vui tươi) và điệu Nam (sâu lắng, tự sự).',
+   'Truy vết hành trình của Ca Huế từ không gian thính phòng bác học ra sân khấu thuyền rồng sông Hương.',
+   'Kèm danh mục làn điệu tiêu biểu để nghe đối chiếu khi quét mã QR tại thư viện.'
+  ]
+ },
+ {
+  id:'langhuong',
+  shortName:'Làng hương Thủy Xuân',
+  name:'Làng hương Thủy Xuân & Đồi Vọng Cảnh',
+  adminAfterMerge:'Phường Thủy Xuân, Thành phố Huế (vùng di sản lăng tẩm & làng nghề Tây Nam)',
+  coords:[16.4335,107.5612],
+  bookTitle:'Làng nghề thủ công truyền thống Thừa Thiên Huế',
+  bookMeta:'Nhiều tác giả · NXB Thuận Hóa · Lĩnh vực: Kinh tế di sản & Làng nghề',
+  libCode:'NTT-HUE-LN07',
+  highlights:[
+   'Giải mã công thức phối trộn quế chi, trầm hương, thảo quả tạo nên mùi hương đặc trưng vùng Thủy Xuân.',
+   'Phân tích quy trình thủ công từ chọn tre, vót tăm đến nhuộm chân hương đa sắc.',
+   'Đặt câu hỏi phản biện về bài toán giữ nghề truyền thống trước làn sóng du lịch check-in.'
+  ]
+ },
+ {
+  id:'duongno',
+  shortName:'Di tích Dương Nỗ',
+  name:'Nhà lưu niệm Bác Hồ tại Dương Nỗ',
+  adminAfterMerge:'Phường Dương Nỗ, Thành phố Huế (hợp nhất vùng Phú Dương – Phú Mậu – Phú Thanh)',
+  coords:[16.4945,107.6285],
+  bookTitle:'Búp sen xanh & Di tích lưu niệm Chủ tịch Hồ Chí Minh ở Huế',
+  bookMeta:'Tác giả: Sơn Tùng / Bảo tàng HCM · Lĩnh vực: Lịch sử & Văn học',
+  libCode:'NTT-HUE-LS08',
+  highlights:[
+   'Tái hiện chân thực không gian làng quê Dương Nỗ giai đoạn 1898–1900 qua tư liệu điền dã công phu.',
+   'Kết nối tác phẩm văn học kinh điển với hệ thống hiện vật gốc đang lưu giữ tại di tích.',
+   'Phù hợp cho hoạt động đọc đối chiếu giữa tư liệu lịch sử và bút pháp tiểu thuyết tiểu sử.'
+  ]
+ }
+];
+
+let selectedPlaceId=hueMapPlaces[0].id;
+let userCoords=null;
+let leafletMap=null;
+let userMarker=null;
+const placeMarkers={};
+
+function haversineKm(lat1,lon1,lat2,lon2){
+ const R=6371;
+ const dLat=(lat2-lat1)*Math.PI/180;
+ const dLon=(lon2-lon1)*Math.PI/180;
+ const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function renderPlacePills(){
+ const container=document.getElementById('placePills');
+ container.innerHTML='';
+ hueMapPlaces.forEach((p,idx)=>{
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='place-pill'+(p.id===selectedPlaceId?' active':'');
+  let distLabel='';
+  if(userCoords){
+   const d=haversineKm(userCoords.lat,userCoords.lng,p.coords[0],p.coords[1]);
+   distLabel=` (${d.toFixed(1)} km)`;
+  }
+  btn.textContent=`0${idx+1}. ${p.shortName}${distLabel}`;
+  btn.onclick=()=>{
+   selectMapPlace(p.id,true);
+   if(window.open3DViewer) window.open3DViewer(p.id);
+  };
+  container.appendChild(btn);
+ });
+}
+
+function selectMapPlace(id,flyToMap=false){
+ const place=hueMapPlaces.find(x=>x.id===id)||hueMapPlaces[0];
+ selectedPlaceId=place.id;
+ renderPlacePills();
+
+ let distanceNote='';
+ if(userCoords){
+  const km=haversineKm(userCoords.lat,userCoords.lng,place.coords[0],place.coords[1]);
+  distanceNote=` · Cách vị trí GPS của bạn ~${km.toFixed(2)} km`;
+ }
+
+ document.getElementById('dossierAdminBadge').textContent=`ĐỊA DANH DI SẢN · ${place.libCode}`;
+ document.getElementById('dossierPlaceName').textContent=place.name;
+ document.getElementById('dossierAdminDetail').textContent=`Đơn vị hành chính mới: ${place.adminAfterMerge} · GPS: ${place.coords[0].toFixed(4)}° N, ${place.coords[1].toFixed(4)}° E${distanceNote}`;
+ document.getElementById('dossierBookTitle').textContent=place.bookTitle;
+ document.getElementById('dossierBookMeta').textContent=place.bookMeta;
+ document.getElementById('dossierLibCode').textContent=place.libCode;
+
+ const ul=document.getElementById('dossierHighlights');
+ ul.innerHTML='';
+ place.highlights.forEach(item=>{
+  const li=document.createElement('li');
+  li.textContent=item;
+  ul.appendChild(li);
+ });
+
+ document.getElementById('dossier3dBtn').onclick=()=>{
+  if(window.open3DViewer) window.open3DViewer(place.id);
+ };
+ document.getElementById('toolbar3dBtn').onclick=()=>{
+  if(window.open3DViewer) window.open3DViewer(place.id);
+ };
+ document.getElementById('dossierReadBtn').onclick=()=>{
+  if(resources[place.id]) openModal(resources[place.id]);
+ };
+ document.getElementById('dossierReflectBtn').onclick=()=>{
+  window.practiceTopic=`${place.name} — Sách "${place.bookTitle}" (${place.libCode})`;
+  openPractice();
+ };
+
+ Object.entries(placeMarkers).forEach(([pid,marker])=>{
+  const idx=hueMapPlaces.findIndex(x=>x.id===pid);
+  const isSel=pid===place.id;
+  marker.setIcon(L.divIcon({
+   className:'',
+   html:`<div class="custom-pin${isSel?' selected':''}">${idx+1}</div>`,
+   iconSize:[32,32],
+   iconAnchor:[16,16]
+  }));
+  if(isSel && leafletMap){
+   if(flyToMap) leafletMap.flyTo(place.coords,14,{duration:0.8});
+   marker.openPopup();
+  }
+ });
+}
+
+function initHueMap(){
+ if(typeof L==='undefined'){
+  document.getElementById('hueMap').innerHTML='<div style="padding:24px;font-size:12px;color:#43534f">Không tải được thư viện bản đồ trực tuyến. Bạn vẫn có thể chọn các địa danh ở danh sách phía trên để xem mô hình 3D, thông tin sách và mã nguồn thư viện.</div>';
+  return;
+ }
+ leafletMap=L.map('hueMap',{scrollWheelZoom:false}).setView([16.4665,107.5835],13);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:18,
+  attribution:'&copy; OpenStreetMap · Thư viện mở NTT'
+ }).addTo(leafletMap);
+
+ hueMapPlaces.forEach((place,idx)=>{
+  const icon=L.divIcon({
+   className:'',
+   html:`<div class="custom-pin${place.id===selectedPlaceId?' selected':''}">${idx+1}</div>`,
+   iconSize:[32,32],
+   iconAnchor:[16,16]
+  });
+  const marker=L.marker(place.coords,{icon}).addTo(leafletMap);
+  marker.bindPopup(`<strong>${place.name}</strong><br><span style="font-size:11px;color:#6c7774">${place.adminAfterMerge}</span><br><span style="font-size:11px;color:#9c5947">📖 ${place.bookTitle} (${place.libCode})</span><br><button type="button" onclick="open3DViewer('${place.id}')" style="margin-top:6px;border:0;background:#9c5947;color:#fff;padding:4px 9px;font-size:10.5px;border-radius:2px;cursor:pointer">◈ Mở mô hình 3D</button>`);
+  marker.on('click',()=>{
+   selectMapPlace(place.id,false);
+   if(window.open3DViewer) window.open3DViewer(place.id);
+  });
+  placeMarkers[place.id]=marker;
+ });
+}
+
+document.getElementById('copyLibCodeBtn').onclick=()=>{
+ const code=document.getElementById('dossierLibCode').textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(code).then(()=>showToast(`Đã sao chép mã nguồn sách: ${code}`));
+ }else{
+  showToast(`Mã nguồn sách: ${code}`);
+ }
+};
+
+document.getElementById('locateGpsBtn').onclick=()=>{
+ const gpsText=document.getElementById('gpsText');
+ const gpsDot=document.getElementById('gpsDot');
+ if(!navigator.geolocation){
+  gpsText.textContent='Trình duyệt của bạn không hỗ trợ định vị GPS.';
+  return;
+ }
+ gpsText.textContent='Đang xác định tọa độ GPS của bạn...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoords={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  gpsDot.classList.add('active');
+  gpsText.textContent=`Đã định vị GPS: ${userCoords.lat.toFixed(4)}° N, ${userCoords.lng.toFixed(4)}° E (đã tính khoảng cách tới từng di sản).`;
+  if(leafletMap){
+   if(userMarker) userMarker.remove();
+   userMarker=L.circleMarker([userCoords.lat,userCoords.lng],{
+    radius:9,fillColor:'#2e8b57',color:'#ffffff',weight:2.5,opacity:1,fillOpacity:0.9
+   }).addTo(leafletMap).bindPopup('<strong>Vị trí GPS hiện tại của bạn</strong>').openPopup();
+   leafletMap.flyTo([userCoords.lat,userCoords.lng],14,{duration:0.9});
+  }
+  selectMapPlace(selectedPlaceId,false);
+  showToast('Đã cập nhật vị trí GPS và khoảng cách tới các địa danh!');
+ },err=>{
+  gpsText.textContent='Không thể truy cập GPS (vui lòng cấp quyền vị trí trên trình duyệt).';
+  showToast('Chưa lấy được tọa độ GPS. Hãy kiểm tra quyền truy cập vị trí.');
+ },{enableHighAccuracy:true,timeout:8000});
+};
+
+document.getElementById('nearestPlaceBtn').onclick=()=>{
+ if(!userCoords){
+  showToast('Hãy bấm "Định vị GPS của tôi" trước để tìm địa danh gần nhất!');
+  document.getElementById('locateGpsBtn').click();
+  return;
+ }
+ let nearest=hueMapPlaces[0];
+ let minKm=Infinity;
+ hueMapPlaces.forEach(p=>{
+  const d=haversineKm(userCoords.lat,userCoords.lng,p.coords[0],p.coords[1]);
+  if(d<minKm){minKm=d;nearest=p;}
+ });
+ selectMapPlace(nearest.id,true);
+ showToast(`Gần bạn nhất là ${nearest.name} (~${minKm.toFixed(2)} km)`);
+};
+
+renderPlacePills();
+initHueMap();
+selectMapPlace(selectedPlaceId,false);
+
+const backdrop=document.getElementById('modalBackdrop');
+function openModal(item){document.getElementById('modalLabel').textContent=item.label||'GỢI Ý ĐỌC';document.getElementById('modalTitle').textContent=item.title;document.getElementById('modalText').innerHTML=item.text.replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');backdrop.classList.add('show')}
+window.openResourceById=id=>{if(resources[id]) openModal(resources[id]);};
+document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>openModal(resources[b.dataset.read])));
+document.querySelectorAll('[data-reflect]').forEach(b=>b.addEventListener('click',()=>{window.practiceTopic=b.dataset.reflect;openPractice()}));
+document.getElementById('modalClose').onclick=()=>backdrop.classList.remove('show');backdrop.addEventListener('click',e=>{if(e.target===backdrop)backdrop.classList.remove('show')});
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');filterResources()}));
+document.getElementById('searchInput').addEventListener('input',filterResources);
+function filterResources(){const q=document.getElementById('searchInput').value.toLocaleLowerCase('vi');const cat=document.querySelector('.filter.active').dataset.filter;let n=0;document.querySelectorAll('.resource').forEach(card=>{const ok=(cat==='all'||card.dataset.category===cat)&&card.dataset.search.includes(q);card.style.display=ok?'':'none';if(ok)n++});document.getElementById('noResults').style.display=n?'none':'block'}
+function openPractice(){const topic=window.practiceTopic||'Một di sản văn hóa Huế';openModal({label:'THỰC HÀNH · CRITICAL READING',title:'Thử đặt câu hỏi phản biện',text:`Chủ đề: ${topic}
+
+Bước 1 – Giải mã: Ai tạo ra tư liệu? Tư liệu được hình thành trong bối cảnh nào? Có dấu hiệu thiên lệch hoặc thông tin cần kiểm chứng không?
+
+Bước 2 – Đánh giá: Hãy tìm ít nhất một nguồn độc lập để đối chiếu. Điểm nào là dữ kiện, điểm nào là cách diễn giải? Nội dung có ý nghĩa gì với đời sống hiện nay?
+
+Bước 3 – Phản hồi: Viết nhận định của bạn trong 3–5 câu, nêu rõ luận điểm và dẫn chứng. Một ý kiến khác có thể phản biện lập luận của bạn là gì?
+
+Mẹo: Một câu hỏi tốt không nhất thiết phải có đáp án ngay. Điều quan trọng là biết mình cần kiểm chứng điều gì.`})}
+window.openPractice=openPractice;
+window.practiceTopic='Một di sản văn hóa Huế';
+document.getElementById('menuBtn').onclick=()=>document.getElementById('navlinks').classList.toggle('open');
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+// Trợ lý AI Cò NTT
+const chatWindow=document.getElementById('chatWindow');
+const aiConfig=document.getElementById('aiConfig');
+const apiKeyInput=document.getElementById('apiKeyInput');
+const aiStatus=document.getElementById('aiStatus');
+const chatBody=document.getElementById('chatBody');
+const STORAGE_KEY='ntt_gemini_api_key';
+const chatHistory=[];
+
+function syncAiStatus(){
+ const key=localStorage.getItem(STORAGE_KEY)||'';
+ apiKeyInput.value=key;
+ aiStatus.textContent=key?'Đã kết nối Gemini AI · Trả lời mọi câu hỏi':'Chế độ thông minh nội bộ (nhấn ⚙ để gắn API Key)';
+}
+syncAiStatus();
+
+document.getElementById('chatLaunch').onclick=()=>chatWindow.classList.toggle('open');
+document.getElementById('chatClose').onclick=()=>chatWindow.classList.remove('open');
+document.getElementById('aiSettingsBtn').onclick=()=>aiConfig.classList.toggle('show');
+document.getElementById('saveApiKeyBtn').onclick=()=>{
+ const val=apiKeyInput.value.trim();
+ if(val) localStorage.setItem(STORAGE_KEY,val);
+ else localStorage.removeItem(STORAGE_KEY);
+ syncAiStatus();
+ aiConfig.classList.remove('show');
+ showToast(val?'Đã lưu Gemini API Key!':'Đã chuyển về chế độ nội bộ.');
+};
+document.getElementById('clearChatBtn').onclick=()=>{
+ chatHistory.length=0;
+ chatBody.innerHTML=`<div class="bubble bot">Cuộc trò chuyện đã được làm mới. 🪽 Mình sẵn sàng hỗ trợ bạn bất kỳ câu hỏi nào!</div><div class="quick-asks"><button data-ask="Giới thiệu về Nguyễn Trường Tộ">Nguyễn Trường Tộ</button><button data-ask="Đọc phản biện là gì?">Đọc phản biện</button><button data-ask="Bản đồ số Huế sau sáp nhập có gì?">Bản đồ sau sáp nhập</button><button data-ask="Tạo dàn ý bài thuyết trình về di sản Huế">Dàn ý thuyết trình</button></div>`;
+ bindQuickAsks();
+};
+
+function addBubble(text,who,extraClass=''){
+ const div=document.createElement('div');
+ div.className='bubble '+who+(extraClass?' '+extraClass:'');
+ div.textContent=text;
+ chatBody.appendChild(div);
+ chatBody.scrollTop=chatBody.scrollHeight;
+ return div;
+}
+
+function trySimpleMath(q){
+ const cleaned=q.trim().replace(/,/g,'.');
+ if(!/^[0-9+\-*/().\s^%]+$/.test(cleaned)) return null;
+ if(!/[0-9]/.test(cleaned) || !/[+\-*/^%]/.test(cleaned)) return null;
+ try{
+  const expr=cleaned.replace(/\^/g,'**');
+  const res=Function('"use strict";return ('+expr+')')();
+  if(typeof res==='number' && Number.isFinite(res)){
+   return `Kết quả của phép tính ${q.trim()} là: ${res}\n\nNếu bạn đang giải bài toán có lời văn hoặc cần giải từng bước, hãy gửi đề bài chi tiết để Cò hướng dẫn nhé!`;
+  }
+ }catch(_){}
+ return null;
+}
+
+function localSmartAnswer(q){
+ const s=q.toLocaleLowerCase('vi').trim();
+ const mathAns=trySimpleMath(s);
+ if(mathAns) return mathAns;
+
+ if(s.includes('3d')||s.includes('đại nội')||s.includes('ngọ môn')){
+  return 'Trên trang đã tích hợp mô hình kiến trúc 3D tương tác! Khi bạn bấm vào ghim "Kinh thành Huế (Đại Nội)" trên bản đồ hoặc nút "Mô hình 3D", không gian 3D Đại Nội – Ngọ Môn – Hồ Thái Dịch – Điện Thái Hòa sẽ mở ra để bạn xoay 360° và xem từng điểm chú thích kiến trúc.';
+ }
+ if(s.includes('bản đồ')||s.includes('sáp nhập')||s.includes('gps')){
+  return 'Bản đồ số Huế tích hợp GPS trên trang đã cập nhật địa giới các phường mới sau sáp nhập (Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ, Thủy Xuân, Dương Nỗ...).\n\n• Bấm vào từng ghim tọa độ sẽ mở ngay mô hình 3D tương ứng cùng cuốn sách chuyên khảo và mã kho thư viện (ví dụ: NTT-HUE-DT01).';
+ }
+ if(s.includes('nguyễn trường tộ')||s.includes('canh tân')){
+  return 'Nguyễn Trường Tộ (1830–1871) được biết đến với các bản điều trần đề xuất đổi mới trên nhiều lĩnh vực ở thế kỷ XIX.\n\n• Sách gắn liền: "Nguyễn Trường Tộ – Con người và Di thảo" (Mã thư viện: NTT-HUE-DN02).\n• Câu hỏi gợi mở: Theo bạn, điều kiện nào quyết định một ý tưởng canh tân có thể đi vào đời sống?';
+ }
+ if(s.includes('phản biện')||s.includes('critical')){
+  return 'Đọc phản biện gồm 3 bước chính:\n1. Giải mã: Ai viết, bối cảnh nào, góc nhìn nào, thông tin nào cần kiểm chứng?\n2. Đánh giá & Liên hệ: Đối chiếu với nguồn khác, phân biệt dữ kiện và nhận định.\n3. Tái tạo & Phản hồi: Nêu quan điểm cá nhân có lập luận và dẫn chứng rõ ràng.';
+ }
+ if(s.includes('nhã nhạc')){
+  return 'Nhã nhạc cung đình Huế gắn liền với không gian Duyệt Thị Đường (Phường Phú Xuân) và cuốn "Âm nhạc cung đình triều Nguyễn" (Mã kho: NTT-HUE-VH03). Bạn có thể bấm nút "Mô hình 3D" ở thẻ Nhã nhạc để tham quan không gian nhà hát cổ Duyệt Thị Đường!';
+ }
+ if(s.includes('thiên mụ')){
+  return 'Chùa Thiên Mụ thuộc Phường Kim Long (sau sắp xếp hành chính Thành phố Huế), gắn với cuốn "Chùa Thiên Mụ – Lịch sử và Kiến trúc" (Mã kho: NTT-HUE-DT05) và mô hình 3D Tháp Phước Duyên 7 tầng bên dòng sông Hương.';
+ }
+ if(s.includes('dàn ý')||s.includes('thuyết trình')||s.includes('bài viết')){
+  return 'Gợi ý dàn ý 4 phần cho một bài trình bày về văn hóa Huế:\n1. Mở đầu: Chọn một tọa độ/di sản cụ thể trên bản đồ GPS & mô hình 3D.\n2. Bối cảnh & Tư liệu sách: Trích dẫn cuốn sách gắn với địa danh đó và nét đặc biệt của tài liệu.\n3. Góc nhìn phản biện / Đương đại: Vấn đề đặt ra hôm nay và cách người trẻ nhìn nhận.\n4. Kết nối & Thông điệp: Hành động hoặc cách kể chuyện mới mẻ dành cho cộng đồng.';
+ }
+ if(s.includes('o2o')||s.includes('qr')){
+  return 'Mô hình O2O (Online to Offline) kết nối trải nghiệm số và thực tế:\n• Online: Tra cứu bản đồ GPS, xoay mô hình 3D, xem mã kho sách.\n• Offline: Đến thư viện tìm đúng mã kệ (vd: NTT-HUE-DT01), quét QR mở tư liệu bổ sung.\n• Share: Chia sẻ bài viết, sơ đồ tư duy hoặc nhận xét với bạn bè.';
+ }
+
+ const cleanQ=q.replace(/\?+$/,'').trim();
+ return `Cò đã tiếp nhận câu hỏi: "${cleanQ}".\n\nVì đang ở chế độ thông minh nội bộ (chưa gắn Gemini API Key), Cò gợi ý cách tiếp cận có cấu trúc:\n• Xác định trọng tâm: Khái niệm cốt lõi, nguyên nhân/bối cảnh hoặc câu hỏi chính của "${cleanQ}".\n• Góc nhìn phân tích: Nêu ý chính, ví dụ/dẫn chứng và những điểm còn cần kiểm chứng thêm.\n\n(Mẹo: Nhấn biểu tượng ⚙ ở góc trên khung chat để gắn Gemini API Key nếu muốn Cò trả lời trực tuyến cho mọi chủ đề!)`;
+}
+
+async function askGemini(prompt){
+ const apiKey=localStorage.getItem(STORAGE_KEY);
+ if(!apiKey) return localSmartAnswer(prompt);
+
+ const contents=[
+  ...chatHistory.slice(-8).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]})),
+  {role:'user',parts:[{text:prompt}]}
+ ];
+
+ const endpoint=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+ const resp=await fetch(endpoint,{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   systemInstruction:{
+    parts:[{text:'Bạn là Cò NTT, trợ lý AI thân thiện, rõ ràng, có tư duy phản biện của Thư viện mở NTT (THPT Nguyễn Trường Tộ, Huế). Bạn nắm rõ bản đồ số Huế sau sáp nhập hành chính (Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ, Thủy Xuân, Dương Nỗ...), mô hình 3D các di sản và kho sách gắn với từng địa danh. Hãy trả lời chính xác, dễ hiểu, có cấu trúc mạch lạc bằng tiếng Việt cho mọi câu hỏi của người dùng.'}]
+   },
+   contents
+  })
+ });
+
+ if(!resp.ok) throw new Error('HTTP '+resp.status);
+ const data=await resp.json();
+ const text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text).filter(Boolean).join('\n').trim();
+ if(!text) throw new Error('Empty response');
+ return text;
+}
+
+async function handleUserQuestion(q){
+ const trimmed=q.trim();
+ if(!trimmed) return;
+ addBubble(trimmed,'user');
+ chatHistory.push({role:'user',text:trimmed});
+ const typingBubble=addBubble('Cò đang suy nghĩ...','bot','typing');
+
+ try{
+  const reply=await askGemini(trimmed);
+  typingBubble.remove();
+  addBubble(reply,'bot');
+  chatHistory.push({role:'model',text:reply});
+ }catch(err){
+  typingBubble.remove();
+  const fallback=localSmartAnswer(trimmed)+'\n\n(Lưu ý: Kết nối API gặp sự cố tạm thời nên Cò đã chuyển sang trả lời bằng chế độ nội bộ.)';
+  addBubble(fallback,'bot');
+  chatHistory.push({role:'model',text:fallback});
+ }
+}
+
+document.getElementById('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=document.getElementById('chatInput');
+ const q=input.value.trim();
+ if(!q) return;
+ input.value='';
+ handleUserQuestion(q);
+});
+
+function bindQuickAsks(){
+ document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>handleUserQuestion(b.dataset.ask)));
+}
+bindQuickAsks();
+
+let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+</script>
+</body>
+</html>

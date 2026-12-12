@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-paper: #fcf7e6;
+  --color-cream: #fffdf5;
+  --color-limestone: #f4ebd2;
+  --color-navy: #143342;
+  --color-ink: #1e2d34;
+  --color-gold: #c89236;
+  --color-gold-soft: #ffd99b;
+  --color-rust: #8d2315;
+  --color-sage: #5c7068;
+  --color-blush: #f1d7f9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: smooth;
+    -webkit-overflow-scrolling: touch;
+    font-family: var(--font-sans);
+    background-color: #fcf7e6;
+    color: #1e2d34;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #b78c50;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Leaflet marker & popup polish */
+.ntt-map-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #142b36;
+  color: #d5b77f;
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 12px;
+  box-shadow: 0 6px 16px rgba(20, 43, 54, 0.28);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+
+.ntt-map-pin.is-selected {
+  background-color: #9c5947;
+  color: #ffffff;
+  transform: scale(1.16);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  background-color: #ffffff;
+  color: #172d35;
+  border: 1px solid rgba(23, 45, 53, 0.12);
+  box-shadow: 0 14px 36px rgba(20, 43, 54, 0.16);
+}
+
+.leaflet-popup-tip {
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
