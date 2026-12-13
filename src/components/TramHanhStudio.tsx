@@ -285,7 +285,10 @@ export function TramHanhStudio({
         </div>
 
         {/* Workspace Mode Switcher */}
-        <div className="flex flex-wrap gap-1 rounded-full bg-[#f1ede4] p-1 shrink-0" role="tablist">
+        <div
+          className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#f1ede4] p-1 shrink-0"
+          role="tablist"
+        >
           {[
             { id: 'showcase' as const, label: `Kho Tri Thức (${creations.length})`, icon: null },
             { id: 'create-map' as const, label: 'Mạch Huế Map', icon: MapIcon },
@@ -301,7 +304,7 @@ export function TramHanhStudio({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`relative inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                   active ? 'text-white' : 'text-[#4a5a56] hover:text-[#142b36]'
                 }`}
               >

@@ -39,7 +39,7 @@ export function HeroSection({
         {/* Main Rounded Hero Frame matching the Trường THPT Nguyễn Trường Tộ Demo */}
         <div
           ref={heroRef}
-          className="relative min-h-[520px] h-[calc(100vh-44px)] max-h-[760px] w-full overflow-hidden rounded-[28px] sm:rounded-[40px] bg-[#142d3b] shadow-[0_24px_60px_rgba(92,46,16,0.16)]"
+          className="relative min-h-[480px] h-[calc(100vh-44px)] max-h-[760px] w-full overflow-hidden rounded-[26px] sm:min-h-[560px] sm:rounded-[40px] bg-[#142d3b] shadow-[0_24px_60px_rgba(92,46,16,0.16)]"
         >
           {/* Smooth Scroll-Linked Parallax School Gate Photo */}
           <motion.img
@@ -136,7 +136,7 @@ export function HeroSection({
                         setMobileOpen(false);
                         smoothScrollTo(link.href);
                       }}
-                      className="rounded-xl px-3.5 py-2.5 text-sm font-medium hover:bg-white/10"
+                      className="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-sm font-medium hover:bg-white/10"
                     >
                       {link.label}
                     </a>
@@ -147,7 +147,7 @@ export function HeroSection({
                       setMobileOpen(false);
                       onJumpToMap();
                     }}
-                    className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#F1D7F9] px-4 py-2.5 text-xs font-bold text-[#473E32]"
+                    className="mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#F1D7F9] px-4 py-2.5 text-xs font-bold text-[#473E32]"
                   >
                     <MapPin className="h-4 w-4" />
                     Bản đồ GPS Di sản Huế
@@ -188,7 +188,7 @@ export function HeroSection({
               </p>
 
               <h1
-                className="relative mt-1.5 select-none uppercase leading-[1.06] tracking-[0.03em] font-black text-white text-[clamp(2.5rem,7.2vw,5.4rem)]"
+                className="relative mt-1.5 select-none uppercase leading-[1.06] tracking-[0.03em] font-black text-white text-[clamp(2.15rem,7.2vw,5.4rem)] text-balance"
                 style={{
                   fontFamily: '"Plus Jakarta Sans", sans-serif',
                   WebkitTextStroke: '3px rgba(15, 29, 39, 0.78)',
@@ -216,7 +216,7 @@ export function HeroSection({
               whileTap={{ scale: 0.95 }}
               transition={FIGMA_QUICK}
               onClick={onJumpToTramDoc}
-              className="rounded-full bg-[#F1D7F9] px-9 py-2 tracking-[0.02em] font-black text-[#473E32] shadow-[0_14px_34px_rgba(12,24,30,0.38)] hover:bg-[#f8e8fd] sm:px-12 sm:py-2.5 text-3xl sm:text-[42px] whitespace-nowrap"
+              className="rounded-full bg-[#F1D7F9] px-7 py-2 tracking-[0.02em] font-black text-[#473E32] shadow-[0_14px_34px_rgba(12,24,30,0.38)] hover:bg-[#f8e8fd] sm:px-12 sm:py-2.5 text-2xl sm:text-[42px] whitespace-nowrap"
               style={{ fontFamily: '"Big Shoulders Display", "Plus Jakarta Sans", sans-serif' }}
             >
               Bắt đầu khám phá

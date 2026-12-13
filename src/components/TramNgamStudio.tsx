@@ -183,8 +183,7 @@ export function TramNgamStudio({
           className="flex flex-col justify-between gap-4 border-b border-[#8C1D14]/15 pb-6 md:flex-row md:items-end"
         >
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F9ECE9] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C1D14]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8C1D14]" />
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8C1D14]">
               Trạm 2 – Trạm Ngẫm | Đọc sâu – Hiểu đúng
             </span>
             <h2 className="mt-2.5 font-serif text-3xl font-semibold tracking-tight text-[#142b36] sm:text-4xl text-balance">
@@ -534,7 +533,7 @@ export function TramNgamStudio({
                           </span>
                         </div>
                         <p className="mt-2 leading-relaxed text-[#273E63]/90">{aiFeedback.summary}</p>
-                        <p className="mt-2 rounded-md border-l-2 border-[#BC2C29] bg-[#F2EADD] p-2.5 text-[#273E63]">
+                        <p className="mt-2 rounded-md border border-[#BC2C29]/25 bg-[#F2EADD] p-2.5 text-[#273E63]">
                           <strong>Câu hỏi gợi mở tiếp: </strong>
                           {aiFeedback.socraticQuestion}
                         </p>
@@ -548,7 +547,7 @@ export function TramNgamStudio({
                     </p>
                   )}
 
-                  <div className="flex flex-wrap gap-2.5 pt-1">
+                  <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
                     <motion.button
                       type="button"
                       whileHover={{ y: -1 }}
@@ -556,7 +555,7 @@ export function TramNgamStudio({
                       transition={FIGMA_QUICK}
                       onClick={handleEvaluateWithAI}
                       disabled={aiLoading}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#273E63] bg-[#EFE8DA] px-4 py-2.5 text-xs font-bold text-[#273E63] transition-colors hover:bg-[#E4DAC7] disabled:opacity-60"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#273E63] bg-[#EFE8DA] px-4 py-2 text-xs font-bold text-[#273E63] transition-colors hover:bg-[#E4DAC7] disabled:opacity-60"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-[#BC2C29]" />
                       {aiLoading ? 'AI đang phân tích...' : 'Chấm gợi mở bằng AI'}
@@ -567,7 +566,7 @@ export function TramNgamStudio({
                       whileTap={{ scale: 0.96 }}
                       transition={FIGMA_QUICK}
                       disabled={saving}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#273E63] px-4 py-2.5 text-xs font-bold text-[#F7F1E5] shadow-xs transition-colors hover:bg-[#1D304E] disabled:opacity-60"
+                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#273E63] px-4 py-2 text-xs font-bold text-[#F7F1E5] shadow-xs transition-colors hover:bg-[#1D304E] disabled:opacity-60"
                     >
                       <Send className="h-3.5 w-3.5" />
                       {saving ? 'Đang lưu phiếu...' : 'Nộp Phiếu Đọc Phản Biện'}

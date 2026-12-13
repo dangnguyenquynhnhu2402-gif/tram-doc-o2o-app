@@ -115,7 +115,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#fcf7e6] text-[#1e2d34]">
+      <div className="min-h-screen bg-[#fcf7e6] text-[#1e2d34] print:hidden">
         {/* Silky scroll progress indicator along top edge */}
         <motion.div
           aria-hidden="true"
@@ -143,6 +143,7 @@ export default function App() {
           <TramDocLibrary
             onOpenBook={handleOpenBook}
             onOpenCritical={handleOpenCritical}
+            onNotify={showToast}
           />
 
           <TramNgamStudio

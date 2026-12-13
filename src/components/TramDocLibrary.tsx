@@ -1,13 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Search, BookOpen, MessageSquareQuote, Ticket, Box, Sparkles } from 'lucide-react';
+import { Search, BookOpen, MessageSquareQuote, Ticket, Box, Sparkles, Printer } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { motion } from 'motion/react';
 import { HERITAGE_ITEMS, type HeritageItem, type ResourceCategory } from '../data/heritageData';
+import { smoothScrollTo } from '../utils/smoothScroll';
 import { Book3DViewer } from './Book3DViewer';
+import { TramDocBrochureStudio } from './TramDocBrochureStudio';
+import { TramDocPocketFlipbook } from './TramDocPocketFlipbook';
 
 interface TramDocLibraryProps {
   onOpenBook: (item: HeritageItem, tab?: 'read' | '3d' | 'borrow') => void;
   onOpenCritical: (item: HeritageItem) => void;
+  onNotify: (msg: string) => void;
 }
 
 const FILTERS: Array<{ id: 'all' | ResourceCategory; label: string }> = [
@@ -20,12 +24,14 @@ const FILTERS: Array<{ id: 'all' | ResourceCategory; label: string }> = [
 export function TramDocLibrary({
   onOpenBook,
   onOpenCritical,
+  onNotify,
 }: TramDocLibraryProps) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | ResourceCategory>('all');
   const [spotlightBookId, setSpotlightBookId] = useState<string>(HERITAGE_ITEMS[0]?.id ?? '');
   const [activeSliceIdx, setActiveSliceIdx] = useState<number>(0);
   const [showFullIntro, setShowFullIntro] = useState<boolean>(false);
+  const [printTarget, setPrintTarget] = useState<'brochure' | 'pocket'>('brochure');
 
   const spotlightBook = useMemo(
     () => HERITAGE_ITEMS.find((item) => item.id === spotlightBookId) ?? HERITAGE_ITEMS[0],
@@ -92,7 +98,7 @@ export function TramDocLibrary({
                 Tiêu điểm Trạm Đọc
               </span>
               <div
-                className="flex flex-wrap gap-1 rounded-full bg-[#efe7d3] p-1"
+                className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#efe7d3] p-1"
                 role="tablist"
                 aria-label="Chọn sách tiêu điểm"
               >
@@ -109,7 +115,7 @@ export function TramDocLibrary({
                         setActiveSliceIdx(0);
                         setShowFullIntro(false);
                       }}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                      className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                         active
                           ? 'bg-[#142b36] text-white'
                           : 'text-[#4a5a56] hover:text-[#142b36]'
@@ -164,12 +170,12 @@ export function TramDocLibrary({
                 Còn <strong className="text-[#142b36] tabular-nums">{spotlightBook.availableCopies}/{spotlightBook.totalCopies}</strong> cuốn
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenBook(spotlightBook, 'read')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#142b36] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#234554] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#142b36] px-4 py-2 text-xs font-semibold text-white hover:bg-[#234554] whitespace-nowrap"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   Đọc nội dung sách
@@ -178,7 +184,7 @@ export function TramDocLibrary({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenBook(spotlightBook, '3d')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#73411e] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#73411e] whitespace-nowrap"
                 >
                   <Box className="h-3.5 w-3.5" />
                   Mở rộng sách 3D
@@ -187,7 +193,7 @@ export function TramDocLibrary({
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenBook(spotlightBook, 'borrow')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#700000] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#700000] px-4 py-2 text-xs font-semibold text-white hover:bg-[#520000] whitespace-nowrap"
                 >
                   <Ticket className="h-3.5 w-3.5" />
                   Mượn sách giấy
@@ -195,8 +201,26 @@ export function TramDocLibrary({
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
+                  onClick={() => smoothScrollTo('#tram-doc-flipbook')}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#8d5228] px-4 py-2 text-xs font-semibold text-white hover:bg-[#73411e] whitespace-nowrap"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Sổ tay khoen tròn
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => smoothScrollTo('#tram-doc-brochure')}
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#6B2D5C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#532047] whitespace-nowrap"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  Brochure gập &amp; In
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenCritical(spotlightBook)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#172d35]/20 bg-white px-4 py-2.5 text-xs font-medium text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-[#172d35]/20 bg-white px-4 py-2 text-xs font-medium text-[#172d35] hover:bg-[#f1ede4] whitespace-nowrap"
                 >
                   <MessageSquareQuote className="h-3.5 w-3.5" />
                   Phản biện
@@ -456,6 +480,31 @@ export function TramDocLibrary({
           ))}
         </div>
       )}
+      {/* Interactive Ring-Bound Pocket Flipbook & Canva Integration */}
+      <TramDocPocketFlipbook
+        selectedBookId={spotlightBook?.id ?? HERITAGE_ITEMS[0]?.id ?? ''}
+        onSelectBookId={(id) => {
+          setSpotlightBookId(id);
+          setActiveSliceIdx(0);
+          setShowFullIntro(false);
+        }}
+        onNotify={onNotify}
+        isPrintActive={printTarget === 'pocket'}
+        onRequestPrint={() => setPrintTarget('pocket')}
+      />
+
+      {/* Interactive Tri-Fold Brochure & Canva Export Studio */}
+      <TramDocBrochureStudio
+        selectedBookId={spotlightBook?.id ?? HERITAGE_ITEMS[0]?.id ?? ''}
+        onSelectBookId={(id) => {
+          setSpotlightBookId(id);
+          setActiveSliceIdx(0);
+          setShowFullIntro(false);
+        }}
+        onNotify={onNotify}
+        isPrintActive={printTarget === 'brochure'}
+        onRequestPrint={() => setPrintTarget('brochure')}
+      />
     </section>
   );
 }

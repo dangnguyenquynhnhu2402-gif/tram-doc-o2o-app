@@ -195,10 +195,15 @@ export function StationsOverview() {
           </p>
         </motion.div>
 
+        {/* Mobile swipe cue */}
+        <div className="relative z-10 mt-6 flex items-center justify-center text-xs font-medium text-[#7c5c3c] md:hidden">
+          Vuốt ngang để khám phá 3 Trạm →
+        </div>
+
         {/* 3 CLASSICAL HUẾ STATION FRAMES: Hovering one focuses it & scales down the other 2 */}
         <div
           onMouseLeave={() => setHoveredIndex(null)}
-          className="relative z-10 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-5 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
+          className="no-scrollbar relative z-10 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-5 md:mt-9 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
         >
           {STATIONS.map((station, i) => {
             const Icon = station.icon;
