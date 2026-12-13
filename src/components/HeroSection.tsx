@@ -70,10 +70,9 @@ export function HeroSection({
                   e.preventDefault();
                   smoothScrollTo('#home');
                 }}
-             className="flex items-center gap-2.5 font-serif text-base font-bold tracking-tight text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] whitespace-nowrap"
+             className="font-serif text-base font-bold tracking-tight text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] whitespace-nowrap"
 >
-  <img src="/logo.png" alt="Logo Trạm Đọc O2O" className="h-8 w-8 rounded-full object-cover" />
-  <span>Thư viện mở NTT</span>
+  Thư viện mở NTT
 </a>
 
               <nav className="hidden lg:flex items-center gap-7" aria-label="Điều hướng chính">
