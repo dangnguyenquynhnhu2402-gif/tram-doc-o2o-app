@@ -216,7 +216,7 @@ export function HeroSection({
               whileTap={{ scale: 0.95 }}
               transition={FIGMA_QUICK}
               onClick={onJumpToTramDoc}
-              className="rounded-full bg-[#F1D7F9] px-7 py-2 tracking-[0.02em] font-black text-[#473E32] shadow-[0_14px_34px_rgba(12,24,30,0.38)] hover:bg-[#f8e8fd] sm:px-12 sm:py-2.5 text-2xl sm:text-[42px] whitespace-nowrap"
+              className="rounded-full bg-[#F1D7F9] px-9 py-2 tracking-[0.02em] font-black text-[#473E32] shadow-[0_14px_34px_rgba(12,24,30,0.38)] hover:bg-[#f8e8fd] sm:px-12 sm:py-2.5 text-3xl sm:text-[42px] whitespace-nowrap"
               style={{ fontFamily: '"Big Shoulders Display", "Plus Jakarta Sans", sans-serif' }}
             >
               Bắt đầu khám phá

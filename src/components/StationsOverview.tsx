@@ -28,7 +28,7 @@ const STATIONS: StationCardConfig[] = [
     hueColorName: 'Sắc Chàm Pháp Lam',
     subtitle: 'Màng lọc số & O2O',
     theory:
-      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, định vị các di sản trên bản đồ GPS và nhận phiếu giữ sách giấy tại thư viện trường.',
+      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, định vị 8 di sản trên bản đồ GPS và nhận phiếu giữ sách giấy tại thư viện trường.',
     highlights: ['Đọc thử Chương 1', 'Bản đồ GPS Huế', 'Phiếu mượn O2O'],
     target: '#tram-doc',
     accent: '#1E4352',
@@ -86,40 +86,19 @@ function HueCornerOrnament({ className }: { className: string }) {
   );
 }
 
-const SCALLOP_STROKE = '%235D769D';
-
-const SCALLOP_TOP_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath d='M0 1.5 L26 1.5' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M0.8 1.5 Q13 13.5 25.2 1.5' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
-const SCALLOP_BOTTOM_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath d='M0 12.5 L26 12.5' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M0.8 12.5 Q13 0.5 25.2 12.5' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
-const SCALLOP_LEFT_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M1.5 0 L1.5 26' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M1.5 0.8 Q13.5 13 1.5 25.2' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
-const SCALLOP_RIGHT_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M12.5 0 L12.5 26' stroke='${SCALLOP_STROKE}' stroke-width='2.1' fill='none'/%3E%3Cpath d='M12.5 0.8 Q0.5 13 12.5 25.2' stroke='${SCALLOP_STROKE}' stroke-width='1.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")`;
-
-function ScallopedStationInnerBorder() {
+function CardCornerFret({ color, className }: { color: string; className: string }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      {/* 4 tiled hand-drawn scalloped edges */}
-      <div
-        className="absolute top-0 right-[12px] left-[12px] h-[14px]"
-        style={{ backgroundImage: SCALLOP_TOP_BG, backgroundRepeat: 'repeat-x' }}
-      />
-      <div
-        className="absolute right-[12px] bottom-0 left-[12px] h-[14px]"
-        style={{ backgroundImage: SCALLOP_BOTTOM_BG, backgroundRepeat: 'repeat-x' }}
-      />
-      <div
-        className="absolute top-[12px] bottom-[12px] left-0 w-[14px]"
-        style={{ backgroundImage: SCALLOP_LEFT_BG, backgroundRepeat: 'repeat-y' }}
-      />
-      <div
-        className="absolute top-[12px] right-0 bottom-[12px] w-[14px]"
-        style={{ backgroundImage: SCALLOP_RIGHT_BG, backgroundRepeat: 'repeat-y' }}
-      />
-
-      {/* 4 clean square corners joining outer slate-blue outline */}
-      <div className="absolute top-0 left-0 h-[13px] w-[13px] border-t-[2.1px] border-l-[2.1px] border-[#5D769D] bg-white" />
-      <div className="absolute top-0 right-0 h-[13px] w-[13px] border-t-[2.1px] border-r-[2.1px] border-[#5D769D] bg-white" />
-      <div className="absolute bottom-0 left-0 h-[13px] w-[13px] border-b-[2.1px] border-l-[2.1px] border-[#5D769D] bg-white" />
-      <div className="absolute right-0 bottom-0 h-[13px] w-[13px] border-r-[2.1px] border-b-[2.1px] border-[#5D769D] bg-white" />
-    </div>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 26 26"
+      className={`pointer-events-none h-5 w-5 opacity-60 ${className}`}
+      style={{ color }}
+      fill="none"
+    >
+      <path d="M2 24V2H24" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M7 19V7H19" stroke="currentColor" strokeWidth="1" />
+      <path d="M7 12H12V7" stroke="currentColor" strokeWidth="1" />
+    </svg>
   );
 }
 
@@ -195,15 +174,10 @@ export function StationsOverview() {
           </p>
         </motion.div>
 
-        {/* Mobile swipe cue */}
-        <div className="relative z-10 mt-6 flex items-center justify-center text-xs font-medium text-[#7c5c3c] md:hidden">
-          Vuốt ngang để khám phá 3 Trạm →
-        </div>
-
         {/* 3 CLASSICAL HUẾ STATION FRAMES: Hovering one focuses it & scales down the other 2 */}
         <div
           onMouseLeave={() => setHoveredIndex(null)}
-          className="no-scrollbar relative z-10 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-5 md:mt-9 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
+          className="relative z-10 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-5 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible"
         >
           {STATIONS.map((station, i) => {
             const Icon = station.icon;
@@ -239,119 +213,126 @@ export function StationsOverview() {
                   onBlur={() => setHoveredIndex(null)}
                   onClick={() => smoothScrollTo(station.target)}
                   style={{
-                    backgroundColor: '#FFFFFF',
-                    backgroundImage:
-                      'repeating-linear-gradient(90deg, #9BB0D1 0px, #9BB0D1 3.5px, #FFFFFF 3.5px, #FFFFFF 8.5px)',
+                    background: `linear-gradient(180deg, #FFFBF0 0%, ${station.tintBg} 100%)`,
                     boxShadow: isHovered
-                      ? '0 24px 52px rgba(61, 86, 122, 0.25)'
-                      : '0 10px 26px rgba(61, 86, 122, 0.11)',
+                      ? '0 26px 52px rgba(124, 58, 18, 0.24)'
+                      : '0 10px 26px rgba(114, 62, 22, 0.09)',
                   }}
-                  className="group relative flex w-full flex-col justify-between border border-[#9BB0D1]/55 p-[13px] text-left sm:p-[16px]"
+                  className="group relative flex w-full flex-col justify-between rounded-[6px] border border-[#BA833E]/75 p-2 text-left"
                 >
-                {/* White breathing border between vertical stripes and scalloped frame */}
-                <div className="flex flex-1 flex-col bg-white p-[5px] sm:p-[6px]">
-                  {/* Clean White Stationery Card with Scalloped Hand-Drawn Slate-Blue Inner Frame */}
-                  <div className="relative flex flex-1 flex-col justify-between bg-white px-6 pt-7 pb-6 sm:px-7">
-                    <ScallopedStationInnerBorder />
+                  {/* Classical Inner Engraved Frame */}
+                  <div
+                    className="relative flex flex-1 flex-col justify-between border border-[#BA833E]/45 px-5 pt-6 pb-5 sm:px-6"
+                    style={{
+                      boxShadow: isHovered
+                        ? `inset 0 0 0 1px ${station.accent}30`
+                        : 'none',
+                    }}
+                  >
+                    {/* 4 Classical Huế Fretwork Corners */}
+                    <CardCornerFret color={station.accent} className="absolute top-1.5 left-1.5" />
+                    <CardCornerFret color={station.accent} className="absolute top-1.5 right-1.5 rotate-90" />
+                    <CardCornerFret color={station.accent} className="absolute bottom-1.5 left-1.5 -rotate-90" />
+                    <CardCornerFret color={station.accent} className="absolute right-1.5 bottom-1.5 rotate-180" />
 
-                    <div className="relative z-10">
-                    {/* Top Classical Plaque Header + Traditional Seal Stamp */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                    <div>
+                      {/* Top Classical Plaque Header + Traditional Seal Stamp */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div
+                            className="inline-flex items-center gap-1.5 font-serif text-[11px] font-bold uppercase tracking-[0.18em]"
+                            style={{ color: station.accent }}
+                          >
+                            <Icon className="h-3.5 w-3.5" />
+                            <span>Trạm {station.roman} · {station.hueColorName}</span>
+                          </div>
+                          <div className="mt-1 font-mono text-[10.5px] tracking-wide text-[#7c5c3c]">
+                            {station.subtitle}
+                          </div>
+                        </div>
+
+                        {/* Classical Square Woodblock Seal (Ấn triện thư viện) */}
                         <div
-                          className="inline-flex items-center gap-1.5 font-serif text-[11px] font-bold uppercase tracking-[0.18em]"
-                          style={{ color: station.accent }}
-                        >
-                          <Icon className="h-3.5 w-3.5" />
-                          <span>Trạm {station.roman} · {station.hueColorName}</span>
-                        </div>
-                        <div className="mt-1 font-mono text-[10.5px] tracking-wide text-[#7c5c3c]">
-                          {station.subtitle}
-                        </div>
-                      </div>
-
-                      {/* Classical Square Woodblock Seal (Ấn triện thư viện) */}
-                      <div
-                        aria-hidden="true"
-                        className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-[3px] border-2 font-serif text-[11px] font-bold tracking-wider transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"
-                        style={{
-                          borderColor: station.accent,
-                          color: station.accent,
-                          backgroundColor: station.sealBg,
-                        }}
-                      >
-                        <span className="leading-none">{station.seal}</span>
-                        <span className="mt-0.5 text-[8px] font-mono opacity-80">
-                          {station.index}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Classical Double Hairline Separator under Title */}
-                    <div className="mt-4 text-center">
-                      <h3
-                        className="font-serif text-[26px] font-bold tracking-tight sm:text-[28px]"
-                        style={{ color: station.accent }}
-                      >
-                        {station.name}
-                      </h3>
-                      <div className="mx-auto mt-2 flex w-3/4 items-center justify-center gap-2">
-                        <span
-                          className="h-[1px] flex-1 opacity-45"
-                          style={{ backgroundColor: station.accent }}
-                        />
-                        <span
-                          className="h-1.5 w-1.5 rotate-45"
-                          style={{ backgroundColor: '#C75816' }}
-                        />
-                        <span
-                          className="h-[1px] flex-1 opacity-45"
-                          style={{ backgroundColor: station.accent }}
-                        />
-                      </div>
-                    </div>
-
-                    <p className="mt-3.5 text-[13.5px] leading-[1.7] text-[#453528]">
-                      {station.theory}
-                    </p>
-
-                    {/* Classical Archival Spec Tags */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {station.highlights.map((h) => (
-                        <span
-                          key={h}
-                          className="rounded-[3px] border px-2 py-0.5 text-[11px] font-medium"
+                          aria-hidden="true"
+                          className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-[3px] border-2 font-serif text-[11px] font-bold tracking-wider transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"
                           style={{
-                            borderColor: `${station.accent}38`,
-                            backgroundColor: '#FFFDF5',
+                            borderColor: station.accent,
                             color: station.accent,
+                            backgroundColor: station.sealBg,
                           }}
                         >
-                          {h}
-                        </span>
-                      ))}
+                          <span className="leading-none">{station.seal}</span>
+                          <span className="mt-0.5 text-[8px] font-mono opacity-80">
+                            {station.index}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Classical Double Hairline Separator under Title */}
+                      <div className="mt-4 text-center">
+                        <h3
+                          className="font-serif text-[26px] font-bold tracking-tight sm:text-[28px]"
+                          style={{ color: station.accent }}
+                        >
+                          {station.name}
+                        </h3>
+                        <div className="mx-auto mt-2 flex w-3/4 items-center justify-center gap-2">
+                          <span
+                            className="h-[1px] flex-1 opacity-45"
+                            style={{ backgroundColor: station.accent }}
+                          />
+                          <span
+                            className="h-1.5 w-1.5 rotate-45"
+                            style={{ backgroundColor: '#C75816' }}
+                          />
+                          <span
+                            className="h-[1px] flex-1 opacity-45"
+                            style={{ backgroundColor: station.accent }}
+                          />
+                        </div>
+                      </div>
+
+                      <p className="mt-3.5 text-[13.5px] leading-[1.7] text-[#453528]">
+                        {station.theory}
+                      </p>
+
+                      {/* Classical Archival Spec Tags */}
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {station.highlights.map((h) => (
+                          <span
+                            key={h}
+                            className="rounded-[3px] border px-2 py-0.5 text-[11px] font-medium"
+                            style={{
+                              borderColor: `${station.accent}38`,
+                              backgroundColor: '#FFFDF5',
+                              color: station.accent,
+                            }}
+                          >
+                            {h}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Classical Footer Link */}
+                    <div className="mt-6 flex items-center justify-between border-t border-[#BA833E]/35 pt-3.5">
+                      <span
+                        className="font-serif text-xs font-bold italic tracking-wide"
+                        style={{ color: station.accent }}
+                      >
+                        Mở không gian {station.name}
+                      </span>
+                      <span
+                        className="grid h-8 w-8 place-items-center rounded-full border text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        style={{
+                          backgroundColor: station.accent,
+                          borderColor: '#D4A146',
+                        }}
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
                   </div>
-
-                  {/* Footer Link */}
-                  <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#5D769D]/25 pt-3.5">
-                    <span
-                      className="font-serif text-xs font-bold italic tracking-wide"
-                      style={{ color: station.accent }}
-                    >
-                      Mở không gian {station.name}
-                    </span>
-                    <span
-                      className="grid h-8 w-8 place-items-center rounded-full border border-[#5D769D]/40 text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      style={{
-                        backgroundColor: station.accent,
-                      }}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
-                </div>
                 </motion.button>
               </motion.div>
             );
@@ -379,4 +360,3 @@ export function StationsOverview() {
     </section>
   );
 }
-
