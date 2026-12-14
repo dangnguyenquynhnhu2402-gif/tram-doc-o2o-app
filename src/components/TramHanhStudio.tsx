@@ -263,7 +263,7 @@ export function TramHanhStudio({
   };
 
   return (
-    <section id="tram-hanh" className="mx-auto max-w-[1200px] px-5 py-16 lg:px-7 lg:py-20">
+    <section id="tram-hanh" className="mx-auto max-w-[1200px] border-t border-[#8B5E34]/15 px-5 py-12 lg:px-7 lg:py-16">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}

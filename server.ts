@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
 
 const isProd = process.env.NODE_ENV === 'production';
 const portArgIdx = process.argv.indexOf('--port');
@@ -17,7 +17,7 @@ const PORT =
 
 // Initialize server-side Gemini client with required User-Agent telemetry header
 function getGeminiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     return null;
   }
@@ -29,6 +29,187 @@ function getGeminiClient(): GoogleGenAI | null {
       },
     },
   });
+}
+
+const CO_NTT_SYSTEM_INSTRUCTION = `Bạn là "Cò NTT", trợ lý học thuật thân thiện, am hiểu sâu về văn hóa – lịch sử Huế và phương pháp Đọc phản biện của Thư viện mở NTT (Trường THPT Nguyễn Trường Tộ, Thành phố Huế).
+
+Kiến thức cốt lõi bạn nắm vững:
+1. Mô hình Thư viện kết nối Thực – Ảo (O2O) gồm 3 trạm:
+   - Trạm Đọc: Màng lọc thông tin, đọc thử sách điện tử, sách 3D tương tác, Sổ tay khoen tròn bỏ túi, Brochure gập 3 bản gốc (A4 2 mặt) và tra cứu mã kho sách để mượn sách giấy.
+   - Trạm Ngẫm: Khung Đọc phản biện 3 bước (Bước 1: Chắt lọc tinh hoa → Bước 2: Lăng kính đa chiều liên môn Lịch sử, Kinh tế, Pháp luật → Bước 3: Kết nối thực tiễn Huế) cùng AI gợi mở theo Rubric 3 tiêu chí.
+   - Trạm Hành: 01. Mạch Huế Map (bản đồ di sản & mạch nối giá trị), Sơ đồ tư duy đa sắc và Podcast "Chuyện Cố đô".
+2. Các đầu sách địa chí tại Thư viện NTT:
+   - "Huế Đẹp Như Tranh – Hué Pittoresque" (tuyển dịch Tập san B.A.V.H 1914–1944, Léopold Cadière · Mã: NTT-HUE-VH05 · Kệ Tư liệu Huế xưa, Tầng 1, Ngăn A3).
+   - "Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp" (26 tham luận khoa học · Mã: NTT-HUE-DN09 · Kệ Danh nhân Lịch sử, Tầng 1, Ngăn B1).
+   - "Huế còn lại với di sản" (TS. Phan Thanh Hải · Mã: NTT-HUE-DT04 · Kệ Di tích & Bảo tồn Di sản, Tầng 2, Ngăn A2).
+   - "Kiến trúc chùa Thiên Mụ" (Hà Xuân Dương · Mã: NTT-HUE-DT03 · Kệ Di tích & Kiến trúc Huế, Tầng 2, Ngăn A1).
+   - "Lời ca châu ngọc – 102 bài bản lời ca Huế" (Bảo tàng Lịch sử TP Huế & Võ Quê · Mã: NTT-HUE-VH02 · Kệ Văn hóa & Ca Huế, Tầng 1, Ngăn A2).
+3. Bản đồ Địa chí GPS Huế gắn kết tọa độ di sản theo các phường mới của Thành phố Huế (Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ, Thủy Xuân, Hóa Châu...) với đầu sách gốc và mã kệ.
+
+Phong cách trả lời:
+- Súc tích, mạch lạc, dễ đọc trên điện thoại lẫn máy tính (ưu tiên đoạn ngắn, gạch đầu dòng rõ ràng, tối đa 3–4 ý chính mỗi lượt trừ khi người dùng hỏi chi tiết).
+- Trình bày tự nhiên bằng tiếng Việt chuẩn xác, không lạm dụng tiêu đề markdown "###" hay đường kẻ "---".
+- Cuối câu trả lời, gợi mở 1 câu hỏi phản biện ngắn hoặc bước tiếp theo phù hợp (Trạm Đọc / Trạm Ngẫm / Trạm Hành).`;
+
+interface ChatHistoryTurn {
+  role?: string;
+  text?: string;
+  isError?: boolean;
+}
+
+function buildSanitizedChatContents(
+  rawHistory: ChatHistoryTurn[] | undefined,
+  currentMessage: string
+) {
+  const cleaned: Array<{ role: 'user' | 'model'; text: string }> = [];
+
+  for (const item of rawHistory ?? []) {
+    if (!item || item.isError) continue;
+    const text = typeof item.text === 'string' ? item.text.trim() : '';
+    if (!text) continue;
+    const role: 'user' | 'model' = item.role === 'user' ? 'user' : 'model';
+
+    // Gemini expects conversation turns to start with a 'user' turn
+    if (cleaned.length === 0 && role === 'model') {
+      continue;
+    }
+
+    // Merge consecutive same-role turns so alternation stays strictly valid
+    const prev = cleaned[cleaned.length - 1];
+    if (prev && prev.role === role) {
+      prev.text = `${prev.text}\n${text}`;
+    } else {
+      cleaned.push({ role, text });
+    }
+  }
+
+  // Drop trailing 'user' turns before appending the authoritative currentMessage
+  while (cleaned.length > 0 && cleaned[cleaned.length - 1].role === 'user') {
+    cleaned.pop();
+  }
+
+  const recent = cleaned.slice(-10);
+  // Re-ensure leading turn is 'user' after slicing
+  while (recent.length > 0 && recent[0].role === 'model') {
+    recent.shift();
+  }
+
+  return [
+    ...recent.map((m) => ({
+      role: m.role,
+      parts: [{ text: m.text }],
+    })),
+    {
+      role: 'user' as const,
+      parts: [{ text: currentMessage.trim() }],
+    },
+  ];
+}
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+interface ParsedGeminiError {
+  status: number;
+  retryable: boolean;
+  userMessage: string;
+}
+
+function classifyGeminiError(err: unknown): ParsedGeminiError {
+  const raw = err instanceof Error ? err.message : String(err ?? 'Unknown error');
+  const upper = raw.toUpperCase();
+
+  if (
+    upper.includes('API_KEY_INVALID') ||
+    upper.includes('INVALID_ARGUMENT') && upper.includes('API KEY')
+  ) {
+    return {
+      status: 400,
+      retryable: false,
+      userMessage:
+        'Khóa API Gemini chưa hợp lệ. Vui lòng kiểm tra GEMINI_API_KEY trong bảng Settings > Secrets.',
+    };
+  }
+  if (upper.includes('PERMISSION_DENIED') || upper.includes('403')) {
+    return {
+      status: 403,
+      retryable: false,
+      userMessage:
+        'Quyền truy cập Gemini API bị từ chối. Vui lòng kiểm tra cấu hình GEMINI_API_KEY trong Settings > Secrets.',
+    };
+  }
+  if (upper.includes('RESOURCE_EXHAUSTED') || upper.includes('429') || upper.includes('QUOTA')) {
+    return {
+      status: 429,
+      retryable: true,
+      userMessage:
+        'Hệ thống AI đang có nhiều lượt truy cập cùng lúc (hạn mức tạm thời). Bạn hãy thử nhấn "Gửi lại" sau vài giây nhé.',
+    };
+  }
+  if (upper.includes('NOT_FOUND') || upper.includes('404')) {
+    return {
+      status: 404,
+      retryable: true,
+      userMessage: 'Không tìm thấy mô hình AI yêu cầu. Hệ thống đang chuyển sang mô hình dự phòng.',
+    };
+  }
+  if (
+    upper.includes('UNAVAILABLE') ||
+    upper.includes('DEADLINE_EXCEEDED') ||
+    upper.includes('ETIMEDOUT') ||
+    upper.includes('ECONNRESET') ||
+    upper.includes('FETCH FAILED') ||
+    upper.includes('503') ||
+    upper.includes('502') ||
+    upper.includes('504') ||
+    upper.includes('500')
+  ) {
+    return {
+      status: 503,
+      retryable: true,
+      userMessage:
+        'Kết nối tới máy chủ AI tạm thời gián đoạn. Vui lòng thử gửi lại sau giây lát.',
+    };
+  }
+  return {
+    status: 502,
+    retryable: true,
+    userMessage: `Cò NTT tạm thời gặp sự cố kết nối (${raw}). Vui lòng thử gửi lại.`,
+  };
+}
+
+async function runWithModelRetry<T>(
+  runner: (model: string, thinkingLevel: ThinkingLevel) => Promise<T>,
+  preferFastChat = false
+): Promise<T> {
+  const plan: Array<{ model: string; thinkingLevel: ThinkingLevel; delayMs: number }> = preferFastChat
+    ? [
+        { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL, delayMs: 0 },
+        { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL, delayMs: 450 },
+        { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW, delayMs: 700 },
+      ]
+    : [
+        { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW, delayMs: 0 },
+        { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL, delayMs: 550 },
+      ];
+
+  let lastErr: unknown;
+  for (const step of plan) {
+    if (step.delayMs > 0) {
+      await sleep(step.delayMs);
+    }
+    try {
+      return await runner(step.model, step.thinkingLevel);
+    } catch (err) {
+      lastErr = err;
+      const classified = classifyGeminiError(err);
+      if (!classified.retryable) {
+        throw err;
+      }
+    }
+  }
+  throw lastErr;
 }
 
 // Persistent lightweight JSON store for O2O events, borrow requests, worksheets & co-creations
@@ -142,11 +323,23 @@ interface AnalyticsState {
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'library-store.json');
 
+interface FeedbackRecord {
+  id: string;
+  name: string;
+  role: 'student' | 'teacher' | 'other';
+  rating: string;
+  experience: 'easy' | 'useful' | 'interesting' | 'difficult';
+  useful?: 'tram-doc' | 'tram-ngam' | 'tram-hanh' | 'publications' | '';
+  message: string;
+  createdAt: string;
+}
+
 interface StoreData {
   analytics: AnalyticsState;
   borrows: BorrowRecord[];
   worksheets: WorksheetRecord[];
   creations: CreationRecord[];
+  feedbacks?: FeedbackRecord[];
 }
 
 const DEFAULT_STORE: StoreData = {
@@ -335,6 +528,7 @@ let store: StoreData = loadStore();
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '6mb' }));
+  app.use(express.urlencoded({ extended: true }));
 
   // --- API: O2O Analytics ---
   app.get('/api/analytics', (_req, res) => {
@@ -550,34 +744,130 @@ Bài làm của học sinh:
 
 Hãy phản hồi khích lệ, súc tích bằng tiếng Việt, nêu rõ điểm mạnh, điểm cần đào sâu và đặt 1 câu hỏi gợi mở (Socratic) để học sinh tiếp tục suy ngẫm.`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              logicScore: { type: Type.INTEGER, description: 'Điểm Tính logic từ 1 đến 5' },
-              multiPerspectiveScore: { type: Type.INTEGER, description: 'Điểm Tính đa chiều từ 1 đến 5' },
-              solutionScore: { type: Type.INTEGER, description: 'Điểm Tính giải pháp từ 1 đến 5' },
-              summary: { type: Type.STRING, description: 'Nhận xét tổng hợp bằng tiếng Việt (2-4 câu)' },
-              socraticQuestion: { type: Type.STRING, description: '1 câu hỏi gợi mở phản biện tiếp theo' },
+      const response = await runWithModelRetry((model, thinkingLevel) =>
+        ai.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            thinkingConfig: { thinkingLevel },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                logicScore: { type: Type.INTEGER, description: 'Điểm Tính logic từ 1 đến 5' },
+                multiPerspectiveScore: { type: Type.INTEGER, description: 'Điểm Tính đa chiều từ 1 đến 5' },
+                solutionScore: { type: Type.INTEGER, description: 'Điểm Tính giải pháp từ 1 đến 5' },
+                summary: { type: Type.STRING, description: 'Nhận xét tổng hợp bằng tiếng Việt (2-4 câu)' },
+                socraticQuestion: { type: Type.STRING, description: '1 câu hỏi gợi mở phản biện tiếp theo' },
+              },
+              required: ['logicScore', 'multiPerspectiveScore', 'solutionScore', 'summary', 'socraticQuestion'],
             },
-            required: ['logicScore', 'multiPerspectiveScore', 'solutionScore', 'summary', 'socraticQuestion'],
           },
-        },
-      });
+        })
+      );
 
       const parsed = JSON.parse((response.text ?? '{}').trim());
       return res.json({ evaluation: parsed });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Lỗi kết nối Gemini API';
-      return res.status(502).json({ error: `Không thể gọi AI đánh giá: ${msg}` });
+      const classified = classifyGeminiError(err);
+      return res.status(classified.status).json({ error: classified.userMessage });
     }
   });
 
-  // --- API: Cò NTT AI Assistant ---
+  // --- API: Cò NTT AI Health Check ---
+  app.get('/api/chat/health', (_req, res) => {
+    const ai = getGeminiClient();
+    res.json({
+      ok: Boolean(ai),
+      configured: Boolean(ai),
+      model: 'gemini-3.5-flash-lite',
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // --- API: Cò NTT AI Assistant (Streaming SSE) ---
+  app.post('/api/chat/stream', async (req, res) => {
+    const ai = getGeminiClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Trợ lý AI Cò NTT cần GEMINI_API_KEY được thiết lập trong Settings > Secrets.',
+      });
+    }
+
+    const { message, history } = req.body as {
+      message?: string;
+      history?: ChatHistoryTurn[];
+    };
+
+    if (!message?.trim()) {
+      return res.status(400).json({ error: 'Nội dung câu hỏi đang trống.' });
+    }
+
+    const contents = buildSanitizedChatContents(history, message);
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') {
+      res.flushHeaders();
+    }
+
+    let clientClosed = false;
+    res.on('close', () => {
+      if (!res.writableFinished) {
+        clientClosed = true;
+      }
+    });
+
+    const writeEvent = (payload: Record<string, unknown>) => {
+      if (!clientClosed && !res.writableEnded) {
+        res.write(`data: ${JSON.stringify(payload)}\n\n`);
+      }
+    };
+
+    if (!res.writableEnded) {
+      res.write(': connected\n\n');
+    }
+
+    try {
+      let emittedText = '';
+      await runWithModelRetry(async (model, thinkingLevel) => {
+        const stream = await ai.models.generateContentStream({
+          model,
+          contents,
+          config: {
+            systemInstruction: CO_NTT_SYSTEM_INSTRUCTION,
+            thinkingConfig: { thinkingLevel },
+          },
+        });
+
+        for await (const chunk of stream) {
+          if (clientClosed) break;
+          const delta = chunk.text ?? '';
+          if (delta) {
+            emittedText += delta;
+            writeEvent({ delta, model });
+          }
+        }
+
+        if (!emittedText.trim() && !clientClosed) {
+          throw new Error('EMPTY_STREAM_RESPONSE');
+        }
+      }, true);
+
+      writeEvent({ done: true });
+    } catch (err) {
+      const classified = classifyGeminiError(err);
+      writeEvent({ error: classified.userMessage, status: classified.status });
+    } finally {
+      if (!res.writableEnded) {
+        res.end();
+      }
+    }
+  });
+
+  // --- API: Cò NTT AI Assistant (Standard JSON fallback) ---
   app.post('/api/chat', async (req, res) => {
     const ai = getGeminiClient();
     if (!ai) {
@@ -588,44 +878,88 @@ Hãy phản hồi khích lệ, súc tích bằng tiếng Việt, nêu rõ điể
 
     const { message, history } = req.body as {
       message?: string;
-      history?: Array<{ role: 'user' | 'model'; text: string }>;
+      history?: ChatHistoryTurn[];
     };
 
     if (!message?.trim()) {
       return res.status(400).json({ error: 'Nội dung câu hỏi đang trống.' });
     }
 
-    try {
-      const contents = [
-        ...(history ?? []).slice(-8).map((m) => ({
-          role: m.role === 'user' ? 'user' : 'model',
-          parts: [{ text: m.text }],
-        })),
-        { role: 'user', parts: [{ text: message.trim() }] },
-      ];
+    const contents = buildSanitizedChatContents(history, message);
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents,
-        config: {
-          systemInstruction: `Bạn là "Cò NTT", trợ lý AI thân thiện, học thuật và giàu tư duy phản biện của Thư viện mở NTT (Trường THPT Nguyễn Trường Tộ, Thành phố Huế).
-Bạn am hiểu sâu sắc:
-1. Mô hình Thư viện kết nối Thực – Ảo (O2O) gồm 3 trạm: Trạm Đọc (màng lọc thông tin, mã kho sách NTT-HUE-*, định vị bản đồ, sách 3D tương tác), Trạm Ngẫm (Khung Đọc phản biện 3 bước: Chắt lọc tinh hoa → Lăng kính đa chiều liên môn Kinh tế/Pháp luật/Lịch sử → Kết nối thực tiễn), Trạm Hành (01. Mạch Huế Map – Bản đồ di sản & mạch nối giá trị, Sơ đồ tư duy đa sắc & Podcast Chuyện Cố đô).
-2. Các đầu sách địa chí thực tế tại Thư viện NTT: "Huế Đẹp Như Tranh – Hué Pittoresque" (tuyển dịch Tập san B.A.V.H 1914–1944, Léopold Cadière, mã NTT-HUE-VH05), "Huế còn lại với di sản" (TS. Phan Thanh Hải, mã NTT-HUE-DT04), "Kiến trúc chùa Thiên Mụ" (Hà Xuân Dương, mã NTT-HUE-DT03), "Lời ca châu ngọc – 102 bài bản lời ca Huế" (Bảo tàng Lịch sử TP Huế & Võ Quê, mã NTT-HUE-VH02), và "Lễ Trai Đặng Văn Hòa – Cuộc đời và sự nghiệp" (mã NTT-HUE-DN09).
-3. Bản đồ Địa chí GPS Huế kết nối tọa độ di sản theo tên phường mới Thành phố Huế (Phú Xuân, Thuận Hóa, Kim Long, Vỹ Dạ, Thủy Xuân, Hóa Châu...) với từng đầu sách gốc và mã kệ tại Thư viện NTT.
-4. Trả lời rõ ràng, có cấu trúc, chuẩn xác bằng tiếng Việt, gợi mở câu hỏi phản biện khi phù hợp.`,
-        },
-      });
+    try {
+      const response = await runWithModelRetry(
+        (model, thinkingLevel) =>
+          ai.models.generateContent({
+            model,
+            contents,
+            config: {
+              systemInstruction: CO_NTT_SYSTEM_INSTRUCTION,
+              thinkingConfig: { thinkingLevel },
+            },
+          }),
+        true
+      );
 
       const reply = response.text?.trim();
       if (!reply) {
-        return res.status(502).json({ error: 'AI chưa trả về nội dung hợp lệ.' });
+        return res.status(502).json({ error: 'AI chưa trả về nội dung hợp lệ. Vui lòng thử gửi lại.' });
       }
       return res.json({ reply });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Lỗi máy chủ AI';
-      return res.status(502).json({ error: `Cò NTT gặp sự cố kết nối AI: ${msg}` });
+      const classified = classifyGeminiError(err);
+      return res.status(classified.status).json({ error: classified.userMessage });
     }
+  });
+
+  // --- API: Website Experience Feedback (/api/feedback & /gui-feedback) ---
+  app.get('/api/feedback', (_req, res) => {
+    res.json({ feedbacks: store.feedbacks ?? [] });
+  });
+
+  const handleFeedbackSubmit = (req: express.Request, res: express.Response) => {
+    const { name, role, rating, experience, useful, message } = req.body as Partial<FeedbackRecord>;
+    if (!name?.trim() || !role || !rating || !experience || !message?.trim()) {
+      return res.status(400).json({
+        error: 'Vui lòng điền đầy đủ tên, đối tượng, đánh giá trải nghiệm và ý kiến đóng góp.',
+      });
+    }
+
+    const record: FeedbackRecord = {
+      id: `fb-${Date.now()}`,
+      name: name.trim(),
+      role,
+      rating: String(rating),
+      experience,
+      useful: useful ?? '',
+      message: message.trim(),
+      createdAt: new Date().toISOString(),
+    };
+
+    if (!Array.isArray(store.feedbacks)) {
+      store.feedbacks = [];
+    }
+    store.feedbacks.unshift(record);
+    saveStore(store);
+
+    if (req.path === '/gui-feedback' && !req.headers.accept?.includes('application/json')) {
+      return res.redirect('/#gui-feedback?sent=1');
+    }
+    return res.status(201).json({ feedback: record, totalFeedbacks: store.feedbacks.length });
+  };
+
+  app.post('/api/feedback', handleFeedbackSubmit);
+  app.post('/gui-feedback', handleFeedbackSubmit);
+
+  // Serve browser favicon directly
+  app.get('/favicon.ico', (_req, res) => {
+    const logoPath = path.resolve(process.cwd(), 'public/assets/aistudio/download_9fce78f0.webp');
+    if (fs.existsSync(logoPath)) {
+      res.type('image/webp');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.sendFile(logoPath);
+    }
+    return res.status(404).end();
   });
 
   // --- Vite Dev Middleware / Production Static Serving ---

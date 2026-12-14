@@ -1,0 +1,159 @@
+{
+  "analytics": {
+    "previewReads": 142,
+    "qrOrMapLocates": 98,
+    "model3dViews": 116,
+    "borrowRequests": 64,
+    "worksheetsSubmitted": 48,
+    "creationsPublished": 27
+  },
+  "borrows": [
+    {
+      "id": "br-01",
+      "studentName": "Nguyễn Quỳnh Anh",
+      "className": "10A9",
+      "bookId": "kinhthanh",
+      "bookTitle": "Kinh thành Huế – Kiến trúc & Lịch sử Triều Nguyễn",
+      "libCode": "NTT-HUE-DT01",
+      "shelfLocation": "Kệ Địa chí Huế · Tầng 2 · Ngăn A3",
+      "status": "Đang mượn",
+      "createdAt": "2026-11-26T08:30:00.000Z"
+    },
+    {
+      "id": "br-02",
+      "studentName": "Đặng Nguyễn Quỳnh Như",
+      "className": "10A4",
+      "bookId": "nguyentruongto",
+      "bookTitle": "Nguyễn Trường Tộ – Con người và Di thảo",
+      "libCode": "NTT-HUE-DN02",
+      "shelfLocation": "Kệ Danh nhân Lịch sử · Tầng 1 · Ngăn B2",
+      "status": "Đang mượn",
+      "createdAt": "2026-11-27T09:15:00.000Z"
+    }
+  ],
+  "worksheets": [
+    {
+      "id": "ws-01",
+      "studentName": "Trần Minh Khôi",
+      "className": "11A2",
+      "bookId": "nguyentruongto",
+      "bookTitle": "Nguyễn Trường Tộ – Con người và Di thảo",
+      "step1Essence": "Cụ Nguyễn Trường Tộ đặt trọng tâm vào thực học, cải cách khoa cử, phát triển công thương nghiệp và mở rộng bang giao quốc tế thay vì bế quan tỏa cảng.",
+      "step2Multidimensional": "Dưới góc nhìn Kinh tế & Pháp luật hiện đại, các bản điều trần đã chạm tới tư duy nhà nước pháp quyền, bảo hộ sở hữu sáng chế và tự do thương mại. Tuy nhiên trong bối cảnh triều đình Tự Đức thế kỷ XIX, nguồn lực tài chính cạn kiệt và tâm lý bảo thủ của quan lại là rào cản cấu trúc rất lớn.",
+      "step3Practice": "Từ tinh thần canh tân của cụ, học sinh THPT hôm nay cần rèn luyện tư duy học đi đôi với hành, chủ động tiếp thu khoa học công nghệ nhưng giữ vững bản sắc văn hóa địa phương.",
+      "aiFeedback": {
+        "logicScore": 5,
+        "multiPerspectiveScore": 4,
+        "solutionScore": 4,
+        "summary": "Lập luận chặt chẽ, biết đối chiếu tư tưởng thế kỷ XIX với khái niệm kinh tế – pháp luật đương đại.",
+        "socraticQuestion": "Nếu một bản điều trần về cải cách giáo dục được đề xuất trong nhà trường hôm nay, điểm nào cần điều chỉnh để phù hợp với chuyển đổi số?"
+      },
+      "createdAt": "2026-11-28T14:20:00.000Z"
+    }
+  ],
+  "creations": [
+    {
+      "id": "cr-01",
+      "type": "mindmap",
+      "title": "Kinh thành Huế: Từ quy hoạch phong thủy đến đô thị di sản Phường Phú Xuân",
+      "authorName": "Nguyễn Quỳnh Anh",
+      "className": "10A9",
+      "bookId": "kinhthanh",
+      "bookTitle": "Kinh thành Huế – Kiến trúc & Lịch sử Triều Nguyễn",
+      "summary": "Sơ đồ tư duy liên môn Lịch sử – Địa lý – Pháp luật di sản phân tích cấu trúc 3 vòng thành và bài toán bảo tồn thích ứng trong quy hoạch thành phố trực thuộc Trung ương.",
+      "mindmapNodes": [
+        {
+          "id": "n1",
+          "category": "essence",
+          "label": "Cấu trúc 3 vòng thành & Trục Thần đạo",
+          "detail": "Kinh thành – Hoàng thành – Tử Cấm Thành hướng Nam, lấy núi Ngự làm tiền án, sông Hương làm minh đường."
+        },
+        {
+          "id": "n2",
+          "category": "econ-law",
+          "label": "Góc nhìn Kinh tế & Pháp luật Di sản",
+          "detail": "Luật Di sản văn hóa bảo vệ vùng lõi Phường Phú Xuân; cân bằng giữa giãn dân thượng thành và sinh kế du lịch cộng đồng."
+        },
+        {
+          "id": "n3",
+          "category": "history",
+          "label": "Đối chiếu Quá khứ – Hiện tại",
+          "detail": "Không gian phòng thủ quân sự xưa chuyển hóa thành công viên văn hóa và bảo tàng sống giữa lòng đô thị."
+        },
+        {
+          "id": "n4",
+          "category": "solution",
+          "label": "Đề xuất Thế hệ Gen Z NTT",
+          "detail": "Số hóa mặt bằng 3D kết hợp mã QR tại các cổng thành để học sinh tự học lịch sử qua trải nghiệm thực địa."
+        }
+      ],
+      "rubricScores": {
+        "logic": 5,
+        "multiPerspective": 5,
+        "solution": 4
+      },
+      "createdAt": "2026-11-25T10:00:00.000Z"
+    },
+    {
+      "id": "cr-02",
+      "type": "podcast",
+      "title": "Chuyện Cố đô #01: Làng hương Thủy Xuân giữa bảo tồn nghề thủ công và du lịch check-in",
+      "authorName": "Đặng Nguyễn Quỳnh Như",
+      "className": "10A4",
+      "bookId": "langhuong",
+      "bookTitle": "Làng nghề thủ công truyền thống Thừa Thiên Huế",
+      "summary": "Tập podcast 4 phút đối thoại về sự chuyển dịch của làng hương Thủy Xuân: làm sao để sắc màu thị giác không làm lu mờ bí quyết phối trộn trầm quế truyền thống.",
+      "durationLabel": "03:45",
+      "podcastScript": "Chào các bạn đang lắng nghe Podcast Chuyện Cố đô từ Thư viện mở NTT. Hôm nay mình đứng giữa con đường Huyền Trân Công Chúa ở phường Thủy Xuân, nơi những bó chân hương rực rỡ sắc màu thu hút hàng nghìn lượt khách mỗi ngày. Nhưng khi đọc sâu cuốn \"Làng nghề thủ công truyền thống Thừa Thiên Huế\" (mã NTT-HUE-LN07), mình nhận ra giá trị cốt lõi của nghề hương không nằm ở màu sắc chụp ảnh, mà ở công thức phối trộn bột trầm, quế chi, thảo quả và kỹ thuật se hương thủ công không hóa chất. Dưới góc nhìn kinh tế, dịch vụ chụp ảnh mang lại thu nhập tức thời, nhưng nếu người trẻ chỉ dừng ở tiêu dùng hình ảnh, nghệ nhân trẻ sẽ dần mai một. Giải pháp mà nhóm mình đề xuất là gắn thẻ QR câu chuyện nghề lên từng bó hương, kết hợp trải nghiệm se hương ngắn cho học sinh tham quan.",
+      "rubricScores": {
+        "logic": 4,
+        "multiPerspective": 5,
+        "solution": 5
+      },
+      "createdAt": "2026-11-27T16:40:00.000Z"
+    },
+    {
+      "id": "cr-03",
+      "type": "mindmap",
+      "title": "58 Bản Điều trần của Nguyễn Trường Tộ dưới lăng kính Kinh tế & Pháp luật",
+      "authorName": "Lê Hoàng Bảo Ngọc",
+      "className": "10A4",
+      "bookId": "nguyentruongto",
+      "bookTitle": "Nguyễn Trường Tộ – Con người và Di thảo",
+      "summary": "Hệ thống hóa các đề xuất cải cách tài chính, thuế khóa, đào tạo nhân tài và ngoại giao đa phương của Nguyễn Trường Tộ đặt trong bối cảnh hiện đại.",
+      "mindmapNodes": [
+        {
+          "id": "n1",
+          "category": "essence",
+          "label": "Triết lý \"Thực học – Thực nghiệp\"",
+          "detail": "Đưa khoa học kỹ thuật, nông lâm, luật học vào chương trình đào tạo thay cho lối học từ chương."
+        },
+        {
+          "id": "n2",
+          "category": "econ-law",
+          "label": "Liên môn Kinh tế – Pháp luật",
+          "detail": "Đề xuất minh bạch ngân sách quốc gia, khuyến khích phát minh sáng chế và lập thương hội giao thương."
+        },
+        {
+          "id": "n3",
+          "category": "history",
+          "label": "Bối cảnh Triều Nguyễn 1860–1871",
+          "detail": "Áp lực xâm lược của thực dân Pháp và sự giằng co giữa phe chủ chiến, chủ hòa và tư tưởng thủ cựu."
+        },
+        {
+          "id": "n4",
+          "category": "solution",
+          "label": "Bài học Khởi nghiệp Học đường",
+          "detail": "Khuyến khích học sinh NTT thực hiện dự án KHKT giải quyết các bài toán thực tiễn của địa phương Huế."
+        }
+      ],
+      "rubricScores": {
+        "logic": 5,
+        "multiPerspective": 4,
+        "solution": 5
+      },
+      "createdAt": "2026-11-28T11:10:00.000Z"
+    }
+  ],
+  "feedbacks": []
+}

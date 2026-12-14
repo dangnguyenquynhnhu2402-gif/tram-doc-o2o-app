@@ -283,9 +283,9 @@ export function HeritageMapSection({
   return (
     <section
       id="ban-do-gps"
-      className="border-y border-[#BA833E]/30 bg-[#F4EBD2]/75 py-16 lg:py-20"
+      className="mx-auto max-w-[1200px] border-t border-[#8B5E34]/15 px-5 py-12 lg:px-7 lg:py-16"
     >
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-7">
+      <div>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

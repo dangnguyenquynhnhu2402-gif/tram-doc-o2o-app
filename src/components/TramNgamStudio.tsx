@@ -172,9 +172,9 @@ export function TramNgamStudio({
   return (
     <section
       id="tram-ngam"
-      className="border-y border-[#d6b172]/35 bg-[#fdf8ed] py-16 lg:py-20"
+      className="mx-auto max-w-[1200px] border-t border-[#8B5E34]/15 px-5 py-12 lg:px-7 lg:py-16"
     >
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-7">
+      <div>
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

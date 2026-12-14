@@ -5,8 +5,13 @@ export function Footer() {
     <footer className="border-t border-[#FFD99B]/20 bg-[#0E2430] px-5 py-10 text-[#EAE2CF] lg:px-7">
       <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-6 sm:flex-row sm:items-center">
         <div>
-          <div className="font-serif text-base font-semibold text-[#FFD99B]">
-            Thư viện mở NTT — Chạm vào Huế
+          <div className="flex items-center gap-2.5 font-serif text-base font-semibold text-[#FFD99B]">
+            <img
+              src="/assets/aistudio/download_9fce78f0.webp"
+              alt="Logo Trạm Đọc O2O"
+              className="h-8 w-8 rounded-full border border-[#FFD99B]/50 object-cover"
+            />
+            <span>Thư viện mở NTT — Chạm vào Huế</span>
           </div>
           <p className="mt-1 text-xs text-[#B6C2BC]">
             Mô hình Thư viện kết nối Thực – Ảo (O2O) và Đọc phản biện (Critical Reading)

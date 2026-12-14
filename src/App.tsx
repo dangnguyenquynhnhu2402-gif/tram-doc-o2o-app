@@ -4,16 +4,15 @@ import { HERITAGE_ITEMS, type HeritageItem } from './data/heritageData';
 import { smoothScrollTo } from './utils/smoothScroll';
 import { HeroSection } from './components/HeroSection';
 import { StationsOverview } from './components/StationsOverview';
-import { HeritageMapSection } from './components/HeritageMapSection';
 import { TramDocLibrary } from './components/TramDocLibrary';
 import { BookReaderO2OModal } from './components/BookReaderO2OModal';
 import { TramNgamStudio, type WorksheetRecord } from './components/TramNgamStudio';
 import { TramHanhStudio, type CreationRecord } from './components/TramHanhStudio';
 import { CoNttAssistant } from './components/CoNttAssistant';
+import { FeedbackSection } from './components/FeedbackSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [selectedPlaceId, setSelectedPlaceId] = useState<string>(HERITAGE_ITEMS[0].id);
   const [criticalBookId, setCriticalBookId] = useState<string>(HERITAGE_ITEMS[0].id);
 
   const [activeBookItem, setActiveBookItem] = useState<HeritageItem | null>(null);
@@ -105,10 +104,6 @@ export default function App() {
     smoothScrollTo('#tram-ngam');
   }, []);
 
-  const handleJumpToMap = () => {
-    smoothScrollTo('#ban-do-gps');
-  };
-
   const handleJumpToTramDoc = () => {
     smoothScrollTo('#tram-doc');
   };
@@ -124,21 +119,9 @@ export default function App() {
         />
 
         <main>
-          <HeroSection
-            onJumpToTramDoc={handleJumpToTramDoc}
-            onJumpToMap={handleJumpToMap}
-          />
+          <HeroSection onJumpToTramDoc={handleJumpToTramDoc} />
 
           <StationsOverview />
-
-          <HeritageMapSection
-            selectedPlaceId={selectedPlaceId}
-            onSelectPlace={setSelectedPlaceId}
-            onOpenBook={handleOpenBook}
-            onOpenCritical={handleOpenCritical}
-            onTrackMapEvent={() => trackEvent('qr_or_map_locate')}
-            onNotify={showToast}
-          />
 
           <TramDocLibrary
             onOpenBook={handleOpenBook}
@@ -159,6 +142,8 @@ export default function App() {
             onCreationPublished={fetchAllData}
             onNotify={showToast}
           />
+
+          <FeedbackSection onNotify={showToast} />
         </main>
 
         <Footer />

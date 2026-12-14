@@ -28,8 +28,8 @@ const STATIONS: StationCardConfig[] = [
     hueColorName: 'Sắc Chàm Pháp Lam',
     subtitle: 'Màng lọc số & O2O',
     theory:
-      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, định vị 8 di sản trên bản đồ GPS và nhận phiếu giữ sách giấy tại thư viện trường.',
-    highlights: ['Đọc thử Chương 1', 'Bản đồ GPS Huế', 'Phiếu mượn O2O'],
+      'Mở cánh cửa chạm vào Cố đô qua màng lọc kỹ thuật số: đọc thử chương đầu, lật sổ tay bỏ túi, xem brochure và nhận phiếu giữ sách giấy tại thư viện trường.',
+    highlights: ['Đọc thử Chương 1', 'Brochure & Sổ tay', 'Phiếu mượn O2O'],
     target: '#tram-doc',
     accent: '#1E4352',
     tintBg: '#F6EED8',
@@ -108,32 +108,22 @@ export function StationsOverview() {
   return (
     <section
       aria-labelledby="cham-vao-hue-heading"
-      className="mx-auto max-w-[1320px] px-3 py-8 sm:px-6 lg:py-12"
+      className="relative mx-auto max-w-[1200px] border-t border-[#8B5E34]/15 px-5 py-12 lg:px-7 lg:py-16"
     >
-      {/* Framed Silk & Huế Brocade Canvas matching Slide 3 Demo */}
+      {/* Subtle Feathered Silk Backdrop melting directly into the continuous parchment sheet */}
       <div
-        className="relative overflow-hidden rounded-[26px] border border-[#cfa159]/75 px-4 py-10 shadow-[0_18px_50px_rgba(120,62,14,0.08)] sm:rounded-[34px] sm:px-8 sm:py-14 lg:px-12"
-        style={{
-          backgroundColor: '#FFFAE6',
-          backgroundImage: "url('/assets/hue-stations-pattern.png')",
-          backgroundRepeat: 'repeat',
-          backgroundSize: '86px 119px',
-        }}
+        className="relative px-1 py-4 sm:px-2"
       >
-        {/* Inner Hairline Frame & 4 Traditional Huế Triện Corner Ornaments */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#c88d3a]/35 sm:inset-4 sm:rounded-[26px]"
-        />
-        <HueCornerOrnament className="absolute top-4 left-4 sm:top-6 sm:left-6" />
-        <HueCornerOrnament className="absolute top-4 right-4 rotate-90 sm:top-6 sm:right-6" />
-        <HueCornerOrnament className="absolute bottom-4 left-4 -rotate-90 sm:bottom-6 sm:left-6" />
-        <HueCornerOrnament className="absolute right-4 bottom-4 rotate-180 sm:right-6 sm:bottom-6" />
-
-        {/* Soft center vignette glow so typography and cards breathe clearly */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[#FFFAE6]/88 via-[#FFFAE6]/48 to-transparent"
+          className="pointer-events-none absolute inset-0 opacity-35"
+          style={{
+            backgroundImage: "url('/assets/hue-stations-pattern.png')",
+            backgroundRepeat: 'repeat',
+            backgroundSize: '86px 119px',
+            maskImage: 'radial-gradient(ellipse at center, black 45%, transparent 92%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 45%, transparent 92%)',
+          }}
         />
 
         {/* TOP HEADER: Exact Demo "CHẠM VÀO HUẾ" Gradient Display Typography */}

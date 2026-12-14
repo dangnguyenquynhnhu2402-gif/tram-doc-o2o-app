@@ -548,7 +548,7 @@ export function BookReaderO2OModal({
 
                         <div className="relative z-10 mt-3 bg-white p-1.5 shadow-xs">
                           <QRCodeSVG
-                            value={`${window.location.origin}/?book=${item.id}&code=${item.libCode}#ban-do-gps`}
+                            value={`${window.location.origin}/?book=${item.id}&code=${item.libCode}#tram-doc`}
                             size={66}
                             fgColor="#142b36"
                             bgColor="#ffffff"
